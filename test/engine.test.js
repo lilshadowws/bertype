@@ -120,6 +120,8 @@ test('no word comes back within the gap, even across restarts', () => {
 test('picked genres decide the words', () => {
   const { genres, core, words } = CATEGORIES.gaming;
   assert.equal(pool('gaming', []).words, words);
+  assert.equal(pool('gaming', Object.keys(genres)).words, words);
+  assert.ok(!('racing' in genres) && CATEGORIES.cars.words.includes('hairpin') && !('space' in CATEGORIES));
   for (const g of Object.keys(genres)) {
     assert.ok(genres[g].length >= 180 && genres[g].every(w => /^[a-z]+$/.test(w)), g);
     const next = generator('gaming', { genres: [g] });
@@ -129,7 +131,7 @@ test('picked genres decide the words', () => {
     assert.ok(seen.filter(w => genres[g].includes(w)).length > 900, `${g} words lead`);
   }
   const two = pool('gaming', ['fps', 'rpg']).words;
-  assert.ok(two.includes('sniper') && two.includes('paladin') && !two.includes('hairpin'));
+  assert.ok(two.includes('sniper') && two.includes('paladin') && !two.includes('trebuchet'));
 });
 
 test('coding with punctuation types like code', () => {

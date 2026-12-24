@@ -15,11 +15,12 @@
     get(k, fallback) { try { return JSON.parse(localStorage.getItem('bertype.' + k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem('bertype.' + k, JSON.stringify(v)); } catch { /* private window */ } }
   };
-  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: [], punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
+  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: GENRES, punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
   if (!['time', 'zen'].includes(cfg.mode)) cfg.mode = 'time';
   if (!TIMES.includes(cfg.seconds)) cfg.seconds = 30;
   if (!CATS.includes(cfg.category)) cfg.category = CATS[0];
-  cfg.genres = Array.isArray(cfg.genres) ? GENRES.filter(g => cfg.genres.includes(g)) : [];   // empty means all
+  cfg.genres = GENRES.filter(g => Array.isArray(cfg.genres) && cfg.genres.includes(g));
+  if (!cfg.genres.length) cfg.genres = GENRES;
   if (!LCDS.includes(cfg.lcd)) cfg.lcd = LCDS[0];
 
   /* ---------- menu ---------- */
@@ -29,7 +30,7 @@
   $('extras').innerHTML = button('data-toggle="punctuation"', 'punctuation') + button('data-toggle="numbers"', 'numbers');
 
   $('cats').innerHTML = CATS.map(c => button(`data-cat="${c}"`, Words.CATEGORIES[c].label)).join('');
-  $('genre-keys').innerHTML = button('data-genre="all"', 'all') + GENRES.map(g => button(`data-genre="${g}"`, g)).join('');
+  $('genre-keys').innerHTML = GENRES.map(g => button(`data-genre="${g}"`, g)).join('');
 
   function paint() {
     const press = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', on(b.dataset)));
@@ -37,7 +38,7 @@
     press('[data-seconds]', d => +d.seconds === cfg.seconds);
     press('[data-toggle]', d => cfg[d.toggle]);
     press('[data-cat]', d => d.cat === cfg.category);
-    press('[data-genre]', d => d.genre === 'all' ? !cfg.genres.length : cfg.genres.includes(d.genre));
+    press('[data-genre]', d => cfg.genres.includes(d.genre));
     $('genres').classList.toggle('off', cfg.category !== 'gaming');
     root.dataset.lcd = cfg.lcd;
     body.classList.toggle('code', cfg.punctuation && !!Words.CATEGORIES[cfg.category].code);
@@ -51,11 +52,11 @@
     store.set('settings', cfg);
     paint();
   }
-  /* "all" is on by default. Picking a genre narrows to it, further picks add to it, and picking
-   * every genre or none is the same as "all". */
+  /* Every genre starts switched on and each key toggles its own. The last one stays on. */
   function pickGenre(g) {
-    const on = g === 'all' ? [] : GENRES.filter(x => (x === g) !== cfg.genres.includes(x));
-    change({ genres: on.length === GENRES.length ? [] : on });
+    const on = GENRES.filter(x => (x === g) !== cfg.genres.includes(x));
+    if (on.length) change({ genres: on });
+    else $('genre-keys').querySelector(`[data-genre=${g}]`).animate([{ translate: '-3px 3px' }, { translate: '3px 3px' }, { translate: '0 3px' }], { duration: 70, iterations: 3 });
   }
   const change = c => { set(c); load(); };
 
@@ -180,7 +181,7 @@
   let shownAt = 0;
   function showResults(r) {
     const n = v => Math.round(v), zen = cfg.mode === 'zen';
-    const genres = cfg.category === 'gaming' ? cfg.genres : [];
+    const genres = cfg.category === 'gaming' && cfg.genres.length < GENRES.length ? cfg.genres : [];
     const key = ['best', cfg.mode, cfg.seconds, cfg.category, +cfg.punctuation, +cfg.numbers, ...genres].join('.');
     const best = store.get(key, 0), valid = !zen && r.accuracy >= 50 && r.idle < 7 && r.wpm > 0;
     if (valid && r.wpm > best) store.set(key, r.wpm);

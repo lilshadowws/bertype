@@ -96,23 +96,6 @@
           recruit deploy fortify besiege conquer annex negotiate deterrence logistics puzzle riddle balance
           leaderboard rating points artillery bomber fleet carrier submarine destroyer battleship neutral deliver
           escort destroy zone mech`),
-        racing: split(`
-          racer race racetrack circuit track lap finish grid pole podium checkered flag drift turbo nitro boost
-          shortcut chicane hairpin apex corner straight bend curve oval loop ramp jump bridge tunnel pitstop pit crew
-          mechanic garage engine piston cylinder exhaust muffler supercharger intake radiator throttle clutch gearbox
-          gear shift upshift downshift transmission differential axle suspension chassis bumper spoiler diffuser
-          fender bonnet windshield mirror headlight taillight dashboard steering wheel tire tread rubber slick grip
-          traction skid spinout burnout understeer oversteer brake handbrake accelerate acceleration velocity speed
-          momentum horsepower torque fuel octane gasoline electric hybrid aerodynamic downforce slipstream draft
-          overtake pass block bump collision crash wreck rollover barrier guardrail tarmac asphalt gravel dirt mud
-          sand snow ice rain puddle weather night sunset highway freeway street alley downtown coast mountain desert
-          canyon rally offroad buggy truck pickup motorcycle dirtbike motocross kart karting formula prototype
-          roadster coupe sedan convertible hatchback supercar hypercar muscle tuner vintage classic hoverboard
-          hovercraft speedboat jetski spaceship livery decal paint sponsor team driver champion navigator split sector
-          stopwatch timer countdown ghost record personal qualifying practice warmup standings points season trophy
-          rival police chase pursuit getaway roadblock helicopter siren radar limit simulator cockpit telemetry setup
-          tuning calibration camber stance reflex precision control smooth clean flawless adrenaline reckless
-          daredevil stunt launch gate hoop spectator racing stadium pilot vehicle streak penalty referee`),
         retro: split(`
           arcade cabinet coins coin token pixel sprite tile bitmap palette scanline cathode cartridge floppy disc
           retro classic nostalgia chiptune melody jingle beep joypad joystick button combo highscore leaderboard
@@ -368,61 +351,58 @@
         rule law right duty chance risk habit goal skill effort success mistake difference similar level amount piece
         middle edge top bottom front surface center area space distance direction traffic signal map journey luggage`)
     },
-    space: {
-      label: 'space',
+    cars: {
+      label: 'cars',
       glue: 0.2,
       words: split(`
-        planet orbit rocket launch gravity comet asteroid meteor galaxy nebula cosmos universe star sun moon crater
-        eclipse solar lunar satellite probe rover lander capsule module station airlock astronaut cosmonaut mission
-        control countdown ignition booster thrust engine fuel oxygen hydrogen helium plasma vacuum pressure helmet
-        visor suit tether spacewalk docking hatch signal antenna telescope lens mirror spectrum light infrared radio
-        wave pulse quasar pulsar supernova dwarf giant horizon singularity black hole dark matter energy photon
-        particle neutron fusion core mantle crust surface dust ring belt storm aurora magnetic field radiation shield
-        atmosphere altitude velocity escape trajectory descent landing touchdown distance parsec lightyear expansion
-        ancient silent frozen distant drifting glowing burning spinning floating infinite unknown discover explore
-        observe measure navigate transmit return voyage journey expedition crew captain pilot engineer scientist colony
-        habitat greenhouse dome base outpost mars venus mercury jupiter saturn uranus neptune pluto titan europa earth
-        sky night dawn constellation zodiac polar cluster astronomer astronomy astrophysics cosmology physicist
-        observatory planetarium refractor reflector eyepiece aperture magnify focus exposure filter detector sensor
-        camera image pixel data telemetry frequency bandwidth receiver transmitter relay network beacon transponder
-        dish array wavelength ultraviolet microwave gamma visible brightness magnitude luminosity temperature density
-        mass volume weight weightless inertia momentum force acceleration friction drag lift propulsion propellant
-        nozzle combustion chamber turbine pump valve tank cryogenic liquid nitrogen kerosene methane oxidizer payload
-        fairing stage separation staging liftoff ascent apogee perigee inclination eccentric ellipse rendezvous
-        maneuver flyby slingshot insertion burn coast reentry heatshield parachute splashdown recovery runway hangar
-        gantry launchpad tower umbilical blast exhaust flame smoke vibration sonic subsonic supersonic hypersonic
-        stratosphere troposphere mesosphere thermosphere exosphere ionosphere magnetosphere heliosphere vapor cloud
-        cyclone hurricane lightning methanol ammonia sulfur carbon silicon iron nickel titanium aluminum platinum
-        gold isotope uranium plutonium deuterium element molecule atom nucleus electron proton quark neutrino boson
-        antimatter graviton relativity spacetime curvature dimension wormhole warp paradox theory equation hypothesis
-        experiment sample specimen analysis laboratory microscope mineral rock basalt granite regolith boulder pebble
-        sediment canyon valley ridge plateau plain basin mountain volcano lava geyser glacier icecap permafrost ocean
-        tide shoreline subsurface drill excavate survey terrain elevation landscape horizontal vertical axis rotation
-        revolution tilt season solstice equinox day month year century millennium epoch eon origin birth formation
-        collapse explosion remnant shockwave filament halo bulge disk spiral elliptical irregular barred
-        stellar interstellar intergalactic planetary interplanetary terrestrial extraterrestrial celestial cosmic
-        astral orbital suborbital geostationary equatorial heliocentric binary companion satellite moonlet planetoid
-        exoplanet hotspot sunspot flare corona prominence chromosphere photosphere wind eruption transit
-        occultation conjunction opposition alignment parallax redshift blueshift doppler zenith nadir azimuth
-        declination meridian ecliptic equator hemisphere pole latitude longitude coordinate chart atlas catalog
-        meteorite meteoroid fireball shower tail coma fragment debris impact collision ejecta shuttle spacecraft
-        starship spaceport cockpit cabin console panel gauge switch lever joystick autopilot computer software backup
-        redundancy checklist protocol procedure simulation training centrifuge simulator briefing commander specialist
-        technician mechanic navigator operator researcher biologist geologist chemist botanist doctor robot robotic
-        manipulator gripper wheel tread suspension battery panels generator reactor electricity voltage circuit cable
-        insulation foil composite hull airframe strut truss bulkhead porthole window seal gasket bolt rivet
-        ration water recycle filtration ventilation humidity algae seedling harvest soil hydroponic exercise treadmill
-        sleep bunk journal logbook letter homesick isolation teamwork courage curiosity wonder dream ambition frontier
-        pioneer milestone achievement discovery breakthrough contact message greeting language alien lifeform
-        microbe organism fossil biosphere habitable goldilocks evolution extinction survival settlement terraform
-        elevator tunnel shelter bunker corridor quarters workshop storage cargo container supply delivery freighter
-        shuttlecraft tanker lifeboat mothership fleet armada convoy federation treaty nation agency budget
-        contract blueprint prototype assembly inspection rehearsal schedule window delay abort success failure
-        vast endless empty lonely brilliant shimmering faint dim crimson violet amber turquoise dusty rocky icy gaseous
-        molten barren hostile fragile stable unstable massive tiny enormous colossal microscopic rapid gradual constant
-        accelerate decelerate rotate revolve hover drift glide soar plunge collide absorb emit reflect scatter bend
-        stretch compress ignite detach deploy unfold extend retract calibrate monitor record decode predict calculate
-        estimate confirm verify repair replace assemble reusable`)
+        car cars automobile vehicle engine motor cylinder piston crankshaft camshaft valve lifter pushrod rocker rod
+        bearing block manifold intake exhaust header catalytic converter muffler tailpipe resonator turbocharger
+        supercharger intercooler wastegate blowoff boost compressor carburetor injector injection throttle pedal
+        ignition spark plug coil distributor alternator starter battery fuse relay wiring harness sensor radiator
+        coolant thermostat hose clamp fan belt pulley tensioner gasket seal oil dipstick filter sump pump fuel tank
+        gasoline petrol diesel hybrid electric charger charging socket range regenerative hydrogen ethanol octane
+        mileage consumption emissions horsepower torque rpm redline idle displacement compression inline flat rotary
+        boxer straight naturally aspirated transmission gearbox gear clutch flywheel driveshaft differential axle
+        halfshaft joint synchro shifter paddle manual automatic sequential neutral reverse overdrive ratio drivetrain
+        powertrain chassis frame unibody subframe suspension damper shock absorber spring coilover strut wishbone
+        control arm bushing stabilizer swaybar camber caster toe alignment ride height lowered lifted airbag seatbelt
+        pretensioner crumple bumper grille hood bonnet fender quarter panel door handle hinge window windshield
+        windscreen wiper washer mirror sunroof convertible roof pillar trunk boot tailgate hatch spoiler wing splitter
+        diffuser skirt vent scoop louver antenna headlight taillight foglight indicator blinker halogen xenon laser
+        beam brake caliper rotor disc drum pad fluid booster handbrake traction stability cruise lane assist parking
+        camera radar lidar autopilot navigation dashboard cluster speedometer tachometer odometer gauge warning light
+        horn steering wheel column rack pinion airflow heater defroster climate seat leather alcantara suede fabric
+        upholstery headrest armrest console cupholder glovebox carpet mat stereo speaker subwoofer bluetooth keyfob
+        immobilizer alarm tire tyre tread sidewall rim alloy forged spoke hubcap lug nut wrench jack spare puncture
+        inflate pressure rubber compound slick winter studded wheelbase track width clearance curb weight sedan saloon
+        coupe hatchback estate wagon minivan van pickup truck lorry crossover roadster spyder targa cabriolet
+        limousine supercar hypercar hotrod muscle classic vintage oldtimer youngtimer lowrider restomod sleeper kei
+        buggy offroader jeep camper motorhome taxi ambulance racer prototype concept facelift edition trim badge
+        emblem paint primer lacquer metallic pearl matte gloss chrome wrap vinyl polish wax detailing ceramic coating
+        rust dent scratch weld beater garage workshop mechanic technician toolbox ratchet screwdriver torx lift hoist
+        creeper diagnostic scanner repair service maintenance inspection overhaul rebuild swap tuning tuner mod
+        modified aftermarket bodykit widebody stance fitment bolt bracket dealer dealership showroom salesman lease
+        finance insurance warranty registration license plate owner buyer seller auction collector restoration barn
+        concours meet convoy roadtrip journey commute traffic jam congestion rush hour highway motorway freeway
+        autobahn expressway toll tunnel bridge roundabout intersection junction crossing crosswalk shoulder median
+        ramp exit merge overtake yield stop signal speed limit ticket police driver passenger chauffeur learner
+        instructor pedestrian cyclist carpark meter driveway valet tow towing hitch trailer roadside breakdown
+        emergency hazard triangle asphalt gravel cobblestone pothole curve corner hairpin mountain serpentine coast
+        desert countryside scenic sunset nighttime drizzle fog snow ice aquaplaning drift burnout donut launch
+        acceleration mile dragstrip dyno sprint lap circuit hillclimb rallycross endurance touring stock karting
+        autocross gymkhana trackday paddock marshal steward telemetry strategy undercut qualifying grid podium
+        champagne trophy champion team factory privateer homologation regulation stopwatch porsche ferrari lamborghini
+        maserati bugatti mclaren bentley jaguar mercedes audi volkswagen opel volvo saab renault peugeot citroen fiat
+        lancia skoda toyota honda nissan mazda subaru mitsubishi suzuki lexus hyundai kia ford chevrolet dodge
+        cadillac pontiac buick chrysler tesla rivian lotus morgan mini smart sporty agile nimble responsive powerful
+        efficient economical reliable durable luxurious comfortable spacious compact aggressive sleek curvy boxy
+        iconic legendary rare exotic affordable expensive quick rapid roaring rumbling purring screeching revving
+        cruising racing drifting braking accelerating overtaking polishing restoring race racetrack finish checkered
+        flag turbo nitro shortcut chicane apex oval pitstop pit crew upshift downshift grip spinout understeer
+        oversteer accelerate velocity momentum aerodynamic downforce slipstream collision crash wreck rollover barrier
+        guardrail tarmac dirt rain street alley rally offroad motocross kart formula livery decal sponsor navigator
+        split timer countdown practice standings points season rival chase pursuit getaway roadblock siren cockpit
+        calibration reflex precision flawless adrenaline reckless daredevil stunt stadium penalty referee`)
     }
   };
 
@@ -520,11 +500,11 @@
   for (const cat of Object.values(CATEGORIES))
     if (cat.genres) cat.words = [...new Set([...cat.core, ...Object.values(cat.genres).flat()])];
 
-  /* The words in play for the picked genres. No picks means all of them. */
+  /* The words in play for the picked genres. All of them, or none given, means the whole category. */
   function pool(category, genres) {
     const cat = CATEGORIES[category];
     const picked = cat.genres ? Object.keys(cat.genres).filter(g => (genres || []).includes(g)) : [];
-    if (!picked.length) return { name: category, words: cat.words, core: null };
+    if (!picked.length || picked.length === Object.keys(cat.genres).length) return { name: category, words: cat.words, core: null };
     return { name: category + ':' + picked.join('+'), words: [...new Set(picked.flatMap(g => cat.genres[g]))], core: cat.core };
   }
 

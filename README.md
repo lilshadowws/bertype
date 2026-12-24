@@ -6,8 +6,8 @@ A typing test inside a dark atomic purple handheld. No build step and no depende
 
 - **Timed**: 15, 30, 60 or 120 seconds. The clock starts on your first key. Afterwards you get wpm, raw, accuracy, consistency, letter counts, a speed graph and your high score.
 - **Zen**: endless random words with no clock. Press Enter when you are done.
-- **Categories**: gaming, coding, fiction, everyday and space, about 650 to 1300 words each, picked from the bar at the bottom of the screen.
-- **Game genres**: fps, rpg, survival, strategy, racing and retro. All are on by default; pick one or more and the gaming words follow.
+- **Categories**: gaming, coding, fiction, everyday and cars, about 650 to 1150 words each, picked from the bar at the bottom of the screen.
+- **Game genres**: fps, rpg, survival, strategy and retro. All start switched on; toggle any of them and the gaming words follow.
 - **Coding**: programming and media terms. With punctuation on you type made-up lines of JavaScript, Python, CSS, HTML, SQL and more; with numbers on, the lines get numbers too.
 - **No quick repeats**: words are dealt from a shuffled deck, so a word never returns within 60 words.
 - **Phones**: detected automatically. Tap the words to type; while the on-screen keyboard is open only the timer and words show, and closing it brings the menus back.

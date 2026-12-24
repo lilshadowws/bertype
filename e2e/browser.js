@@ -126,25 +126,29 @@ const checks = {
       const ok = new Set([...l.flatMap(g => Words.CATEGORIES.gaming.genres[g]), ...Words.CATEGORIES.gaming.core, ...Words.GLUE]);
       return [...document.querySelectorAll('.word')].map(w => w.textContent).filter(w => !ok.has(w));
     }, list);
-    assert.deepEqual(await lit(), ['all'], 'all genres are on by default');
+    const every = ['fps', 'rpg', 'survival', 'strategy', 'retro'];
+    assert.deepEqual(await lit(), every, 'all genres are on by default');
     await p.shot('genres-all');
-    await p.click('[data-genre=fps]');
-    assert.deepEqual(await lit(), ['fps']);
-    assert.deepEqual(await only(['fps']), []);
-    await p.click('[data-genre=racing]');
-    assert.deepEqual(await lit(), ['fps', 'racing']);
-    assert.deepEqual(await only(['fps', 'racing']), []);
+    for (const g of ['rpg', 'survival', 'strategy']) await p.click(`[data-genre=${g}]`);
+    assert.deepEqual(await lit(), ['fps', 'retro']);
+    assert.deepEqual(await only(['fps', 'retro']), []);
     await p.waitForTimeout(300);
     await p.shot('genres-two');
     await p.reload(); await p.waitForTimeout(1500);
-    assert.deepEqual(await lit(), ['fps', 'racing'], 'genres survive a reload');
+    assert.deepEqual(await lit(), ['fps', 'retro'], 'genres survive a reload');
     const top = () => p.$eval('#carts', e => e.getBoundingClientRect().top), before = await top();
-    await p.click('[data-cat=space]');
+    await p.click('[data-cat=cars]');
     assert.equal(await p.isVisible('#genres'), false, 'genres only show for gaming');
     assert.equal(await top(), before, 'the category bar does not move');
     await p.click('[data-cat=gaming]');
-    await p.click('[data-genre=fps]'); await p.click('[data-genre=racing]');
-    assert.deepEqual(await lit(), ['all'], 'nothing picked means all');
+    await p.click('[data-genre=fps]'); await p.click('[data-genre=retro]');
+    assert.deepEqual(await lit(), ['retro'], 'the last genre stays on');
+    // Settings saved by the first version of this row: [] meant all, and racing still existed.
+    for (const [saved, expected] of [['[]', every], ['["racing"]', every], ['["fps","racing"]', ['fps']]]) {
+      await p.evaluate(g => localStorage.setItem('bertype.settings', `{"category":"gaming","genres":${g}}`), saved);
+      await p.reload();
+      assert.deepEqual(await lit(), expected, 'old settings ' + saved);
+    }
   },
 
   async 'coding'(b, device) {

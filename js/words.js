@@ -126,117 +126,131 @@
         deadline prototype design test testing demo startup innovation engineer engineering technician specialist
         documentation tutorial manual license opensource community forum automation robot robotics smart wireless
         online offline internet connection settings configuration performance speed efficient reliable modern legacy
-        compatible experimental accessibility usability workflow productivity notification freeze contract embed`),
+        compatible experimental accessibility usability workflow productivity notification freeze contract embed
+        return value type number character map export syntax grammar statement operand scope local indent bracket
+        brace parenthesis semicolon comma quote backslash underscore hyphen ampersand asterisk comment identifier
+        assignment declaration definition implementation heuristic greedy memoize backtrack sort search traverse
+        append prepend pop splice reduce concat reverse shuffle swap compare equality edge vertex leaf parent child
+        sibling linked trie length size capacity try modulo increment decrement counter matcher parse format encoding
+        decoding polymorphic absolute exponent unicode ascii ternary nullable readonly optional mutable immutable case
+        break continue mixin getter setter hoisting currying sentinel lexer debug console profiling refactoring
+        technical debt review extension filename editor plugin snippet autocomplete shortcut scaffold boilerplate
+        contributor maintainer issue milestone sprint backlog standup kanban agile scrum roadmap bugfix hotfix
+        reproduce workaround capture loader diff blame squash cherrypick bisect compile submodule compatibility readme
+        wiki retrospective pairing mentor onboarding cleanup watcher stdin stdout selection highlight minimap
+        multiline keybinding`),
+      // By job, because few people know every language.
       genres: {
-        syntax: split(`
-          function method variable constant parameter argument return value type string number integer float double
-          boolean character array list tuple dictionary map set object class instance abstract struct enum union
-          pointer reference null undefined void static final public private protected virtual override overload
-          inherit inheritance polymorphism encapsulation abstraction constructor destructor closure callback lambda
-          generic template decorator annotation macro module package namespace import export syntax semantics grammar
-          statement expression operator operand condition branch loop iteration iterator generator recursion recursive
-          nested scope global local block indent whitespace bracket brace parenthesis semicolon colon comma quote
-          backslash underscore hyphen ampersand asterisk comment docstring literal keyword identifier assignment
-          declaration definition implementation algorithm complexity logarithm heuristic greedy dynamic memoize
-          backtrack sort search traverse insert delete append prepend push pop shift slice splice filter reduce concat
-          reverse shuffle merge partition swap compare equality hash bucket collision queue stack heap tree graph node
-          edge vertex root leaf parent child sibling linked trie index offset length size capacity promise future
-          await async synchronous asynchronous event listener handler exception throw catch try finally assert
-          assertion modulo increment decrement counter bitwise regex wildcard pattern matcher parse format encoding
-          decoding encode decode polymorphic ceiling floor round absolute exponent sequence unicode ascii byte ternary
-          nullable readonly optional mutable immutable interface switch case default break continue yield mixin
-          prototype getter setter hoisting currying predicate accumulator sentinel`),
-        tools: split(`
-          library framework runtime compiler interpreter linker assembler bytecode binary source lexer parser linter
-          formatter debugger debug breakpoint console logger logging trace stacktrace unit integration coverage mock
-          stub fixture regression benchmark profiler profiling optimize optimization refactor refactoring deprecated
-          technical debt review repository commit clone fetch pull rebase conflict stash checkout tag changelog
-          upstream origin terminal shell command prompt flag option alias path directory extension filename
-          environment config script editor plugin snippet autocomplete shortcut tab workspace scaffold boilerplate
-          dependency registry lockfile semantic manifest contributor maintainer issue milestone sprint backlog standup
-          kanban agile scrum roadmap bugfix hotfix reproduce workaround fallback retry buffer uuid symlink sudo cron
-          schedule driver simulator emulator hypervisor capture locale epoch loader allocate allocation garbage
-          collector leak overflow underflow thread threading process fork spawn mutex semaphore deadlock race atomic
-          concurrent parallel branch merge diff blame squash cherrypick bisect patch release version build compile
-          transpile bundle artifact pipeline deploy container image volume cluster monorepo submodule makefile
-          toolchain compatibility sandbox notebook readme wiki documentation ticket estimate retrospective pairing
-          mentor onboarding codebase cleanup migration automation watcher daemon signal pipe redirect stdin stdout
-          grep profile session cursor selection highlight minimap multiline keybinding`),
-        web: split(`
-          browser website webpage frontend backend fullstack hypertext markup stylesheet element attribute selector
-          property margin padding border flexbox grid layout responsive viewport animation transition transform
-          gradient opacity shadow font typography form input checkbox dropdown slider modal tooltip navbar sidebar
-          footer header container wrapper component props state hook render hydrate directive binding reactive store
-          reducer action context provider router route lazy bundle bundler minify transpile polyfill sourcemap
-          wireframe mockup breakpoint server client request response payload endpoint middleware proxy gateway domain
-          subdomain hostname localhost cookie session storage cache redirect webhook polling socket stream latency
-          bandwidth protocol address link anchor hyperlink button carousel accordion breadcrumb pagination scroll
-          sticky hover focus tab search sitemap crawler indexer metadata keyword ranking analytics traffic referral
-          bounce landing conversion impression heatmap persona journey iteration contrast gesture touchscreen widget
-          emoji sticker favicon homepage banner headline blog blogger newsletter inbox email attachment signup
-          checkout cart payment subscription hosting deploy deployment pipeline image orchestration cluster pod daemon
-          service microservice monolith serverless scaling autoscale balancer availability uptime monitoring alert
-          dashboard metric telemetry staging production cloud region replica rollout canary throttle debounce timeout
-          serialize deserialize locale timestamp timezone template theme plugin extension toolbar bookmark incognito
-          homescreen preview sandbox subscribe publish observer emitter dispatch prerender script tag clipboard
-          screenshot wiki android`),
-        data: split(`
-          data database table column row record schema query select update insert join primary foreign key constraint
-          transaction commit rollback migration replication shard sharding indexing cursor trigger view procedure
-          normalize relational document collection aggregate snapshot warehouse lake pipeline ingestion batch stream
-          spreadsheet chart plot histogram scatter graph axis legend outlier trend forecast statistics statistical
-          probability distribution variance deviation correlation causation sample sampling survey average median mode
-          maximum minimum threshold sum total percentile quartile regression hypothesis significance confidence
-          interval matrix vector tensor scalar dimension machine learning model training inference dataset label
-          classifier classification clustering cluster neural neuron network layer weight bias epoch embedding
-          transformer attention token tokenizer prompt chatbot assistant agent accuracy precision recall gradient
-          descent loss optimizer overfitting underfitting validation benchmark feature extraction reinforcement reward
-          policy supervised unsupervised generative synthetic annotation labeling corpus language vision speech
-          recognition translation summary sentiment recommendation ranking retrieval semantic similarity distance
-          neighbor forest decision tree boosting ensemble random seed noise signal anomaly detection prediction
-          estimate parameter hyperparameter tuning evaluation experiment notebook visualization dashboard report
-          insight analyst scientist researcher science cleaning parse format convert export import merge filter
-          duplicate missing null integer decimal category numeric timestamp history archive retention catalog lineage
-          governance quality privacy consent encode decode compress compression partition storage lookup reference
-          ledger blockchain quantum qubit simulation tuple backlog`),
-        security: split(`
-          security cybersecurity password passphrase credential authentication authorization login logout permission
-          role access privilege account identity biometric fingerprint token certificate signature encryption encrypt
-          decryption decrypt cipher cryptography hash hashing salt key public private secret vault firewall antivirus
-          malware virus worm trojan ransomware spyware adware rootkit keylogger botnet phishing spoofing spam scam
-          fraud breach leak exposure incident response threat risk vulnerability exploit injection overflow backdoor
-          bypass sanitize escape validate validation audit auditor compliance policy protocol handshake tunnel network
-          packet sniffer router switch gateway subnet broadcast multicast port socket address hostname domain resolver
-          nameserver proxy relay perimeter segment isolation sandbox quarantine honeypot intrusion detection
-          prevention monitoring logging alert forensic evidence investigation analyst hacker hacking ethical pentest
-          penetration tester scanner reconnaissance enumeration escalation persistence lateral payload obfuscation
-          patching hardening baseline inventory asset endpoint device lockdown revoke expire rotate session timeout
-          captcha verification verify trust untrusted zero anonymous privacy consent tracking surveillance disclosure
-          bounty researcher advisory severity critical patch mitigation remediation recovery backup restore redundancy
-          resilience disaster failover blackout outage denial flood traffic throttle blocklist allowlist whistleblower
-          insider social engineering impersonation deepfake badge keycard lock camera guard checkpoint wallet
-          blockchain ledger steganography checksum integrity confidentiality availability wireless ethernet fiber
-          bandwidth latency throughput topology modem repeater extender coverage hotspot roaming cellular carrier
-          satellite sanitizer deallocate pipe`),
-        media: split(`
-          video audio image photo graphic graphics vector bitmap raster thumbnail banner poster gallery slideshow
-          podcast episode broadcast livestream streaming streamer playback player playlist subtitle caption transcript
-          timeline footage clip trim montage storyboard screenplay voiceover narration microphone headphone speaker
-          recording recorder studio mixer equalizer reverb waveform frequency sample bitrate codec encoder decoder
-          transcoding container buffering lossless lossy stereo surround mono volume mute soundtrack animation
-          keyframe tween motion greenscreen chroma overlay watermark exposure aperture focus lens zoom crop resize
-          retouch saturation brightness hue palette swatch layer mask blending export share post repost feed follower
-          subscriber influencer creator audience engagement hashtag mention comment reaction avatar username channel
-          moderator trending viral meme article editor publisher journalist newsroom magazine advertising campaign
-          branding sponsor copyright trademark plagiarism citation screencast webinar tutorial messenger pixel canvas
-          sprite shader texture mesh polygon rendering rasterize raytracing camera lighting framerate engine physics
-          collider vertex fragment tripod gimbal drone shutter sensor lightbox backdrop reflector portrait landscape
-          panorama timelapse closeup angle framing composition director producer cinematographer actor audition
-          rehearsal premiere trailer teaser credits documentary interview headline column press radio television
-          station antenna network rating schedule rerun season cartoon comic illustration sketch drawing painting
-          typography font logo mascot infographic presentation slide template brush pencil eraser gradient filter
-          effect transition fade blur sharpen noise grain contrast histogram remix loop beat tempo melody harmony bass
-          treble synthesizer sampler sequencer turntable vinyl cassette concert album single lyrics vocals chorus`)
+        frontend: split(`
+          browser website webpage frontend javascript typescript react angular svelte hypertext markup stylesheet
+          element attribute selector property margin padding border flexbox grid layout responsive viewport animation
+          transition transform gradient opacity shadow font typography form input checkbox dropdown slider modal
+          tooltip navbar sidebar footer header container wrapper component props state hook render rerender hydrate
+          directive binding reactive store reducer action context provider router route lazy bundle bundler minify
+          transpile polyfill sourcemap wireframe mockup breakpoint event listener handler callback closure promise
+          async await hyperlink anchor link button carousel accordion breadcrumb pagination scroll sticky hover focus
+          tab sitemap keyword ranking analytics landing conversion impression heatmap persona journey iteration
+          contrast gesture touchscreen widget emoji favicon homepage banner headline checkout cart signup newsletter
+          cookie storage session cache debounce throttle locale theme toolbar bookmark incognito homescreen preview
+          pixel canvas vector bitmap thumbnail gallery slideshow video audio image photo icon palette swatch hue
+          saturation brightness layer mask overlay crop resize aspect ratio keyframe easing sprite shader logo
+          branding illustration sketch infographic presentation template prototype pattern accessibility semantics tag
+          script prerender snapshot linter formatter screenshot placeholder label textarea fieldset radio toggle badge
+          avatar spinner skeleton toast popover drawer navigation menu column spacing alignment baseline kerning serif
+          monospace cursor pointer clipboard fullscreen darkmode designer`),
+        backend: split(`
+          server backend java kotlin golang ruby spring request response payload endpoint middleware proxy gateway
+          router controller service repository model entity domain subdomain hostname localhost session cookie token
+          authentication authorization login logout permission role credential password hash salt encryption
+          certificate signature handshake protocol socket polling webhook stream queue broker publisher subscriber
+          topic consumer producer event listener cache redis memcached expiry timeout retry fallback idempotent
+          throttle limiter latency throughput bandwidth concurrency thread threading pool executor future promise
+          asynchronous synchronous blocking lock mutex deadlock transaction rollback commit isolation validation
+          sanitize serialize deserialize parser schema contract interface abstract class object instance method
+          constructor inheritance polymorphism encapsulation abstraction override overload generic annotation
+          decorator injection dependency container singleton factory builder adapter facade strategy observer visitor
+          pattern enum constant static final private public protected exception throw catch finally logger logging
+          trace stacktrace debugger breakpoint framework library package module namespace import runtime compiler
+          bytecode garbage collector heap monolith microservice serverless scheduler worker job batch pagination
+          filter sorting mapping persistence migration connection driver query result exchange status header body
+          parameter argument route version deprecated documentation postman integration coverage mock stub fixture
+          assertion unit regression refactor codebase business logic requirement invoice payment billing notification
+          mailer upload storage bucket locale currency timestamp uuid`),
+        sql: split(`
+          database table column row record schema query select insert update delete upsert merge join inner outer left
+          right full cross union intersect except distinct where having group order limit offset ascending descending
+          between like exists null coalesce primary foreign unique composite surrogate natural key constraint check
+          default reference cascade restrict index indexing clustered covering partial bitmap hashing btree scan seek
+          plan planner optimizer explain statistics cardinality selectivity cost view materialized temporary procedure
+          function trigger cursor sequence identity transaction commit rollback savepoint isolation snapshot
+          serializable repeatable lock blocking deadlock concurrency vacuum tablespace partition shard sharding
+          replica replication failover backup restore recovery archive retention migration normalize denormalize
+          normalization relational relation tuple attribute entity cardinal integer decimal numeric varchar char text
+          boolean date timestamp interval array enum blob aggregate sum average count minimum maximum median
+          percentile rank window frame preceding following lag lead pivot unpivot subquery nested correlated recursive
+          common expression alias wildcard predicate operator literal string concatenate substring trim upper lower
+          cast convert extract round ceiling floor warehouse lake mart fact dimension star snowflake grain staging
+          ingestion pipeline extraction transformation loading incremental batch dashboard report analyst analytics
+          metric insight customer product invoice payment supplier inventory employee department salary region quarter
+          revenue discount quantity category shipment refund ledger account balance duplicate missing cleaning quality
+          lineage catalog governance grant revoke privilege role owner administrator postgres mysql sqlite oracle
+          dialect connection`),
+        python: split(`
+          python notebook interpreter indentation whitespace colon function lambda decorator generator iterator
+          iterable comprehension list tuple dictionary set string integer float boolean none slice index range
+          enumerate zip unpack yield import module package library virtual environment dependency docstring annotation
+          typing dataclass class instance method attribute inherit exception raise except finally assert context
+          manager closure keyword argument default global nonlocal recursion script automation scraper crawler parser
+          regex numpy pandas scipy matplotlib seaborn jupyter django flask pytest tensorflow pytorch dataframe series
+          array matrix vector tensor scalar dimension shape reshape broadcast dtype chart plot histogram scatter axis
+          legend outlier trend forecast statistics probability distribution variance deviation correlation regression
+          hypothesis significance confidence interval sample sampling bias machine learning model training inference
+          dataset label classifier classification clustering neural neuron network layer weight epoch batch embedding
+          transformer attention token tokenizer prompt chatbot agent accuracy precision recall gradient descent loss
+          optimizer overfitting underfitting validation benchmark feature extraction reinforcement reward policy
+          supervised unsupervised generative synthetic corpus language vision speech recognition translation sentiment
+          recommendation retrieval similarity distance neighbor forest decision tree boosting ensemble random seed
+          noise signal anomaly detection prediction estimate parameter hyperparameter tuning evaluation experiment
+          visualization scientist researcher cleaning missing duplicate normalize scale encode decode pickle
+          spreadsheet timestamp quantile kernel activation dropout checkpoint pipeline`),
+        devops: split(`
+          terminal shell bash linux unix ubuntu debian kernel command prompt flag option alias path directory
+          permission root sudo user group process daemon service signal kill pipe redirect grep cron schedule symlink
+          mount volume disk partition repository commit clone fetch pull push branch merge rebase conflict stash
+          checkout tag changelog upstream origin release rollback rollout canary deploy deployment pipeline runner
+          stage artifact build integration delivery automation container image registry docker kubernetes
+          orchestration cluster node pod replica namespace ingress sidecar helm chart manifest terraform ansible
+          playbook inventory provisioning infrastructure configuration drift template variable secret vault credential
+          certificate firewall subnet router gateway proxy balancer domain resolver nameserver port socket address
+          packet network tunnel perimeter segment peering cloud region zone bucket instance serverless function queue
+          autoscale scaling quota billing cost latency throughput uptime availability redundancy failover disaster
+          recovery backup restore snapshot monitoring alert dashboard metric telemetry tracing logging logs incident
+          response outage postmortem runbook oncall pager escalation severity threshold probe heartbeat healthcheck
+          security vulnerability patch patching hardening audit compliance policy scanner exploit malware ransomware
+          phishing antivirus intrusion encryption authentication token identity access privilege bastion sandbox
+          isolation virtual machine hypervisor host server hostname environment production staging workspace lockfile
+          dependency version semantic script workflow trigger webhook monorepo config yaml cybersecurity encrypt
+          decrypt cipher virus worm trojan rootkit botnet spoofing breach exposure threat risk backdoor bypass
+          honeypot forensic pentest reconnaissance lockdown expire verify trust denial flood blocklist allowlist
+          integrity`),
+        systems: split(`
+          compiler linker assembler assembly instruction opcode register accumulator stack heap pointer reference
+          dereference address memory allocate allocation deallocate free leak overflow underflow buffer segment
+          segmentation fault paging page virtual physical cache coherence miss pipeline branch predictor interrupt
+          exception trap kernel userspace driver firmware bootloader embedded microcontroller peripheral bus serial
+          clock cycle timer watchdog bitmask bitwise shift rotate mask flag byte nibble word endian alignment padding
+          struct union enum typedef macro preprocessor include header source object binary executable library static
+          dynamic shared symbol table relocation inline volatile extern signed unsigned integer float double char void
+          constant template specialization overload operator constructor destructor inheritance move semantics
+          ownership borrow lifetime smart unique iterator container vector array string queue tree graph hash bucket
+          collision algorithm complexity logarithm recursion loop unroll vectorize optimize optimization profile
+          profiler benchmark sanitizer debugger breakpoint watchpoint backtrace core dump thread process fork spawn
+          scheduler context switch mutex semaphore spinlock condition barrier atomic lockfree race deadlock starvation
+          concurrent parallel signal handler socket descriptor file filesystem inode block sector mount device syscall
+          system interface portable platform architecture processor simulator emulator hypervisor engine renderer
+          physics shader rasterize polygon mesh texture framebuffer realtime deterministic latency throughput
+          undefined behavior warning toolchain makefile cmake crosscompile datasheet pinout checksum parity protocol
+          encoder decoder codec compression`)
       },
       verbs: split(`
         get set load save fetch parse render build create update delete remove insert find filter sort merge split
@@ -244,69 +258,283 @@
         hash sign send receive connect retry cancel resolve reject dispatch emit listen watch track log print draw
         resize crop upload download compile deploy publish import export copy move clone select toggle show hide
         enable disable apply count compute append`),
-      /* With punctuation on, words come out as lines of code. {a} {b} {c} are three different words,
-       * {A} is capitalised, {ab} is camelCase, {AB} is PascalCase, {v} is a verb, {vb} is verbNoun and
-       * {n} is
-       * a number (a word while numbers are off) and {px} a size. Lines avoid "--" and "...", which phones rewrite. */
-      code: [
-        'const {a} = {vb}({c});',
-        'let {ab} = {n};',
-        'if ({a} === {n}) {',
-        'return {a} + {b};',
-        'for (const {a} of {ab}) {',
-        'while ({a} < {n}) {',
-        'function {vb}({a}, {c}) {',
-        'const { {a}, {b} } = {c};',
-        'import { {A} } from "{b}";',
-        'export default {AB};',
-        'console.log("{a}", {b});',
-        '{a}.{v}({b} => {b}.{c});',
-        '{ab}.push({ {a}: {n} });',
-        'await {vb}("{a}");',
-        '} catch (error) {',
-        'switch ({a}.{b}) {',
-        'case "{a}": break;',
-        'class {AB} extends {C} {',
-        'this.{a} = {b} || null;',
-        '{a}[{b}] = {n};',
-        'const {ab} = [{a}, {b}, {n}];',
-        '{a} && {vb}({c});',
-        'def {v}_{a}(self, {b}):',
-        'return {{a}: {b}}',
-        'if {a} not in {b}:',
-        'for {a} in range({n}):',
-        'from {a} import {b}',
-        'print(f"{a}: {{a}}")',
-        'with open("{a}.txt") as {b}:',
-        'class {AB}({C}):',
-        '{a}_{b} = {v}({c})',
-        'raise ValueError("{a}")',
-        'elif {a} >= {n}:',
-        '{a}: {b} = None',
-        '#{a} { margin: auto; }',
-        '.{a}-{b} { color: {c}; }',
-        'display: grid; gap: {px};',
-        '.{a}:hover { cursor: pointer; }',
-        '@media (min-width: {px}) {',
-        '<div class="{a}"> {b} </div>',
-        '<a href="/{a}"> {b} </a>',
-        '<img src="{a}.png" alt="{b}" />',
-        'SELECT {a}, {b} FROM {c};',
-        'WHERE {a} = \'{b}\' ORDER BY {c};',
-        'UPDATE {a} SET {b} = {n};',
-        'git commit -m "{v} {a}"',
-        'npm run {v}:{a}',
-        'cd ~/{a}/{b} && ls',
-        '"{a}": { "{b}": true },',
-        'int {a} = {b}.length();',
-        'public void {vb}(String {c}) {',
-        'std::vector<int> {ab};',
-        'fn {v}_{a}(&self) -> {B} {',
-        'printf("%d\\n", {a});',
-        '#include <{a}.h>',
-        '// {v} the {a} {b}',
-        '/* {a}: {b} */'
-      ]
+      /* With punctuation on, words come out as lines of code: only the kind the picked jobs write.
+       * {a} {b} {c} are three different names, {t} {m} {d} a table, amount or date, {A} is capitalised, {ab} is camelCase, {AB} is PascalCase,
+       * {v} is a verb and {vb} is verbNoun. Lines with a digit or {n} need numbers switched on.
+       * Lines avoid "--" and "...", which phones rewrite. */
+      code: {
+        frontend: {
+          names: split(`
+            user cart card modal menu theme button header footer sidebar item title avatar profile search filter
+            banner gallery slider form field label icon link page view panel badge toast hero product image video
+            status tab list row column container wrapper`),
+          lines: [
+            'const { {a}, {b} } = props;',
+            'const [{a}, set{A}] = useState(null);',
+            'useEffect(() => { {vb}(); }, [{a}]);',
+            'export default function {AB}() {',
+            'return <{A} {b}={{c}} />;',
+            'import { {A} } from "./{b}";',
+            '<button onClick={{vb}}> {A} </button>',
+            '<div class="{a} {b}">',
+            '<img src="{a}.png" alt="{b}" />',
+            '<a href="/{a}"> {b} </a>',
+            '<input type="text" name="{a}" />',
+            '.{a} { display: flex; }',
+            '.{a}-{b} { margin: auto; }',
+            '.{a}:hover { cursor: pointer; }',
+            '#{a} { position: sticky; }',
+            '.{a} > .{b} { overflow: hidden; }',
+            'justify-content: space-between;',
+            'const {a} = useRef(null);',
+            '{a}.onclick = () => {vb}();',
+            '{a}.className = "{b}";',
+            'const {a} = await fetch("/{b}");',
+            '{ab}.map({c} => {c}.{a});',
+            'if (!{a}) return null;',
+            '<form onSubmit={{vb}}>',
+            'interface {AB} { {c}: string; }',
+            'console.log("{a}", {b});',
+            'display: grid; gap: {n}px;',
+            '@media (min-width: {n}px) {',
+            'transition: opacity {n}ms ease;',
+            '.{a} { z-index: {n}; }',
+            'padding: {n}px {n}px;',
+            'font-size: {n}px;',
+            'setTimeout({v}, {n});'
+          ]
+        },
+        backend: {
+          names: split(`
+            user order account invoice payment product customer session token message report address booking ticket
+            coupon category comment article project task event client contract shipment review profile image document
+            member team employee supplier policy basket request`),
+          lines: [
+            'public class {AB} {',
+            'private final {A}Service {a};',
+            'public {A} find{A}(String {b}) {',
+            'return repository.findAll();',
+            'throw new {A}Exception();',
+            'if ({a} == null) {',
+            '@GetMapping("/{a}")',
+            '@PostMapping("/{a}")',
+            'List<{A}> {a}List = new ArrayList<>();',
+            'for ({A} {a} : {a}List) {',
+            '{a}.set{B}(null);',
+            '} catch (IOException error) {',
+            'logger.info("{a} saved");',
+            '@Override public String toString() {',
+            'GET /api/{a}/{b}',
+            'POST /api/{a}',
+            'Authorization: Bearer {a}',
+            '{ "{a}": { "{b}": true } }',
+            'return Response.ok({a});',
+            'this.{a} = {a};',
+            'var {a} = {b}.get{C}();',
+            'public record {A}(String {b}) {}',
+            'return {a}.toList();',
+            'Optional<{A}> {a} = {vb}();',
+            'if ({a}.equals({b})) {',
+            'Map<String, {A}> {b} = new HashMap<>();',
+            'public interface {A}Repository {',
+            'private boolean is{A}Valid() {',
+            'response.setStatus({n});',
+            'int {a}Count = {n};',
+            'server.port={n}',
+            'if ({a}.size() > {n}) {',
+            'Thread.sleep({n});',
+            'Content-Length: {n}'
+          ]
+        },
+        sql: {
+          names: split(`
+            name email status price amount quantity country city region category salary discount total created_at
+            updated_at order_date due_date paid_at birthday phone address title rating currency department manager
+            balance stock weight color brand score level language`),
+          tables: split(`
+            users orders customers products invoices payments employees departments categories suppliers shipments
+            reviews sessions accounts addresses events tickets subscriptions stores regions cities countries sales
+            refunds`),
+          amounts: split(`price amount quantity salary discount total balance stock weight score cost tax`),
+          dates: split(`created_at updated_at order_date due_date paid_at birthday`),
+          lines: [
+            'SELECT * FROM {t};',
+            'SELECT {a}, {b} FROM {t}',
+            'SELECT DISTINCT {a} FROM {t};',
+            'SELECT COUNT(*) AS total FROM {t};',
+            'SELECT AVG({m}), MAX({m}) FROM {t}',
+            'SELECT {a}, SUM({m}) AS total',
+            'WHERE {a} IS NOT NULL',
+            'WHERE status = \'paid\' AND {m} > {m}',
+            'WHERE {a} LIKE \'%son\'',
+            'WHERE {a} IN (SELECT {a} FROM {t})',
+            'AND {d} >= CURRENT_DATE',
+            'ORDER BY {a} DESC, {b} ASC;',
+            'GROUP BY {a}, {b}',
+            'HAVING SUM({m}) > AVG({m})',
+            'INNER JOIN {t} USING ({a})',
+            'LEFT JOIN {t} AS t ON t.id = user_id',
+            'INSERT INTO {t} ({a}, {b})',
+            'VALUES (\'vienna\', NULL, TRUE);',
+            'UPDATE {t} SET {a} = NULL',
+            'DELETE FROM {t} WHERE {d} < NOW();',
+            'CREATE TABLE {t} (',
+            'id SERIAL PRIMARY KEY,',
+            '{a} TEXT NOT NULL UNIQUE,',
+            'CREATE INDEX ON {t} ({a}, {b});',
+            'ALTER TABLE {t} ADD COLUMN {a} TEXT;',
+            'DROP VIEW IF EXISTS {t};',
+            'FOREIGN KEY ({a}) REFERENCES {t}',
+            'CASE WHEN {a} THEN {b} ELSE {c} END',
+            'COALESCE({a}, {b}) AS {c}',
+            'RANK() OVER (PARTITION BY {a})',
+            'WITH recent AS (SELECT * FROM {t})',
+            'EXPLAIN ANALYZE SELECT * FROM {t};',
+            'GRANT SELECT ON {t} TO analyst;',
+            'BEGIN; TRUNCATE {t}; COMMIT;',
+            'LIMIT {n} OFFSET {n};',
+            'HAVING COUNT(*) > {n}',
+            'WHERE {m} BETWEEN {n} AND {n}',
+            '{a} VARCHAR({n}) NOT NULL,',
+            'ROUND({m} * {n}, 2) AS total',
+            'SET stock = stock + {n}'
+          ]
+        },
+        python: {
+          names: split(`
+            data rows user text words lines items result labels scores values prices batch sample features target
+            weights image tokens model config path name count total mean row key value index query answer records
+            column session step epoch`),
+          lines: [
+            'def {v}_{a}({b}):',
+            'def {v}_{a}(self, {b}):',
+            'class {AB}:',
+            'for {a} in {b}:',
+            'for {a}, {b} in {c}.items():',
+            'if {a} not in {b}:',
+            'elif {a} is None:',
+            'import numpy as np',
+            'import pandas as pd',
+            'from pathlib import Path',
+            'df = pd.read_csv("{a}.csv")',
+            'df["{a}"].mean()',
+            'df.groupby("{a}").sum()',
+            '{a} = [{b} for {b} in {c}]',
+            'print(f"{a}: {{b}}")',
+            'with open("{a}.txt") as file:',
+            'return {a}, {b}',
+            'raise ValueError("{a}")',
+            'except KeyError as error:',
+            '{a} = {b}.get("{c}")',
+            'sorted({a}, key=lambda {b}: {b}.{c})',
+            'self.{a} = {a}',
+            'if __name__ == "__main__":',
+            'model.fit({a}, {b})',
+            '{a} = model.predict({b})',
+            'plt.plot({a}, label="{b}")',
+            '{a}: list[str] = []',
+            '@property',
+            '", ".join({a})',
+            'yield {a}',
+            'for {a} in range({n}):',
+            '{a} = np.zeros({n})',
+            'assert len({a}) == {n}',
+            '{a} = {b}[:{n}]',
+            'time.sleep({n})',
+            'df.head({n})'
+          ]
+        },
+        devops: {
+          names: split(`
+            web api app worker backend frontend proxy cache database queue auth billing search staging backup monitor
+            gateway logs metrics scripts config deploy release cluster server storage mailer scheduler runner
+            dashboard`),
+          lines: [
+            'docker run -d {a}',
+            'docker build -t {a} .',
+            'docker compose up -d',
+            'kubectl get pods -n {a}',
+            'kubectl apply -f {a}.yaml',
+            'kubectl logs {a}-{b}',
+            'git commit -m "{v} {a}"',
+            'git push origin {a}',
+            'git checkout -b {a}-{b}',
+            'git rebase main',
+            'FROM alpine AS {a}',
+            'COPY {a}/ ./{b}/',
+            'RUN apt install {a}',
+            'ssh admin@{a}.local',
+            'sudo systemctl restart {a}',
+            'tail -f /var/log/{a}.log',
+            'grep -r "{a}" ./{b}',
+            'cat {a}.log | grep error',
+            'chmod +x {a}.sh',
+            'export PATH="$PATH:/{a}"',
+            'if [ -f "{a}.txt" ]; then',
+            'for file in *.log; do',
+            'image: {a}:latest',
+            'resource "aws_instance" "{a}" {',
+            'terraform apply -target={a}',
+            'helm install {a} ./{b}',
+            'runs-on: ubuntu-latest',
+            '- name: {v} {a}',
+            'needs: [{a}, {b}]',
+            'ansible-playbook {a}.yml',
+            'curl -s localhost:{n}/{a}',
+            'replicas: {n}',
+            'EXPOSE {n}',
+            'memory: {n}Mi',
+            'kill -9 {n}',
+            'chmod 644 {a}.conf',
+            'head -n {n} {a}.log'
+          ]
+        },
+        systems: {
+          names: split(`
+            buffer node head tail next size count index offset flags state key value list tree table queue stack block
+            page frame packet device timer clock cursor length data parent child thread task pool cache entry bucket
+            handle sensor pixel mesh player entity`),
+          lines: [
+            '#include <stdio.h>',
+            '#include "{a}.h"',
+            'char *{a} = NULL;',
+            'void {v}_{a}(int {b}) {',
+            'printf("%d\\n", {a});',
+            'if ({a} == NULL) {',
+            'free({a});',
+            '{a}->{b} = {c};',
+            'for (auto& {a} : {b}) {',
+            'std::vector<int> {a};',
+            'std::cout << {a} << std::endl;',
+            'struct {a} *{b} = &{c};',
+            'typedef struct {a} {a}_t;',
+            'static inline int {a}(void) {',
+            'return {a} ? {b} : {c};',
+            '#ifndef {A}_H',
+            'while (*{a}++) {',
+            '{a} = malloc(sizeof({b}));',
+            'const auto {a} = {b}.begin();',
+            'std::unique_ptr<{A}> {b};',
+            'template <typename T>',
+            'class {A} : public {B} {',
+            'delete[] {a};',
+            'pthread_mutex_lock(&{a});',
+            'perror("{a}");',
+            'namespace {a} {',
+            '~{A}() = default;',
+            'goto {a};',
+            '{a} &= ~{b};',
+            'size_t {a} = strlen({b});',
+            'int {a} = {n};',
+            '#define MAX_{A} {n}',
+            '{a} |= {b} << {n};',
+            'uint8_t {a}[{n}];',
+            'memset({a}, 0, {n});',
+            'for (int i = 0; i < {n}; i++) {',
+            'if ({a} % {n} == 0) break;'
+          ]
+        }
+      }
     },
     fiction: {
       label: 'fiction',
@@ -571,7 +799,18 @@
           overheating throttling vibration density segment machine virtual tablet software app download upload
           internet website browser wireless password username account update install charge headphones earphones
           selfie emoji podcast streaming technology online offline message notification alarm calculator photocopier
-          fax`)
+          fax graphic raster poster episode livestream streamer playback player playlist subtitle caption transcript
+          timeline footage clip montage storyboard screenplay voiceover narration headphone recording recorder studio
+          mixer equalizer reverb waveform bitrate transcoding buffering lossless lossy stereo surround mute soundtrack
+          tween motion greenscreen watermark aperture zoom retouch blending export share post repost feed follower
+          influencer creator audience engagement hashtag mention comment reaction channel moderator trending viral
+          meme article editor journalist newsroom magazine advertising campaign sponsor copyright trademark plagiarism
+          citation screencast webinar messenger rendering lighting framerate tripod gimbal shutter lightbox backdrop
+          reflector portrait landscape panorama timelapse closeup angle framing composition director cinematographer
+          actor audition rehearsal premiere trailer teaser credits documentary interview press station rating rerun
+          season cartoon comic drawing painting mascot slide brush pencil eraser effect fade blur sharpen remix beat
+          tempo melody harmony bass treble synthesizer sampler sequencer turntable vinyl concert album single lyrics
+          vocals chorus`)
       }
     },
     cars: {
@@ -679,7 +918,7 @@
    * word returns within the next GAP words. Decks outlive a test, so a restart brings new words too. */
   const GAP = 60;
   const CORE = 0.12;   // share of core words when only some genres are picked
-  const decks = {}, lines = {}, names = {};
+  const decks = {};
   let recent = [];
 
   function shuffle(list, rng) {
@@ -706,22 +945,32 @@
     }
   }
 
-  // Library words that no language would accept as a name.
-  const RESERVED = split(`return void static final public private abstract interface enum union struct class import export
-    package await promise throw catch try finally assert loop null undefined float double integer string boolean template
-    virtual override lambda select insert update delete join commit rollback debugger global default namespace module`);
+  // Code repeats itself anyway, so its names come from plain shuffled decks.
+  function draw(name, list, rng) {
+    const deck = decks[name] || (decks[name] = []);
+    if (!deck.length) deck.push(...shuffle(list, rng));
+    return deck.pop();
+  }
 
-  /* One line of made-up code from the category's patterns, filled with words from its library. */
-  function codeLine(category, name, words, cat, numbers, rng) {
-    const short = names[name] || (names[name] = words.filter(w => w.length <= 8 && !RESERVED.includes(w)));
-    const order = lines[category] || (lines[category] = []);
-    if (!order.length) order.push(...shuffle(cat.code, rng));
+  /* One line of made-up code in the style of a picked genre, each getting an equal share. */
+  function codeLine(category, genres, numbers, rng) {
+    const cat = CATEGORIES[category], genre = draw(category + ':jobs:' + genres.join('+'), genres, rng);
+    const { names, tables, amounts, dates, lines } = cat.code[genre], id = genre + ':code' + (numbers ? ':numbers' : '');
+    const usable = numbers ? lines : lines.filter(l => !/\d|\{n\}/.test(l));
     const cap = w => w[0].toUpperCase() + w.slice(1), made = {};
-    const word = k => made[k] || (made[k] = k === 'v' ? deal(category + ':verbs', cat.verbs, rng) : deal(name + ':short', short, rng));
-    const number = () => [0, 1, 2, 8, 10, 16, 24, 32, 64, 100, 200, 256, 404, 443, 500, 512, 1024, 3000, 8080][Math.floor(rng() * 19)];
-    return order.pop().replace(/\{(vb|ab|AB|px|[abcvnABC])\}/g, (_, k) =>
-      k === 'n' ? (numbers ? number() : word('n')) :
-      k === 'px' ? (numbers ? number() + 'px' : 'auto') :
+    const word = k => {
+      while (!made[k]) {
+        const w = k === 'v' ? draw(category + ':verbs', cat.verbs, rng) : draw(genre + ':names', names, rng);
+        if (!Object.values(made).includes(w)) made[k] = w;
+      }
+      return made[k];
+    };
+    const number = () => [1, 2, 4, 8, 10, 16, 24, 32, 64, 100, 200, 256, 404, 443, 500, 512, 1024, 3000, 8080][Math.floor(rng() * 19)];
+    return draw(id, usable, rng).replace(/\{(vb|ab|AB|[abctmdvnABC])\}/g, (_, k) =>
+      k === 'n' ? number() :
+      k === 't' ? draw(genre + ':tables', tables, rng) :
+      k === 'm' ? draw(genre + ':amounts', amounts, rng) :
+      k === 'd' ? draw(genre + ':dates', dates, rng) :
       k === 'vb' ? word('v') + cap(word('b')) :
       k === 'ab' ? word('a') + cap(word('b')) :
       k === 'AB' ? cap(word('a')) + cap(word('b')) :
@@ -733,12 +982,12 @@
     opts = opts || {};
     rng = rng || Math.random;
     const cat = CATEGORIES[category];
-    const { name, words, core } = pool(category, opts.genres);
+    const { name, words, core, picked } = pool(category, opts.genres);
     let sentence = true, line = [];
 
     return function next() {
       if (opts.punctuation && cat.code) {
-        while (!line.length) line = codeLine(category, name, words, cat, opts.numbers, rng).split(' ');
+        while (!line.length) line = codeLine(category, picked, opts.numbers, rng).split(' ');
         return line.shift();
       }
       let word = rng() < cat.glue ? deal('glue', GLUE, rng)
@@ -773,8 +1022,8 @@
   function pool(category, genres) {
     const cat = CATEGORIES[category];
     const picked = cat.genres ? Object.keys(cat.genres).filter(g => (genres || []).includes(g)) : [];
-    if (!picked.length || picked.length === Object.keys(cat.genres).length) return { name: category, words: cat.words, core: null };
-    return { name: category + ':' + picked.join('+'), words: [...new Set(picked.flatMap(g => cat.genres[g]))], core: cat.core };
+    if (!picked.length || picked.length === Object.keys(cat.genres).length) return { name: category, words: cat.words, core: null, picked: Object.keys(cat.genres || {}) };
+    return { name: category + ':' + picked.join('+'), words: [...new Set(picked.flatMap(g => cat.genres[g]))], core: cat.core, picked };
   }
 
   const api = { CATEGORIES, GLUE, GAP, pool, generator };

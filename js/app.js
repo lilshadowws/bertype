@@ -23,7 +23,6 @@
   if (!CATS.includes(cfg.category)) cfg.category = CATS[0];
   // Genres switched on, per category. At first this was one list for gaming.
   const saved = Array.isArray(cfg.genres) ? { gaming: cfg.genres } : cfg.genres || {};
-  if (Array.isArray(saved.tech) && !saved.coding) saved.coding = saved.tech.flatMap(g => g === 'coding' ? ['syntax', 'tools'] : g);
   cfg.genres = {};
   for (const c of CATS) {
     const on = genresOf(c).filter(g => Array.isArray(saved[c]) && saved[c].includes(g));

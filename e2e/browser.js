@@ -207,7 +207,7 @@ const checks = {
     await p.shot('fiction');
     await p.click('[data-genre=horror]');
     await p.click('[data-cat=coding]');
-    assert.deepEqual(await lit(), ['syntax', 'tools', 'web', 'data', 'security', 'media']);
+    assert.deepEqual(await lit(), ['frontend', 'backend', 'sql', 'python', 'devops', 'systems']);
     await p.waitForTimeout(200); await p.shot('coding genres');
     await p.click('[data-cat=gaming]');
     assert.deepEqual(await lit(), ['retro']);
@@ -223,13 +223,13 @@ const checks = {
     await p.evaluate(() => localStorage.setItem('bertype.settings', '{"category":"tech","genres":{"tech":["coding","hardware"]}}'));
     await p.reload();
     assert.equal(await p.textContent('#cats [aria-pressed=true]'), 'coding', 'tech is coding again');
-    assert.deepEqual(await lit(), ['syntax', 'tools']);
+    assert.equal((await lit()).length, 6, 'genres that no longer exist are ignored');
   },
 
   async 'coding'(b, device) {
     const p = await open(b, device ? devices[device] : { viewport: { width: 1280, height: 760 } });
     await p.click('[data-cat=coding]');
-    await p.click('[data-toggle=punctuation]');
+    await p.click('[data-toggle=punctuation]'); await p.click('[data-toggle=numbers]');
     const widest = await p.evaluate(() => {
       let over = -Infinity;
       for (let n = 0; n < 25; n++) {
@@ -248,6 +248,10 @@ const checks = {
     await p.keyboard.press('Escape');
     await p.waitForTimeout(400);
     await p.shot('coding menu ' + (device || 'desktop'));
+    for (const g of ['frontend', 'backend', 'python', 'devops', 'systems']) await p.click(`[data-genre=${g}]`);
+    await p.click('[data-toggle=numbers]');
+    await p.waitForTimeout(300);
+    await p.shot('coding sql ' + (device || 'desktop'));
   },
   async 'coding on a small phone'(b) { await checks.coding(b, 'Galaxy S9+'); },
 

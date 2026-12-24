@@ -9,13 +9,13 @@ A typing test inside a dark atomic purple handheld. No build step and no depende
 - **Categories**: gaming, coding, fiction, everyday and cars, about 1000 to 1700 words each, picked from the bar at the bottom of the screen.
 - **Genres**: every category has five or six. All start switched on; toggle any of them and the words follow.
   - gaming: fps, rpg, survival, strategy, retro
-  - coding: syntax, tools, web, data, security, media
+  - coding, by job: frontend (JavaScript, HTML, CSS), backend (Java), sql, python (with data and machine learning), devops (shell, Docker, Git), systems (C, C++)
   - fiction: fantasy, mystery, horror, romance, sci-fi, history
   - everyday: home, food, nature, travel, people, tech
   - cars: parts, driving, racing, garage, models
 - **Theme menu**: seven shell colours and four screen colours, mixed as you like.
 - **Zoom**: when you start typing the handheld comes closer until its screen fills the window, and it moves back when you are done.
-- **Code**: with punctuation on, coding types like code: made-up lines of JavaScript, Python, CSS, HTML, SQL and more; with numbers on, the lines get numbers too.
+- **Code**: with punctuation on, coding types like code, and only the kind the picked jobs write: just SQL with only sql on; with numbers on, the lines get numbers too.
 - **No quick repeats**: words are dealt from a shuffled deck, so a word never returns within 60 words.
 - **Phones**: detected automatically. Tap the words to type; while the on-screen keyboard is open only the timer and words show, and closing it brings the menus back.
 - **Focus**: while you type, every menu and button fades out and is switched off.

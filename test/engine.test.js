@@ -138,24 +138,33 @@ test('picked genres decide the words', () => {
   assert.ok(two.includes('sniper') && two.includes('paladin') && !two.includes('trebuchet'));
 });
 
-test('code uses names from the picked genres', () => {
-  const next = generator('coding', { punctuation: true, genres: ['data'] });
-  const code = Array.from({ length: 4000 }, next).join(' ');
-  assert.match(code, /tensor|schema|dataset/);
-  assert.doesNotMatch(code, /podcast|phishing|flexbox/);
+const SIGNS = {
+  frontend: /useState|<div|display:|useRef/, backend: /@GetMapping|ArrayList/, sql: /SELECT|WHERE/,
+  python: /\bdef |import pandas|elif/, devops: /docker|kubectl|git /, systems: /#include|std::|malloc/
+};
+
+test('each coding job types only its own kind of code', () => {
+  assert.deepEqual(Object.keys(CATEGORIES.coding.code), Object.keys(CATEGORIES.coding.genres));
+  for (const job of Object.keys(SIGNS)) {
+    const take = numbers => { const next = generator('coding', { punctuation: true, numbers, genres: [job] }); return Array.from({ length: 4000 }, next).join(' '); };
+    const code = take(false);
+    for (const [other, sign] of Object.entries(SIGNS)) assert.equal(sign.test(code), other === job, `${other} code in ${job}`);
+    assert.doesNotMatch(code, /[0-9]/, job);
+    assert.match(take(true), /[0-9]/, job);
+  }
+  const next = generator('coding', { punctuation: true, genres: ['sql', 'python'] });
+  const both = Array.from({ length: 4000 }, next).join(' ');
+  for (const [job, sign] of Object.entries(SIGNS)) assert.equal(sign.test(both), ['sql', 'python'].includes(job), job);
 });
 
 test('coding with punctuation types like code', () => {
   const take = opts => { const next = generator('coding', opts); return Array.from({ length: 6000 }, next); };
-  const code = take({ punctuation: true });
-  assert.ok(CATEGORIES.coding.words.length >= 800);
-  for (const w of code) {
+  for (const numbers of [false, true]) for (const w of take({ punctuation: true, numbers })) {
     assert.match(w, /^[\x21-\x7e]+$/);
-    assert.doesNotMatch(w, /[0-9]|--|\.\.\.|\{(vb|ab|AB|px)\}|undefined/, w);
+    assert.doesNotMatch(w, /--|\.\.\.|\{(vb|ab|AB|[tmdvnABC])\}|undefined/, w);
     assert.ok(w.length <= 28, w);
   }
-  const text = code.join(' ');
-  for (const bit of ['const ', '=> ', '):', 'def ', 'SELECT ', '</div>']) assert.ok(text.includes(bit), bit);
-  assert.match(take({ punctuation: true, numbers: true }).join(' '), /[0-9]px/);
+  const text = take({ punctuation: true }).join(' ');
+  for (const [job, sign] of Object.entries(SIGNS)) assert.match(text, sign, job);
   assert.ok(take({}).every(w => /^[a-z]+$/.test(w)), 'plain words without punctuation');
 });

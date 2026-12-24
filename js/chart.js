@@ -1,4 +1,4 @@
-/* The results graph: running wpm and raw, per-second burst, and a strip of error marks. */
+/* The results graph: running wpm and raw, per-second burst, with a cross on the wpm line wherever a mistake was made. */
 const Chart = (() => {
   const SERIES = [
     { key: 'burst', name: 'burst' },
@@ -33,7 +33,10 @@ const Chart = (() => {
       if (i % every === 0 && Number.isInteger(p.t)) s += `<text x="${x(p.t)}" y="${H - 4}" text-anchor="middle">${p.t}</text>`;
     });
     for (const { key } of SERIES) s += `<path class="line l-${key}" d="M${data.map(p => x(p.t).toFixed(1) + ' ' + y(p[key]).toFixed(1)).join('L')}"/>`;
-    for (const p of data) if (p.errors) s += `<path class="err" d="M${x(p.t) - 4} ${T}l8 8m0 -8l-8 8"/>`;
+    // Seconds with a mistake get a cross right on the wpm line, on a small gap so it stands out.
+    const k = Math.min(5, Math.max(3, (W - L - R) / data.length * 0.6));   // smaller when seconds sit close together
+    for (const p of data) if (p.errors) s += `<circle class="err-gap" cx="${x(p.t)}" cy="${y(p.wpm)}" r="${k * 2}"/>`;
+    for (const p of data) if (p.errors) s += `<path class="err" stroke-width="${k * 0.7}" d="M${x(p.t) - k} ${y(p.wpm) - k}l${2 * k} ${2 * k}m0 ${-2 * k}l${-2 * k} ${2 * k}"/>`;
     s += `<path id="cross" class="cross" d=""/>`;
     svg.innerHTML = s;
     geo = { x, W, H };

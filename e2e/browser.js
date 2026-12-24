@@ -29,12 +29,12 @@ const checks = {
     await p.waitForTimeout(700);
     assert.equal(await p.textContent('#timer'), '15', 'timer waits for the first key');
     const t0 = Date.now();
-    await p.keyboard.type(w[0] + ' ' + w[1].slice(0, 2));
-    assert.ok(await p.gap(1, 2) < 4, 'caret sits on the next letter');
-    assert.equal(await p.$$eval('#menu, #carts, #hardware', e => e.every(x => x.inert)), true, 'menus are off while typing');
+    await p.keyboard.type(w[0] + ' ');
+    assert.ok(await p.gap(1, 0) < 4, 'caret sits on the next letter');
+    assert.equal(await p.$$eval('#menu, #genres, #carts, #hardware', e => e.every(x => x.inert)), true, 'menus are off while typing');
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.textContent('.word .ok'), w[0][0], 'arrow keys do nothing mid-test');
-    await p.keyboard.type(w[1].slice(2) + ' ');
+    await p.keyboard.type(w[1] + ' ');
     for (let i = 2; Date.now() - t0 < 15200; i++) {
       await p.keyboard.type((i % 9 === 4 ? 'x' : '') + w[i % w.length] + ' ', { delay: 60 });
       if (i === 20) await p.shot('typing');
@@ -111,27 +111,64 @@ const checks = {
     await p.click('#b-b'); await p.click('#b-select');
     await p.shot('teal');
     await p.reload(); await p.waitForTimeout(1500);
-    const on = await p.$$eval('#lcd [aria-pressed=true]', e => e.map(x => x.textContent));
+    const on = await p.$$eval('#menu [aria-pressed=true], #carts [aria-pressed=true]', e => e.map(x => x.textContent));
     assert.deepEqual(on, ['timed', '60', 'punctuation', 'fiction'], 'settings survive a reload');
     await p.click('#b-b'); await p.shot('berry');
     await p.click('#b-b'); await p.shot('pocket');
     await p.click('#b-b'); await p.shot('atomic');
   },
 
-  async 'phone'(b) {
-    const p = await open(b, devices['iPhone 13']);
-    await p.shot('phone');
+  async 'genres'(b) {
+    const p = await open(b, { viewport: { width: 1280, height: 760 } });
+    const lit = () => p.$$eval('#genres [aria-pressed=true]', e => e.map(x => x.textContent));
+    const only = async list => p.evaluate(l => {
+      const ok = new Set([...l.flatMap(g => Words.CATEGORIES.gaming.genres[g]), ...Words.CATEGORIES.gaming.core, ...Words.GLUE]);
+      return [...document.querySelectorAll('.word')].map(w => w.textContent).filter(w => !ok.has(w));
+    }, list);
+    assert.deepEqual(await lit(), ['all'], 'all genres are on by default');
+    await p.shot('genres-all');
+    await p.click('[data-genre=fps]');
+    assert.deepEqual(await lit(), ['fps']);
+    assert.deepEqual(await only(['fps']), []);
+    await p.click('[data-genre=racing]');
+    assert.deepEqual(await lit(), ['fps', 'racing']);
+    assert.deepEqual(await only(['fps', 'racing']), []);
+    await p.waitForTimeout(300);
+    await p.shot('genres-two');
+    await p.reload(); await p.waitForTimeout(1500);
+    assert.deepEqual(await lit(), ['fps', 'racing'], 'genres survive a reload');
+    const top = () => p.$eval('#carts', e => e.getBoundingClientRect().top), before = await top();
+    await p.click('[data-cat=space]');
+    assert.equal(await p.isVisible('#genres'), false, 'genres only show for gaming');
+    assert.equal(await top(), before, 'the category bar does not move');
+    await p.click('[data-cat=gaming]');
+    await p.click('[data-genre=fps]'); await p.click('[data-genre=racing]');
+    assert.deepEqual(await lit(), ['all'], 'nothing picked means all');
+  },
+
+  async 'phone'(b, device = 'iPhone 13') {
+    const p = await open(b, devices[device]);
+    await p.shot(device + '');
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    const fits = await p.evaluate(() => {
+      const v = document.getElementById('view').offsetHeight, line = document.querySelector('.word').offsetHeight;
+      return { lines: v / line, cut: [...document.querySelectorAll('#lcd button')].filter(b => b.offsetWidth && b.scrollWidth > b.offsetWidth + 3).map(b => b.textContent) };
+    });
+    assert.ok(fits.lines > 2.9, 'three lines of words fit: ' + fits.lines);
+    assert.deepEqual(fits.cut, [], 'no button label is cut off');
     await p.tap('#b-a');
     await p.tap('#view');
     await p.keyboard.type((await p.words())[0] + ' ');
     await p.waitForTimeout(3000);
-    await p.shot('phone-typing');
+    await p.shot(device + '-typing');
     await p.tap('#finish');
     await p.waitForTimeout(300);
-    await p.shot('phone-results');
+    await p.shot(device + '-results');
     assert.ok(await p.shown('#results'));
-  }
+    assert.ok(await p.evaluate(() => document.getElementById('again').getBoundingClientRect().bottom <= document.getElementById('results').getBoundingClientRect().bottom), 'next test button is in view');
+  },
+
+  async 'small phone'(b) { await checks.phone(b, 'Galaxy S9+'); }
 };
 
 (async () => {

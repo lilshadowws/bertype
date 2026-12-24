@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { Test, consistency } = require('../js/engine.js');
-const { CATEGORIES, GAP, generator } = require('../js/words.js');
+const { CATEGORIES, GAP, GLUE, pool, generator } = require('../js/words.js');
 
 const make = (list, seconds) => { let n = 0; return new Test({ next: () => list[n++ % list.length], seconds }); };
 const type = (t, s, from = 0, step = 100) => [...s].forEach((c, i) => t.key(c, from + i * step));
@@ -115,4 +115,19 @@ test('no word comes back within the gap, even across restarts', () => {
     const last = {};
     seen.forEach((w, n) => { if (w in last) assert.ok(n - last[w] > GAP, `${name}: ${w} after ${n - last[w]}`); last[w] = n; });
   }
+});
+
+test('picked genres decide the words', () => {
+  const { genres, core, words } = CATEGORIES.gaming;
+  assert.equal(pool('gaming', []).words, words);
+  for (const g of Object.keys(genres)) {
+    assert.ok(genres[g].length >= 180 && genres[g].every(w => /^[a-z]+$/.test(w)), g);
+    const next = generator('gaming', { genres: [g] });
+    const allowed = new Set([...genres[g], ...core, ...GLUE]), seen = [];
+    for (let n = 0; n < 1500; n++) { const w = next(); assert.ok(allowed.has(w), `${w} in ${g}`); seen.push(w); }
+    seen.forEach((w, n) => assert.ok(!seen.slice(Math.max(0, n - GAP), n).includes(w), `${w} repeats too soon in ${g}`));
+    assert.ok(seen.filter(w => genres[g].includes(w)).length > 900, `${g} words lead`);
+  }
+  const two = pool('gaming', ['fps', 'rpg']).words;
+  assert.ok(two.includes('sniper') && two.includes('paladin') && !two.includes('hairpin'));
 });

@@ -14,51 +14,123 @@
     gaming: {
       label: 'gaming',
       glue: 0.2,
-      words: split(`
-        player level boss loot quest score combo health mana armor shield sword spawn respawn checkpoint inventory
-        dungeon raid guild party tank healer rogue mage ranger warrior critical damage buff nerf cooldown stamina
-        experience grind farm craft potion scroll chest key door secret bonus stage world castle tower maze puzzle
-        platform jump dash dodge block parry strike punch kick aim reload sniper ammo grenade squad lobby queue match
-        ranked casual ladder season trophy medal unlock achievement speedrun glitch patch update server lag ping frame
-        pixel sprite tile arcade console cartridge controller joystick trigger button pause start select save load
-        continue retry victory defeat survive explore build mine hunt stealth sneak ambush flank capture flag base
-        turret minion lane jungle gank crystal portal warp teleport summon spell fireball frost lightning poison ghost
-        zombie dragon slime goblin skeleton knight wizard hero villain rival champion legend rookie veteran tournament
-        bracket stream clip coins gems tokens shop upgrade skin emote avatar class perk skill tree meta strategy reflex
-        timing rhythm racer drift turbo lap finish power life extra cheat code easter egg credits remake sequel indie
-        retro handheld battery link cable trade battle archer paladin cleric druid monk bard necromancer assassin
-        berserker summoner hunter gunner pilot soldier scout medic engineer commander captain general bandit pirate
-        ninja samurai cyborg robot alien mutant vampire werewolf witch troll orc elf dwarf giant golem demon angel
-        spirit beast hydra phoenix griffin kraken wyvern basilisk mimic spider scorpion serpent wolf boar raptor axe
-        hammer dagger spear bow arrow crossbow staff wand blade katana scythe whip mace lance musket pistol rifle
-        shotgun cannon rocket laser plasma railgun launcher turbine explosive landmine tripwire decoy smoke flash
-        silencer scope barrel magazine holster helmet gauntlet boots cloak cape amulet ring belt relic artifact rune
-        gemstone emerald ruby sapphire diamond obsidian iron steel copper silver gold leather cloth timber stone clay
-        brick torch lantern rope bridge tunnel cavern cave ruins temple shrine crypt graveyard swamp desert
-        tundra volcano island forest mountain canyon village kingdom empire fortress outpost arena stadium racetrack
-        garage hangar bunker laboratory reactor factory harbor market tavern blacksmith merchant vendor auction barter
-        currency wallet jackpot reward prize treasure rare epic legendary mythic common uncommon exotic unique
-        enchanted cursed blessed tier rank rating points streak multiplier highscore leaderboard record timer countdown
-        overtime round halftime penalty referee scoreboard spectator replay highlight broadcast commentary caster
-        esports teammate opponent enemy ally neutral faction clan alliance crew duo trio solo versus cooperative
-        multiplayer campaign tutorial prologue chapter epilogue cutscene dialogue choice ending storyline questline
-        objective marker waypoint compass minimap radar map menu options settings difficulty normal nightmare
-        hardcore permadeath sandbox survival horror shooter fighter platformer roguelike simulator adventure
-        roleplay tactics tower defense deckbuilder card dice board pinball racing sports fishing cooking farming
-        mining crafting smelting forging brewing gathering harvest resource wood ore fuel energy hunger thirst
-        oxygen shelter campfire tent backpack slot stack hotbar toolbar cursor crosshair keybind macro sensitivity
-        keyboard mouse headset monitor refresh resolution texture shader polygon render lighting shadow particle
-        physics ragdoll collision hitbox hurtbox animation knockback stun freeze burn bleed slow haste silence root
-        taunt aggro kite juke bait rotate push retreat defend attack charge slam uppercut combo grapple throw counter
-        cancel buffer input swing slash stab shoot blast smash crush climb swim glide hover sprint crouch slide roll
-        vault wallrun swap equip drop pickup consume revive rescue escort deliver destroy sabotage infiltrate
-        detonate defuse plant spike bomb payload objective zone circle storm airdrop parachute vehicle
-        motorcycle speedboat helicopter spaceship mech hoverboard kart nitro boost shortcut chicane pitstop podium
-        cabinet joypad bumper rumble vibration port adapter charger dock screen backlight speaker volume soundtrack
-        chiptune melody jingle palette bitmap scanline cathode floppy disc download install launch beta alpha demo
-        release developer publisher studio engine modding community forum wiki guide walkthrough completionist
-        collectible hidden mystery riddle lever switch pressure plate locked trapdoor pitfall spikes lava conveyor
-        springboard bounce coin mushroom flower star cloud pipe flagpole banana shell bubble balloon carousel`)
+      // Words that fit any game; they stay in the mix whichever genres are picked.
+      core: split(`
+        player level score health power life extra start select save load continue retry pause menu options settings
+        victory defeat world stage round match queue lobby server ping lag patch update glitch frame controller
+        joystick trigger button bumper rumble vibration keyboard mouse headset monitor refresh resolution console
+        handheld battery charger adapter dock download install launch release beta alpha demo developer publisher
+        studio engine modding community forum wiki guide walkthrough streamer stream clip replay highlight spectator
+        commentary caster broadcast esports tournament bracket champion legend rookie veteran rival opponent teammate
+        multiplayer solo duo trio versus cooperative crossplay difficulty normal hardcore casual nightmare achievement
+        trophy medal unlock season tutorial sensitivity keybind macro input buffer texture shader polygon render
+        lighting shadow physics animation soundtrack volume speaker screen backlight port gamer gameplay noob clutch
+        sequel remake remaster indie franchise simulator sandbox shop skin emote avatar cosmetic toolbar hotbar cursor
+        particle ragdoll circle zone marker completionist prize`),
+      genres: {
+        fps: split(`
+          aim reload sniper rifle pistol shotgun musket carbine revolver submachine machinegun railgun launcher cannon
+          rocket grenade explosive landmine tripwire decoy smoke flash flashbang silencer suppressor scope barrel
+          magazine holster ammo bullet tracer casing recoil spread spray burst automatic crosshair reticle hipfire
+          headshot bodyshot wallbang ricochet penetration killstreak killcam frag multikill ace assist squad soldier
+          sergeant scout medic engineer gunner commander captain operator marksman recon assault breacher defuse
+          detonate plant spike bomb payload objective capture flag hill domination deathmatch elimination overtime
+          halftime economy loadout attachment grip stock muzzle laser plasma optics thermal infrared radar drone
+          turret barricade cover flank rush peek prefire corner angle chokepoint crossfire camper rotate push retreat
+          defend attack charge strafe crouch slide sprint jump prone lean climb vault wallrun jetpack grapple
+          parachute airdrop airstrike mortar artillery tank helicopter humvee bunker trench outpost hangar warehouse
+          rooftop rampart sandbag armor helmet vest shield stun freeze scoreboard ranked spawn respawn checkpoint
+          enemy ally mission campaign cyborg alien mutant shoot blast hitbox tracking flick reflex timing instinct
+          accuracy precision stealth ambush infiltrate sabotage extraction hostage battlefield warzone frontline
+          ceasefire reinforcements ammunition firearm bayonet knife melee tactical silent footsteps callout comms
+          coordinate lockdown revive escort destroy turbine vehicle mech pilot hurtbox zone neutral`),
+        rpg: split(`
+          quest boss loot dungeon raid guild party healer rogue mage ranger warrior archer paladin cleric druid monk
+          bard necromancer assassin berserker summoner sorcerer alchemist barbarian shaman templar inquisitor critical
+          damage buff nerf debuff cooldown stamina mana experience grind potion elixir scroll chest key door secret
+          shield sword armor inventory crystal gemstone emerald ruby sapphire diamond obsidian silver gold spell
+          fireball frost lightning poison curse blessing ritual incantation summon teleport portal rune relic artifact
+          amulet talisman ring belt cloak cape boots gauntlet robe circlet crown tome grimoire staff wand axe hammer
+          dagger spear bow arrow crossbow blade katana scythe whip mace lance halberd flail knight wizard hero villain
+          dragon wyvern griffin phoenix hydra kraken basilisk mimic goblin skeleton orc elf dwarf giant troll golem
+          demon angel spirit ghost vampire werewolf witch slime ogre lich minotaur imp fairy beast companion familiar
+          tavern innkeeper blacksmith merchant vendor auction barter currency reward treasure rare epic legendary
+          mythic common uncommon exotic unique enchanted cursed blessed tier rank attribute strength dexterity
+          intelligence wisdom charisma constitution luck perk skill tree class build stat multiplier dialogue choice
+          ending storyline questline prologue chapter epilogue cutscene faction reputation alignment kingdom castle
+          temple shrine crypt ruins cavern village realm prophecy destiny chosen roleplay adventure initiative dice
+          roll tank aggro taunt haste slow silence bleed burn root slash stab equip knockback kite wallet mystery
+          serpent graveyard hunter slot consume`),
+        survival: split(`
+          hunger thirst oxygen shelter campfire tent backpack craft crafting build explore mine mining hunt hunting
+          fishing cooking farming farm gather gathering harvest smelting forging brewing resource wood timber stone
+          clay brick ore coal iron steel copper leather cloth fiber rope torch lantern axe pickaxe shovel hatchet
+          knife spear bow arrow trap snare bait hook net raft canoe island jungle desert tundra swamp forest mountain
+          cave volcano canyon ocean river waterfall storm blizzard drought flood lightning heatwave frostbite fever
+          infection wound bandage splint medicine antidote herbs berries mushroom roots coconut fish meat jerky
+          canteen water filter boil purify rations canned expired scavenge salvage loot supplies stash crate container
+          locker barricade fence wall gate spikes watchtower generator fuel gasoline engine battery flashlight flare
+          radio signal beacon rescue escape stranded castaway shipwreck crash wreckage survivor stranger bandit raider
+          trader settlement outpost camp base horde zombie undead infected walker mutant parasite outbreak apocalypse
+          wasteland radiation fallout bunker silo abandoned nightfall darkness daylight sunrise temperature warmth
+          insulation blanket fur hide bone feather wolf bear boar deer shark spider snake raptor predator prey tracks
+          trail compass map waypoint landmark permadeath starvation exhaustion stamina endurance sanity fear panic
+          silence horror creature monster lurking sneak run repair durability workbench furnace anvil kiln loom garden
+          seeds soil compost well pump tower scrap metal wire nails hammer saw survive hunter scorpion graveyard
+          consume drop equip stack slot`),
+        strategy: split(`
+          strategy tactics base turret minion lane jungle gank tower defense clan alliance empire kingdom colony
+          nation civilization republic dynasty diplomacy treaty truce betrayal espionage spy envoy ambassador advisor
+          general commander captain lieutenant army legion battalion platoon squadron regiment cavalry infantry archer
+          pikeman swordsman catapult trebuchet ballista siege ram wall moat fortress citadel stronghold garrison
+          barracks armory stable academy university library market harbor shipyard granary sawmill quarry mine farm
+          windmill refinery factory laboratory reactor research technology upgrade wonder monument capital city
+          village settler worker scout explorer trade caravan route gold food wood stone iron oil energy crystal
+          mineral resource income tax tribute budget economy supply population territory border frontier province
+          region hex grid tile terrain hill river forest fog minimap scouting vision ward macro micro command queue
+          hotkey rally formation phalanx flanking retreat ambush skirmish conquest invasion occupation expansion rush
+          turtle boom timing opening midgame endgame counter meta draft ban pick hero support carry creep camp
+          objective nexus throne crown king queen bishop knight rook pawn castle checkmate stalemate gambit sacrifice
+          board card deck deckbuilder shuffle draw hand discard mulligan dice token meeple turn phase action
+          initiative advantage dominance victory surrender score plan predict bluff outsmart outplay allocate manage
+          recruit deploy fortify besiege conquer annex negotiate deterrence logistics puzzle riddle balance
+          leaderboard rating points artillery bomber fleet carrier submarine destroyer battleship neutral deliver
+          escort destroy zone mech`),
+        racing: split(`
+          racer race racetrack circuit track lap finish grid pole podium checkered flag drift turbo nitro boost
+          shortcut chicane hairpin apex corner straight bend curve oval loop ramp jump bridge tunnel pitstop pit crew
+          mechanic garage engine piston cylinder exhaust muffler supercharger intake radiator throttle clutch gearbox
+          gear shift upshift downshift transmission differential axle suspension chassis bumper spoiler diffuser
+          fender bonnet windshield mirror headlight taillight dashboard steering wheel tire tread rubber slick grip
+          traction skid spinout burnout understeer oversteer brake handbrake accelerate acceleration velocity speed
+          momentum horsepower torque fuel octane gasoline electric hybrid aerodynamic downforce slipstream draft
+          overtake pass block bump collision crash wreck rollover barrier guardrail tarmac asphalt gravel dirt mud
+          sand snow ice rain puddle weather night sunset highway freeway street alley downtown coast mountain desert
+          canyon rally offroad buggy truck pickup motorcycle dirtbike motocross kart karting formula prototype
+          roadster coupe sedan convertible hatchback supercar hypercar muscle tuner vintage classic hoverboard
+          hovercraft speedboat jetski spaceship livery decal paint sponsor team driver champion navigator split sector
+          stopwatch timer countdown ghost record personal qualifying practice warmup standings points season trophy
+          rival police chase pursuit getaway roadblock helicopter siren radar limit simulator cockpit telemetry setup
+          tuning calibration camber stance reflex precision control smooth clean flawless adrenaline reckless
+          daredevil stunt launch gate hoop spectator racing stadium pilot vehicle streak penalty referee`),
+        retro: split(`
+          arcade cabinet coins coin token pixel sprite tile bitmap palette scanline cathode cartridge floppy disc
+          retro classic nostalgia chiptune melody jingle beep joypad joystick button combo highscore leaderboard
+          initials platform platformer jump doublejump dash dodge block parry strike punch kick uppercut throw counter
+          cancel slam smash crush stomp bounce springboard warp pipe flagpole castle princess plumber mushroom flower
+          star cloud banana shell bubble balloon carousel barrel ladder lava pit pitfall trapdoor conveyor switch
+          lever pressure plate locked key door gem gems tokens bonus powerup invincible life lives continue insert
+          credits boss stage world level hidden secret passage maze puzzle falling stacking brick paddle ball pinball
+          flipper tilt bumper plunger jackpot multiball invader spaceship asteroid laser saucer alien shooter shooting
+          bullet swarm wave formation starfield galaxy robot ninja samurai pirate monkey gorilla frog hedgehog caveman
+          dinosaur ghost skeleton bat snake spider pellet cherry fruit fighter brawler tournament arena round knockout
+          juggle juke special taunt grapple rhythm dance beat arrows timing speedrun glitch cheat code easter egg
+          password memory link cable trade battle collect collectible monster creature capsule scrolling sidescroller
+          parallax overworld dungeon sword shield heart hearts potion roguelike permadeath random pattern reflex frame
+          chip sound channel noise triangle square flicker monochrome color handheld battery swap spin roll climb swim
+          glide hover swing rope vine water fire ice desert forest factory airship tower bridge rescue enemy minion
+          chase escape bomb fuse blast explode checkpoint serpent graveyard prize slot mystery streak sports knockback`)
+      }
     },
     fiction: {
       label: 'fiction',
@@ -221,6 +293,7 @@
   /* Words are dealt like cards: a list is shuffled and used up before any of it comes back, and no
    * word returns within the next GAP words. Decks outlive a test, so a restart brings new words too. */
   const GAP = 60;
+  const CORE = 0.12;   // share of general gaming words when only some genres are picked
   const decks = {};
   let recent = [];
 
@@ -249,10 +322,13 @@
     opts = opts || {};
     rng = rng || Math.random;
     const cat = CATEGORIES[category];
+    const { name, words, core } = pool(category, opts.genres);
     let sentence = true;
 
     return function next() {
-      let word = rng() < cat.glue ? deal('glue', GLUE, rng) : deal(category, cat.words, rng);
+      let word = rng() < cat.glue ? deal('glue', GLUE, rng)
+        : core && rng() < CORE ? deal(category + ':core', core, rng)
+        : deal(name, words, rng);
 
       if (opts.numbers && rng() < 0.1) {
         word = String(Math.floor(rng() * Math.pow(10, 1 + Math.floor(rng() * 4))));
@@ -274,6 +350,18 @@
     };
   }
 
-  const api = { CATEGORIES, GLUE, GAP, generator };
+  // With every genre on, the whole gaming library is in play.
+  for (const cat of Object.values(CATEGORIES))
+    if (cat.genres) cat.words = [...new Set([...cat.core, ...Object.values(cat.genres).flat()])];
+
+  /* The words in play for the picked genres. No picks means all of them. */
+  function pool(category, genres) {
+    const cat = CATEGORIES[category];
+    const picked = cat.genres ? Object.keys(cat.genres).filter(g => (genres || []).includes(g)) : [];
+    if (!picked.length) return { name: category, words: cat.words, core: null };
+    return { name: category + ':' + picked.join('+'), words: [...new Set(picked.flatMap(g => cat.genres[g]))], core: cat.core };
+  }
+
+  const api = { CATEGORIES, GLUE, GAP, pool, generator };
   if (typeof module !== 'undefined') module.exports = api; else root.Words = api;
 })(this);

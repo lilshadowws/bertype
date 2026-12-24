@@ -134,12 +134,21 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 kbd { font: inherit; opacity: .65; margin-left: 6px; }
 
 /* ---------- categories ---------- */
-#carts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 14px; }
-#cat-label { color: var(--soft); font-size: 21px; margin-bottom: 5px; }
+#carts, #genres { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 14px; }
+#cat-label, #genre-label { color: var(--soft); font-size: 21px; margin-bottom: 5px; }
+
+/* Genres belong to the gaming category, so they sit just above it and are quieter: smaller keys that
+   light their letters instead of the whole face. Their space stays reserved, so nothing jumps. */
+#genres { margin-bottom: 6px; }
+#genres.off { visibility: hidden; opacity: 0; }
+#genres button { min-height: 28px; padding: 0 10px; font-size: 19px; --rise: 4px; }
+#genre-label { font-size: 19px; }
+#genres button[aria-pressed=true] { --face: var(--wall); --edge: #0006; --rise: 1px; color: var(--accent); }
+#genres button:active { --rise: 0px; translate: 0 4px; }
 
 /* ---------- typing: only the words are left ---------- */
-#menu, #carts, #hardware, #brand, #pcb { transition: opacity .3s; }
-.typing #menu, .typing #carts, .typing #brand, .typing #led span { opacity: 0; }
+#menu, #genres, #carts, #hardware, #brand, #pcb { transition: opacity .3s; }
+.typing #menu, .typing #genres, .typing #carts, .typing #brand, .typing #led span { opacity: 0; }
 .typing #hardware { opacity: .12; }
 .typing #pcb { opacity: .12; }
 .typing #shell::after { opacity: .62; }
@@ -164,12 +173,13 @@ kbd { font: inherit; opacity: .65; margin-left: 6px; }
 .grid { stroke: var(--wall); stroke-width: 1; }
 .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .l-wpm { stroke: var(--c-wpm); stroke-width: 3; } .l-raw { stroke: var(--c-raw); stroke-dasharray: 7 5; } .l-burst { stroke: var(--c-burst); }
-.err { stroke: var(--bad); stroke-width: 2; }
+.err { fill: none; stroke: var(--bad); stroke-linecap: round; }
+.err-gap { fill: var(--lcd); }
 .cross { stroke: var(--soft); }
 #legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; font-size: 18px; color: var(--soft); }
 #legend i, #tip i { display: inline-block; width: 16px; margin-right: 6px; vertical-align: middle; border-top: 3px solid; font-style: normal; }
 .s-wpm { color: var(--c-wpm); } .s-raw { color: var(--c-raw); border-top-style: dashed !important; } .s-burst { color: var(--c-burst); }
-i.s-errors { border: 0 !important; color: var(--bad); line-height: 1; text-align: center; }
+i.s-errors { border: 0 !important; color: var(--bad); font-size: 26px; line-height: 14px; text-align: center; }
 #tip { position: absolute; top: 34px; display: grid; padding: 6px 10px; font-size: 18px; line-height: 1.15; color: var(--soft); background: var(--panel); box-shadow: 0 0 0 2px var(--lcd); pointer-events: none; white-space: nowrap; }
 #tip b { color: var(--ink); font-weight: 400; } #tip em { font-style: normal; }
 #stats { grid-area: stats; margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 26px; }
@@ -232,6 +242,11 @@ i.s-errors { border: 0 !important; color: var(--bad); line-height: 1; text-align
   #lcd { padding: 8px 10px; }
   .group button { padding: 0 10px; font-size: 20px; }
   #menu { gap: 4px 12px; }
+  #genres { margin-bottom: 4px; }
+  #genres .group { gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  #genres button { flex: none; padding: 0 5px; font-size: 16px; }
+  #genre-label { display: none; }
+  #status { height: 40px; } #after { min-height: 44px; }
   #cat-label { width: 100%; text-align: center; margin: 0; font-size: 18px; line-height: 1; }
   #hardware { grid-template-columns: auto 1fr auto; grid-template-areas: "d . ab" "p p p"; gap: 4px; padding: 0 8px; }
   #dpad { grid-area: d; } #ab { grid-area: ab; gap: 12px; } #pills { grid-area: p; justify-content: center; gap: 30px; }
@@ -241,6 +256,13 @@ i.s-errors { border: 0 !important; color: var(--bad); line-height: 1; text-align
   #r-best { width: 100%; }
   .finished #menu, .finished #hardware { display: none; }
 }
-@media (max-height: 600px) { #hardware, #brand { display: none; } #bezel { padding-bottom: 12px; } }
-@media (max-height: 460px) { .typing #menu, .typing #carts { display: none; } #after { min-height: 44px; } }
+@media (max-width: 380px) {
+  #lcd { padding: 6px; }
+  .group { gap: 4px; } .group button { padding: 0 7px; font-size: 18px; min-height: 30px; }
+  #menu { gap: 2px 8px; }
+  .finished #genres { display: none; }
+  #status { height: 34px; } #timer { font-size: 34px; } #after { min-height: 42px; }
+}
+@media (max-height: 600px) { #genres.off, .finished #genres { display: none; } #hardware, #brand { display: none; } #bezel { padding-bottom: 12px; } }
+@media (max-height: 460px) { .typing #menu, .typing #genres, .typing #carts { display: none; } #after { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -3,6 +3,7 @@
   const root = document.documentElement, body = document.body, input = $('input');
   const TIMES = [15, 30, 60, 120], LCDS = ['atomic', 'teal', 'berry', 'pocket'];
   const CATS = Object.keys(Words.CATEGORIES);
+  const GENRES = Object.keys(Words.CATEGORIES.gaming.genres);
   const touch = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 
   /* ---------- saved settings ---------- */
@@ -10,10 +11,11 @@
     get(k, fallback) { try { return JSON.parse(localStorage.getItem('bertype.' + k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem('bertype.' + k, JSON.stringify(v)); } catch { /* private window */ } }
   };
-  const cfg = { mode: 'time', seconds: 30, category: 'gaming', punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
+  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: [], punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
   if (!['time', 'zen'].includes(cfg.mode)) cfg.mode = 'time';
   if (!TIMES.includes(cfg.seconds)) cfg.seconds = 30;
   if (!CATS.includes(cfg.category)) cfg.category = CATS[0];
+  cfg.genres = Array.isArray(cfg.genres) ? GENRES.filter(g => cfg.genres.includes(g)) : [];   // empty means all
   if (!LCDS.includes(cfg.lcd)) cfg.lcd = LCDS[0];
 
   /* ---------- menu ---------- */
@@ -23,6 +25,7 @@
   $('extras').innerHTML = button('data-toggle="punctuation"', 'punctuation') + button('data-toggle="numbers"', 'numbers');
 
   $('cats').innerHTML = CATS.map(c => button(`data-cat="${c}"`, Words.CATEGORIES[c].label)).join('');
+  $('genre-keys').innerHTML = button('data-genre="all"', 'all') + GENRES.map(g => button(`data-genre="${g}"`, g)).join('');
 
   function paint() {
     const press = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', on(b.dataset)));
@@ -30,6 +33,8 @@
     press('[data-seconds]', d => +d.seconds === cfg.seconds);
     press('[data-toggle]', d => cfg[d.toggle]);
     press('[data-cat]', d => d.cat === cfg.category);
+    press('[data-genre]', d => d.genre === 'all' ? !cfg.genres.length : cfg.genres.includes(d.genre));
+    $('genres').classList.toggle('off', cfg.category !== 'gaming');
     root.dataset.lcd = cfg.lcd;
     body.classList.toggle('zen', cfg.mode === 'zen');
     $('b-a').lastElementChild.textContent = cfg.mode === 'zen' ? 'timed' : 'zen';
@@ -40,6 +45,12 @@
     Object.assign(cfg, change);
     store.set('settings', cfg);
     paint();
+  }
+  /* "all" is on by default. Picking a genre narrows to it, further picks add to it, and picking
+   * every genre or none is the same as "all". */
+  function pickGenre(g) {
+    const on = g === 'all' ? [] : GENRES.filter(x => (x === g) !== cfg.genres.includes(x));
+    change({ genres: on.length === GENRES.length ? [] : on });
   }
   const change = c => { set(c); load(); };
 
@@ -130,7 +141,7 @@
     body.classList.toggle('typing', on);
     body.classList.remove('idle');
     // Everything except the words is switched off, not just faded.
-    for (const id of ['menu', 'carts', 'hardware']) $(id).inert = on;
+    for (const id of ['menu', 'genres', 'carts', 'hardware']) $(id).inert = on;
   }
 
   function begin() {
@@ -164,7 +175,8 @@
   let shownAt = 0;
   function showResults(r) {
     const n = v => Math.round(v), zen = cfg.mode === 'zen';
-    const key = ['best', cfg.mode, cfg.seconds, cfg.category, +cfg.punctuation, +cfg.numbers].join('.');
+    const genres = cfg.category === 'gaming' ? cfg.genres : [];
+    const key = ['best', cfg.mode, cfg.seconds, cfg.category, +cfg.punctuation, +cfg.numbers, ...genres].join('.');
     const best = store.get(key, 0), valid = !zen && r.accuracy >= 50 && r.idle < 7 && r.wpm > 0;
     if (valid && r.wpm > best) store.set(key, r.wpm);
 
@@ -178,7 +190,7 @@
     const c = r.counts, mins = Math.floor(r.time / 60), secs = n(r.time - mins * 60);
     const extras = ['punctuation', 'numbers'].filter(k => cfg[k]).join(', ');
     const rows = [
-      ['test', `${zen ? 'zen' : 'timed ' + cfg.seconds}, ${Words.CATEGORIES[cfg.category].label}${extras ? ', ' + extras : ''}`],
+      ['test', `${zen ? 'zen' : 'timed ' + cfg.seconds}, ${Words.CATEGORIES[cfg.category].label}${genres.length ? ' (' + genres.join(', ') + ')' : ''}${extras ? ', ' + extras : ''}`],
       ['raw', n(r.raw)],
       ['consistency', n(r.consistency) + '%'],
       ['words', r.words],
@@ -295,6 +307,7 @@
     else if (d.seconds) change({ mode: 'time', seconds: +d.seconds });
     else if (d.toggle) change({ [d.toggle]: !cfg[d.toggle] });
     else if (d.cat) change({ category: d.cat });
+    else if (d.genre) pickGenre(d.genre);
     else if (d.dir) DIRS[d.dir]();
   });
   $('restart').onclick = $('again').onclick = $('b-start').onclick = () => load();

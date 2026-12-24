@@ -28,6 +28,8 @@ jobs:
           mkdir _site
           cp index.html style.css _site/
           cp -r js fonts _site/
+          # Stamp the version onto script and style addresses, so a browser never mixes old and new files.
+          sed -i -E "s/(href=\"style\.css|src=\"js\/[a-z]+\.js)\"/\1?v=${GITHUB_SHA::8}\"/" _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

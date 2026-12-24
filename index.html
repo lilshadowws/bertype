@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-lcd="atomic">
+<head>
+<meta charset="utf-8">
+<title>bertype</title>
+<meta name="claude:search" content="A typing speed test styled as a dark, see-through purple 1998 handheld game console. Type random words against a 15 to 120 second timer to get words per minute, accuracy and a speed graph, or type along without a clock in zen mode. Word categories are gaming, fiction, everyday and space. Similar to Monkeytype.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A typing test inside a dark atomic purple handheld.">
+<meta name="theme-color" content="#1b0f30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%236b3fb5' d='M3 0h10v16H3z'/%3E%3Cpath fill='%23150c24' d='M4 1h8v7H4z'/%3E%3Cpath fill='%23b9f04b' d='M5 3h1v3H5z'/%3E%3Cpath fill='%23150c24' d='M4 11h3v1H4zM5 10h1v3H5zM10 10h2v2h-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <svg id="pcb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+  <div id="bezel">
+    <div id="led" aria-hidden="true"><i></i><span>power</span></div>
+
+    <div id="lcd">
+      <nav id="menu" aria-label="Test settings">
+        <div class="group" id="modes" role="group" aria-label="Mode"></div>
+        <div class="group" id="times" role="group" aria-label="Seconds"></div>
+        <div class="group" id="extras" role="group" aria-label="Extras"></div>
+      </nav>
+
+      <section id="stage" aria-label="Typing test">
+        <div id="status"><span id="timer"></span><span id="caps" hidden>caps lock is on</span></div>
+        <div id="view">
+          <div id="words" aria-hidden="true"><div id="caret"></div></div>
+          <p id="unfocused"><span class="fine">click here or press any key to focus</span><span class="touch">tap here to start typing</span></p>
+        </div>
+        <input id="input" type="text" aria-label="Type the words shown" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false">
+        <div id="after">
+          <button id="restart" type="button">restart <kbd class="fine">esc</kbd></button>
+          <button id="finish" type="button">finish <kbd class="fine">enter</kbd></button>
+        </div>
+      </section>
+
+      <section id="results" aria-label="Results" tabindex="-1" hidden>
+        <div id="headline">
+          <div class="big"><b id="r-wpm"></b><span>wpm</span></div>
+          <div class="big"><b id="r-acc"></b><span>accuracy</span></div>
+          <p id="r-best"></p>
+        </div>
+        <div id="chart">
+          <div id="legend"></div>
+          <svg id="plot" role="img"></svg>
+          <div id="tip" hidden></div>
+        </div>
+        <dl id="stats"></dl>
+        <div id="actions">
+          <button id="again" type="button">next test <kbd class="fine">enter</kbd></button>
+          <button id="same" type="button">same words</button>
+        </div>
+      </section>
+
+      <div id="carts" role="group" aria-label="Word category"></div>
+      <div id="boot" aria-hidden="true"></div>
+    </div>
+
+    <h1 id="brand" aria-label="bertype color">bertype <span aria-hidden="true"><i>c</i><i>o</i><i>l</i><i>o</i><i>r</i></span></h1>
+  </div>
+
+  <div id="hardware">
+    <div id="dpad" role="group" aria-label="Direction pad">
+      <button type="button" data-dir="up" aria-label="Longer time"></button>
+      <button type="button" data-dir="left" aria-label="Previous category"></button>
+      <button type="button" data-dir="right" aria-label="Next category"></button>
+      <button type="button" data-dir="down" aria-label="Shorter time"></button>
+      <i></i>
+    </div>
+    <div id="pills">
+      <button type="button" id="b-select" aria-pressed="false"><i></i><span>sound off</span></button>
+      <button type="button" id="b-start"><i></i><span>new words</span></button>
+    </div>
+    <div id="ab">
+      <button type="button" id="b-b"><i>B</i><span>palette</span></button>
+      <button type="button" id="b-a"><i>A</i><span>zen</span></button>
+    </div>
+    <div id="speaker" aria-hidden="true"></div>
+  </div>
+</main>
+<script src="js/words.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "bertype",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "e2e": "node e2e/browser.js"
+  }
+}

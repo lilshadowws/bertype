@@ -1,0 +1,39 @@
+# bertype
+
+A typing test inside a dark atomic purple handheld. No build step and no dependencies: open `index.html`.
+
+## What it does
+
+- **Timed**: 15, 30, 60 or 120 seconds. The clock starts on your first key. Afterwards you get wpm, raw, accuracy, consistency, letter counts, a speed graph and your high score.
+- **Zen**: endless random words with no clock. Press Enter when you are done.
+- **Categories**: gaming, fiction, everyday and space, picked from the cartridges at the bottom of the screen.
+- **Focus**: while you type, every menu and button fades out and is switched off.
+
+| Key | Does |
+| --- | --- |
+| Esc, or Tab then Enter | restart with new words |
+| Enter | finish zen, or start the next test from the results |
+| Left / Right | change category (before you start typing) |
+| Up / Down | change time (before you start typing) |
+| Backspace | also steps back into the previous word if it has a mistake |
+
+The console's own buttons work too: the d-pad does the same as the arrow keys, A switches timed and zen, B changes the screen palette, and the two small buttons toggle sound and deal new words.
+
+## Where the design comes from
+
+**[Monkeytype](https://monkeytype.com)**: three visible lines with the active one in the middle, a gliding caret, letters that colour as you go, extra letters added to the word, red underlines on wrong words, and the scoring rules (wpm counts only correctly typed words; fixing a typo does not restore accuracy). Scoring notes: [raw vs wpm](https://gameslikemonkeytype.com/wpm).
+
+**Game Boy Color (1998)**: the see-through [Atomic Purple](https://en.wikipedia.org/wiki/Game_Boy_Color) shell with the board showing, the five-colour wordmark, the red power light, 8x8 one-colour tiles for icons, switchable screen palettes like the [boot-time button combos](https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM), and the two power-on notes, calculated from the [boot ROM's register values](https://docs.rs/crate/neser/1.2.0/source/src/gb/boot_rom.rs).
+
+## Code
+
+| File | Holds |
+| --- | --- |
+| `js/words.js` | word lists; add a category by adding an entry (and an icon in `app.js`) |
+| `js/engine.js` | typing rules and scoring, no DOM |
+| `js/app.js` | screen, keyboard, settings |
+| `js/chart.js`, `js/sound.js`, `js/shell.js` | results graph, sounds, circuit board drawing |
+
+`npm test` runs the scoring tests. `npm run e2e` runs the browser checks and needs Playwright.
+
+Fonts: VT323 and Press Start 2P, both under the SIL Open Font License (`fonts/LICENSE.txt`). Not affiliated with Nintendo or Monkeytype.

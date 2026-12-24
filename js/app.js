@@ -22,11 +22,7 @@
   $('times').innerHTML = TIMES.map(t => button(`data-seconds="${t}" aria-label="${t} seconds"`, t)).join('');
   $('extras').innerHTML = button('data-toggle="punctuation"', 'punctuation') + button('data-toggle="numbers"', 'numbers');
 
-  // 8x8 one-colour tiles, one hex byte per row, like the handheld's own tile format.
-  const ICONS = { gaming: '003c7edbff7e2400', fiction: '00e7e7e7e7e7ff18', everyday: '00183c7eff666600', space: '10383838387c5410' };
-  const tile = hex => '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="' +
-    hex.match(/../g).map((h, y) => [...parseInt(h, 16).toString(2).padStart(8, '0')].map((b, x) => +b ? `M${x} ${y}h1v1h-1z` : '').join('')).join('') + '"/></svg>';
-  $('carts').innerHTML = CATS.map(c => button(`class="cart" data-cat="${c}"`, `<span class="art">${tile(ICONS[c] || ICONS.gaming)}</span><span>${Words.CATEGORIES[c].label}</span>`)).join('');
+  $('cats').innerHTML = CATS.map(c => button(`data-cat="${c}"`, Words.CATEGORIES[c].label)).join('');
 
   function paint() {
     const press = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', on(b.dataset)));
@@ -222,12 +218,12 @@
       let same = 0;
       while (same < had.length && had[same] === next[same]) same++;
       for (let k = had.length; k > same; k--) test.back(false, now);
-      let mistake = false, typed = false;
+      let mistake = false, typed = '';
       for (const ch of next.slice(same)) {
         const bad = test.bad;
-        if (test.key(ch, now)) { typed = true; mistake = test.bad > bad; }
+        if (test.key(ch, now)) { typed = ch; mistake = test.bad > bad; }
       }
-      if (typed) mistake ? Sound.error() : Sound.key();
+      if (typed) mistake ? Sound.error() : typed === ' ' ? Sound.space() : Sound.key();
     }
 
     if (test.running && !body.classList.contains('typing')) begin();
@@ -290,6 +286,7 @@
   $('view').addEventListener('pointerdown', e => { e.preventDefault(); input.focus({ preventScroll: true }); });
 
   /* ---------- clicks ---------- */
+  document.addEventListener('pointerdown', e => { if (e.target.closest('button')) Sound.button(); });
   document.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;

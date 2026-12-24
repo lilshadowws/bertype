@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { Test, consistency } = require('../js/engine.js');
-const { CATEGORIES, generator } = require('../js/words.js');
+const { CATEGORIES, GAP, generator } = require('../js/words.js');
 
 const make = (list, seconds) => { let n = 0; return new Test({ next: () => list[n++ % list.length], seconds }); };
 const type = (t, s, from = 0, step = 100) => [...s].forEach((c, i) => t.key(c, from + i * step));
@@ -98,16 +98,21 @@ test('consistency: steady is 100, uneven is lower', () => {
 
 test('every category yields clean, varied, typable words', () => {
   for (const [name, cat] of Object.entries(CATEGORIES)) {
-    assert.ok(new Set(cat.words).size >= 140, name);
+    assert.ok(new Set(cat.words).size >= 600, name);
     assert.ok(cat.words.every(w => /^[a-z]+$/.test(w)), name);
     const next = generator(name, { punctuation: true, numbers: true });
-    let prev = '';
-    for (let n = 0; n < 2000; n++) {
-      const w = next();
-      assert.match(w, /^[\x21-\x7e]+$/);
-      prev = w;
+    for (let n = 0; n < 2000; n++) assert.match(next(), /^[\x21-\x7e]+$/);
+  }
+});
+
+test('no word comes back within the gap, even across restarts', () => {
+  for (const name of Object.keys(CATEGORIES)) {
+    const seen = [];
+    for (let run = 0; run < 40; run++) {
+      const next = generator(name);
+      for (let n = 0; n < 100; n++) seen.push(next());
     }
-    const plain = generator(name);
-    for (let n = 0; n < 2000; n++) { const w = plain(); assert.notEqual(w, prev); prev = w; }
+    const last = {};
+    seen.forEach((w, n) => { if (w in last) assert.ok(n - last[w] > GAP, `${name}: ${w} after ${n - last[w]}`); last[w] = n; });
   }
 });

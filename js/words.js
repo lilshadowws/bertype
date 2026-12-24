@@ -10,12 +10,12 @@
     any each both between around along across against behind below above near off up down out back away here there
     where how why what who which its we you they he she it them us me`);
 
+  // Categories with genres also have a core: words that fit all of them and stay in the mix whichever are picked.
   const CATEGORIES = {
     gaming: {
       label: 'gaming',
       glue: 0.2,
-      // Words that fit any game; they stay in the mix whichever genres are picked.
-      core: split(`
+          core: split(`
         player level score health power life extra start select save load continue retry pause menu options settings
         victory defeat world stage round match queue lobby server ping lag patch update glitch frame controller
         joystick trigger button bumper rumble vibration keyboard mouse headset monitor refresh resolution console
@@ -115,72 +115,141 @@
           chase escape bomb fuse blast explode checkpoint serpent graveyard prize slot mystery streak sports knockback`)
       }
     },
-    coding: {
-      label: 'coding',
+    tech: {
+      label: 'tech',
       glue: 0,
-      words: split(`
-        code coding program programmer programming developer software hardware function method variable constant
-        parameter argument return value type string number integer float double boolean character array list tuple
-        dictionary map set object class instance interface abstract struct enum union pointer reference null undefined
-        void static final public private protected virtual override overload inherit inheritance polymorphism
-        encapsulation abstraction constructor destructor closure callback lambda generic template decorator annotation
-        macro module package namespace import export library framework runtime compiler interpreter linker loader
-        assembler bytecode binary source syntax semantics grammar token lexer parser statement expression operator
-        operand condition branch loop iteration iterator generator recursion recursive nested scope global local block
-        indent whitespace bracket brace parenthesis semicolon colon comma quote backslash underscore hyphen ampersand
-        asterisk comment docstring literal keyword identifier assignment declaration definition signature
-        implementation algorithm complexity logarithm heuristic greedy dynamic memoize backtrack sort search traverse
-        insert delete append prepend push pop shift slice splice filter reduce concat reverse shuffle merge partition
-        swap compare equality hash hashing bucket collision queue stack heap tree graph node edge vertex root leaf
-        parent child sibling linked trie matrix vector tensor index offset length size capacity buffer cache memory
-        allocate allocation deallocate garbage collector leak overflow underflow segment register processor thread
-        threading process fork spawn mutex semaphore deadlock race atomic concurrent parallel asynchronous synchronous
-        promise future await event listener handler emitter dispatch subscribe publish observer stream pipe socket
-        packet protocol handshake server client browser request response header payload endpoint route router
-        middleware proxy gateway firewall domain subdomain hostname port address network latency bandwidth throughput
-        localhost cookie session storage authentication authorization login logout password credential encryption
-        decryption cipher salt certificate vulnerability exploit injection sanitize escape validate validation
-        permission role access database table column row record schema query select update join primary foreign key
-        constraint transaction commit rollback migration replica replication shard sharding indexing cursor trigger
-        view procedure normalize relational document collection aggregate backup restore snapshot frontend backend
-        fullstack webpage website hypertext markup stylesheet script element attribute tag selector property margin
-        padding border flexbox grid layout responsive viewport breakpoint animation transition transform gradient
-        opacity shadow font typography icon button form input checkbox dropdown slider modal tooltip navbar sidebar
-        footer container wrapper component props state hook render hydrate directive binding reactive store reducer
-        action context provider lazy bundle bundler minify transpile polyfill sourcemap linter formatter debugger
-        debug console logger logging trace stacktrace exception error warning throw catch try finally assert assertion
-        test testing unit integration coverage mock stub fixture regression benchmark profiler profiling optimize
-        optimization refactor refactoring legacy deprecated technical debt review repository clone fetch pull rebase
-        conflict stash checkout release version changelog upstream origin remote staging production deploy deployment
-        pipeline workflow image orchestration cluster pod daemon service microservice monolith serverless scaling
-        autoscale balancer availability uptime monitoring alert dashboard metric telemetry terminal shell command
-        prompt flag option alias path directory folder file extension filename symlink sudo environment config
-        configuration settings cron schedule kernel driver firmware embedded sensor bootloader machine hypervisor
-        emulator simulator sandbox editor plugin snippet autocomplete shortcut tab workspace project scaffold
-        boilerplate dependency registry lockfile semantic manifest license opensource contributor maintainer issue
-        ticket milestone sprint backlog standup kanban agile scrum roadmap prototype wireframe mockup feature bugfix
-        hotfix patch bug crash freeze reproduce workaround fallback timeout retry debounce throttle polling webhook
-        serialize deserialize encode decode encoding decoding unicode ascii byte bit bitwise nibble hexadecimal octal
-        decimal checksum compress compression archive regex pattern matcher wildcard capture lookup parse format
-        locale timestamp timezone epoch random seed uuid sequence counter increment decrement modulo ceiling floor
-        round absolute exponent average median maximum minimum threshold sum total learning model training inference
-        dataset label classifier neural neuron layer weight bias batch embedding transformer attention chatbot agent
-        accuracy precision recall robotics automation blockchain ledger wallet contract quantum qubit cloud desktop
-        mobile tablet android notification widget gesture touchscreen accessibility contrast keyboard mouse clipboard
-        screenshot pixel resolution density canvas sprite shader texture mesh polygon rendering rasterize raytracing
-        camera lighting framerate engine physics collider fragment video audio photo graphic graphics bitmap raster
-        thumbnail banner poster gallery slideshow podcast episode broadcast livestream streaming streamer playback
-        player playlist subtitle caption transcript timeline footage clip trim montage storyboard screenplay voiceover
-        narration microphone headphone speaker recording recorder studio mixer equalizer reverb waveform frequency
-        sample sampling bitrate codec encoder decoder transcoding buffering lossless lossy stereo surround mono volume
-        mute soundtrack keyframe tween motion greenscreen chroma overlay watermark exposure aperture focus lens zoom
-        crop resize retouch saturation brightness hue palette swatch mask blending upload download embed share post
-        repost feed follower subscriber influencer creator audience engagement hashtag mention reaction profile avatar
-        username channel community moderator trending viral meme newsletter blog blogger article headline publisher
-        journalist newsroom magazine advertising campaign branding sponsor impression conversion analytics traffic
-        referral bounce landing ranking sitemap crawler indexer metadata copyright trademark plagiarism citation
-        screencast webinar tutorial documentation wiki forum inbox email attachment spam messenger emoji sticker
-        usability persona journey heatmap`),
+      core: split(`
+        code coding program programmer programming developer software hardware digital technology computer laptop
+        desktop mobile tablet device system platform application interface user account profile screen keyboard mouse
+        cursor window menu button icon file folder document version update upgrade install download upload backup
+        restore release launch beta feature bug crash error warning fix patch support ticket project team meeting
+        deadline prototype design test testing demo startup innovation engineer engineering technician specialist
+        documentation tutorial manual license opensource community forum automation robot robotics smart wireless
+        online offline internet connection settings configuration performance speed efficient reliable modern legacy
+        compatible experimental accessibility usability workflow productivity notification freeze contract embed`),
+      genres: {
+        coding: split(`
+          function method variable constant parameter argument return value type string number integer float double
+          boolean character array list tuple dictionary map set object class instance abstract struct enum union
+          pointer reference null undefined void static final public private protected virtual override overload
+          inherit inheritance polymorphism encapsulation abstraction constructor destructor closure callback lambda
+          generic template decorator annotation macro module package namespace import export library framework runtime
+          compiler interpreter linker assembler bytecode binary source syntax semantics grammar lexer parser statement
+          expression operator operand condition branch loop iteration iterator generator recursion recursive nested
+          scope global local block indent whitespace bracket brace parenthesis semicolon colon comma quote backslash
+          underscore hyphen ampersand asterisk comment docstring literal keyword identifier assignment declaration
+          definition implementation algorithm complexity logarithm heuristic greedy dynamic memoize backtrack sort
+          search traverse insert delete append prepend push pop shift slice splice filter reduce concat reverse
+          shuffle merge partition swap compare equality hash bucket collision queue stack heap tree graph node edge
+          vertex root leaf parent child sibling linked trie index offset length size capacity allocate allocation
+          garbage collector leak overflow underflow thread threading process fork spawn mutex semaphore deadlock race
+          atomic concurrent parallel asynchronous synchronous promise future await event listener handler linter
+          formatter debugger debug breakpoint console logger logging trace stacktrace exception throw catch try
+          finally assert assertion unit integration coverage mock stub fixture regression benchmark profiler profiling
+          optimize optimization refactor refactoring deprecated technical debt review repository commit clone fetch
+          pull rebase conflict stash checkout tag changelog upstream origin terminal shell command prompt flag option
+          alias path directory extension filename environment config script editor plugin snippet autocomplete
+          shortcut tab workspace scaffold boilerplate dependency registry lockfile semantic manifest contributor
+          maintainer issue milestone sprint backlog standup kanban agile scrum roadmap bugfix hotfix reproduce
+          workaround fallback retry modulo increment decrement counter bitwise regex wildcard pattern buffer sequence
+          uuid ascii unicode byte symlink sudo cron schedule driver simulator emulator hypervisor capture matcher
+          parse format locale epoch encode decode encoding decoding polymorphic loader ceiling floor round absolute
+          exponent`),
+        web: split(`
+          browser website webpage frontend backend fullstack hypertext markup stylesheet element attribute selector
+          property margin padding border flexbox grid layout responsive viewport animation transition transform
+          gradient opacity shadow font typography form input checkbox dropdown slider modal tooltip navbar sidebar
+          footer header container wrapper component props state hook render hydrate directive binding reactive store
+          reducer action context provider router route lazy bundle bundler minify transpile polyfill sourcemap
+          wireframe mockup breakpoint server client request response payload endpoint middleware proxy gateway domain
+          subdomain hostname localhost cookie session storage cache redirect webhook polling socket stream latency
+          bandwidth protocol address link anchor hyperlink button carousel accordion breadcrumb pagination scroll
+          sticky hover focus tab search sitemap crawler indexer metadata keyword ranking analytics traffic referral
+          bounce landing conversion impression heatmap persona journey iteration contrast gesture touchscreen widget
+          emoji sticker favicon homepage banner headline blog blogger newsletter inbox email attachment signup
+          checkout cart payment subscription hosting deploy deployment pipeline image orchestration cluster pod daemon
+          service microservice monolith serverless scaling autoscale balancer availability uptime monitoring alert
+          dashboard metric telemetry staging production cloud region replica rollout canary throttle debounce timeout
+          serialize deserialize locale timestamp timezone template theme plugin extension toolbar bookmark incognito
+          homescreen preview sandbox subscribe publish observer emitter dispatch prerender script tag clipboard
+          screenshot wiki android`),
+        data: split(`
+          data database table column row record schema query select update insert join primary foreign key constraint
+          transaction commit rollback migration replication shard sharding indexing cursor trigger view procedure
+          normalize relational document collection aggregate snapshot warehouse lake pipeline ingestion batch stream
+          spreadsheet chart plot histogram scatter graph axis legend outlier trend forecast statistics statistical
+          probability distribution variance deviation correlation causation sample sampling survey average median mode
+          maximum minimum threshold sum total percentile quartile regression hypothesis significance confidence
+          interval matrix vector tensor scalar dimension machine learning model training inference dataset label
+          classifier classification clustering cluster neural neuron network layer weight bias epoch embedding
+          transformer attention token tokenizer prompt chatbot assistant agent accuracy precision recall gradient
+          descent loss optimizer overfitting underfitting validation benchmark feature extraction reinforcement reward
+          policy supervised unsupervised generative synthetic annotation labeling corpus language vision speech
+          recognition translation summary sentiment recommendation ranking retrieval semantic similarity distance
+          neighbor forest decision tree boosting ensemble random seed noise signal anomaly detection prediction
+          estimate parameter hyperparameter tuning evaluation experiment notebook visualization dashboard report
+          insight analyst scientist researcher science cleaning parse format convert export import merge filter
+          duplicate missing null integer decimal category numeric timestamp history archive retention catalog lineage
+          governance quality privacy consent encode decode compress compression partition storage lookup reference
+          ledger blockchain quantum qubit simulation tuple backlog`),
+        hardware: split(`
+          processor chip chipset silicon wafer transistor resistor capacitor diode inductor circuit board motherboard
+          socket slot memory module register cache core thread clock frequency overclock underclock voltage current
+          wattage amperage power supply battery charger charging adapter cable connector plug port hub dock splitter
+          converter inverter transformer fuse relay switch sensor actuator motor servo stepper gyroscope accelerometer
+          barometer thermometer microphone speaker camera lens display monitor panel pixel resolution refresh
+          backlight brightness contrast touchscreen stylus trackpad keyboard keycap keyswitch mouse headset joystick
+          controller webcam printer scanner cartridge toner projector television remote antenna receiver transmitter
+          modem router storage drive disk platter spindle flash floppy cassette tape cooler cooling fan heatsink
+          radiator thermal paste liquid airflow dust filter case chassis tower rack server mainframe workstation
+          laptop notebook netbook handheld smartphone smartwatch wearable earbuds console graphics card bus lane
+          bandwidth buffer firmware bootloader driver kernel embedded microcontroller breadboard jumper wire solder
+          soldering iron flux multimeter oscilloscope probe pinout header datasheet schematic diagram prototype
+          enclosure bracket screw screwdriver standoff hinge bezel magnet copper gold plastic aluminum glass ceramic
+          lithium benchmark stress stability upgrade replace repair diagnose assemble disassemble tinker gadget
+          appliance thermostat drone robot arm gripper wheel led laser barcode bluetooth infrared satellite tracker
+          turbine quantum cryogenic analog digital binary logic gate oscillator crystal amplifier rectifier rotary
+          knob dial button lever toggle bit byte nibble hexadecimal octal decimal checksum overheating throttling
+          vibration density segment machine virtual`),
+        security: split(`
+          security cybersecurity password passphrase credential authentication authorization login logout permission
+          role access privilege account identity biometric fingerprint token certificate signature encryption encrypt
+          decryption decrypt cipher cryptography hash hashing salt key public private secret vault firewall antivirus
+          malware virus worm trojan ransomware spyware adware rootkit keylogger botnet phishing spoofing spam scam
+          fraud breach leak exposure incident response threat risk vulnerability exploit injection overflow backdoor
+          bypass sanitize escape validate validation audit auditor compliance policy protocol handshake tunnel network
+          packet sniffer router switch gateway subnet broadcast multicast port socket address hostname domain resolver
+          nameserver proxy relay perimeter segment isolation sandbox quarantine honeypot intrusion detection
+          prevention monitoring logging alert forensic evidence investigation analyst hacker hacking ethical pentest
+          penetration tester scanner reconnaissance enumeration escalation persistence lateral payload obfuscation
+          patching hardening baseline inventory asset endpoint device lockdown revoke expire rotate session timeout
+          captcha verification verify trust untrusted zero anonymous privacy consent tracking surveillance disclosure
+          bounty researcher advisory severity critical patch mitigation remediation recovery backup restore redundancy
+          resilience disaster failover blackout outage denial flood traffic throttle blocklist allowlist whistleblower
+          insider social engineering impersonation deepfake badge keycard lock camera guard checkpoint wallet
+          blockchain ledger steganography checksum integrity confidentiality availability wireless ethernet fiber
+          bandwidth latency throughput topology modem repeater extender coverage hotspot roaming cellular carrier
+          satellite sanitizer deallocate pipe`),
+        media: split(`
+          video audio image photo graphic graphics vector bitmap raster thumbnail banner poster gallery slideshow
+          podcast episode broadcast livestream streaming streamer playback player playlist subtitle caption transcript
+          timeline footage clip trim montage storyboard screenplay voiceover narration microphone headphone speaker
+          recording recorder studio mixer equalizer reverb waveform frequency sample bitrate codec encoder decoder
+          transcoding container buffering lossless lossy stereo surround mono volume mute soundtrack animation
+          keyframe tween motion greenscreen chroma overlay watermark exposure aperture focus lens zoom crop resize
+          retouch saturation brightness hue palette swatch layer mask blending export share post repost feed follower
+          subscriber influencer creator audience engagement hashtag mention comment reaction avatar username channel
+          moderator trending viral meme article editor publisher journalist newsroom magazine advertising campaign
+          branding sponsor copyright trademark plagiarism citation screencast webinar tutorial messenger pixel canvas
+          sprite shader texture mesh polygon rendering rasterize raytracing camera lighting framerate engine physics
+          collider vertex fragment tripod gimbal drone shutter sensor lightbox backdrop reflector portrait landscape
+          panorama timelapse closeup angle framing composition director producer cinematographer actor audition
+          rehearsal premiere trailer teaser credits documentary interview headline column press radio television
+          station antenna network rating schedule rerun season cartoon comic illustration sketch drawing painting
+          typography font logo mascot infographic presentation slide template brush pencil eraser gradient filter
+          effect transition fade blur sharpen noise grain contrast histogram remix loop beat tempo melody harmony bass
+          treble synthesizer sampler sequencer turntable vinyl cassette concert album single lyrics vocals chorus`)
+      },
       verbs: split(`
         get set load save fetch parse render build create update delete remove insert find filter sort merge split
         join push read write open close start stop reset init check test validate format convert encode decode encrypt
@@ -254,56 +323,136 @@
     fiction: {
       label: 'fiction',
       glue: 0.3,
-      words: split(`
-        dragon kingdom castle forest whisper shadow lantern raven crown throne prophecy oath exile wanderer stranger
-        village tavern innkeeper blacksmith merchant sailor captain pirate harbor island tempest compass map treasure
-        curse charm spell witch wizard oracle spirit phantom haunted manor corridor candle mirror portrait letter
-        secret diary detective clue murder alibi motive suspect midnight fog carriage cobblestone lamplight violin
-        masquerade duel dagger poison antidote betrayal revenge mercy courage sorrow longing memory dream nightmare
-        destiny fate chosen orphan heir queen king prince princess knight squire bard minstrel ballad legend myth giant
-        troll fairy elf dwarf goblin griffin unicorn phoenix serpent wolf moonlight starlight winter ember ash ruin
-        temple tomb relic amulet talisman rune scroll library chapter story narrator villain hero journey crossing
-        mountain valley river bridge gate tower dungeon escape chase storm silence promise stolen forgotten hidden
-        ancient wicked gentle brave restless crimson silver golden velvet hollow broken enchanted vanished wandered
-        whispered trembled remembered followed awakened beneath beyond tomorrow yesterday upon forever ending beginning
-        apprentice alchemist sorcerer enchantress warlock healer hermit monk priestess abbot duchess baron countess
-        emperor empress regent chancellor ambassador advisor steward butler governess housekeeper gardener coachman
-        messenger courier herald scribe scholar professor inventor clockmaker locksmith cartographer astronomer
-        apothecary physician surgeon nurse soldier sergeant general lieutenant archer swordsman mercenary assassin spy
-        smuggler thief burglar beggar gambler outlaw highwayman bandit fugitive prisoner jailer executioner judge
-        lawyer inspector constable sheriff witness informant accomplice impostor twin sibling cousin uncle aunt
-        grandmother ancestor descendant widow bride groom sweetheart rival mentor companion traveler pilgrim nomad
-        shepherd miller baker weaver fisherman lighthouse keeper harbormaster mermaid siren selkie banshee vampire
-        werewolf ghoul gargoyle golem ogre sphinx minotaur centaur chimera basilisk kraken leviathan hound stallion
-        falcon owl crow swan fox stag bear spider moth butterfly firefly cottage chapel abbey monastery cathedral
-        fortress palace citadel mansion estate orchard garden hedge maze labyrinth courtyard balcony staircase attic
-        cellar basement chamber parlor kitchen fireplace hearth window curtain doorway threshold passage tunnel cavern
-        grotto cliff shore lagoon marsh swamp moor meadow glade thicket wilderness desert oasis tundra glacier volcano
-        canyon waterfall spring well crossroads milestone lantern market square alley rooftop theater opera circus
-        carnival orphanage asylum prison graveyard mausoleum crypt altar shrine sanctuary realm empire province border
-        colony frontier capital harvest solstice equinox eclipse comet constellation twilight dusk dawn sunrise sunset
-        thunder lightning rain snow frost mist breeze gale blizzard drought flood plague famine war siege battle truce
-        treaty rebellion uprising coronation banquet feast festival wedding funeral trial tournament expedition voyage
-        quest pilgrimage homecoming farewell reunion encounter ambush rescue sacrifice triumph defeat surrender
-        victory downfall redemption forgiveness confession accusation rumor gossip lie truth riddle puzzle cipher code
-        inscription manuscript parchment quill inkwell envelope seal ribbon telegram newspaper photograph locket
-        necklace bracelet ring brooch jewel ruby emerald sapphire pearl diamond coin purse key lock chest trunk
-        satchel cloak hood glove boot armor shield sword spear bow arrow axe staff wand cauldron potion elixir herb
-        root petal thorn rose lily ivy willow oak birch pine cedar maple bramble moss fern mushroom honey bread wine
-        ale tea stew apple berry pie clock pendulum hourglass telescope globe chessboard piano harp flute drum bell
-        whistle echo murmur sigh laughter scream shout footsteps heartbeat breath tear smile frown glance stare shiver
-        blush embrace kiss handshake gesture grief despair hope joy wonder envy pride shame guilt fear terror dread
-        anger fury jealousy loyalty honor duty faith doubt suspicion curiosity ambition greed kindness wisdom folly
-        madness passion devotion solitude freedom justice vengeance innocence mystery romance tragedy comedy fable
-        parable saga epic verse stanza prologue epilogue sequel plot scene dialogue monologue metaphor irony suspense
-        climax twist cliffhanger protagonist antagonist sidekick bookshop bookmark novel author poet publisher
-        fearless reckless cunning clever noble humble cruel ruthless merciful loyal faithful treacherous mysterious
-        peculiar curious eerie ghostly ominous sinister dreadful gloomy misty moonlit starry radiant shimmering
-        glittering gleaming faded tattered ragged dusty rusty crooked narrow winding steep distant remote abandoned
-        deserted silent quiet solemn weary sleepless homesick heartbroken hopeful grateful stubborn proud lonely
-        beloved immortal invisible eternal sacred forbidden cursed blessed doomed lost found opened closed climbed
-        crept fled galloped wept vowed swore dreamed imagined discovered revealed confessed betrayed forgave returned
-        arrived departed lingered hesitated wondered listened watched waited searched uncovered unlocked defeated`)
+      core: split(`
+        story chapter narrator villain hero heroine prologue epilogue sequel plot scene dialogue monologue metaphor
+        irony suspense climax twist cliffhanger protagonist antagonist sidekick bookshop bookmark novel author poet
+        publisher library verse stanza saga fable parable tragedy comedy page ending beginning character setting theme
+        genre trilogy volume paperback hardcover reader writer editor draft manuscript memory dream promise secret
+        letter journey stranger friend family brother sister mother father child village town road house window door
+        night morning tomorrow yesterday forever upon beneath beyond silence whisper shadow voice heart hope fear
+        courage truth lie choice change arrive depart return remember forget wonder imagine discover reveal listen
+        watch wait search follow revenge crossing brave wandered whispered trembled remembered followed awakened
+        priestess fisherman hedge maze kitchen doorway volcano circus capital snow mist funeral pilgrimage rescue
+        shout anger fury mystery epic starry shimmering glittering gleaming faded dusty rusty crooked narrow winding
+        steep remote quiet homesick opened imagined discovered revealed confessed betrayed forgave returned arrived
+        departed wondered listened watched waited searched defeated`),
+      genres: {
+        fantasy: split(`
+          dragon kingdom castle forest prophecy oath exile curse charm spell witch wizard oracle fate destiny chosen
+          heir throne crown queen king prince princess knight squire bard minstrel ballad legend myth giant troll
+          fairy elf dwarf goblin griffin unicorn phoenix serpent wolf moonlight starlight ember ash ruin temple tomb
+          relic amulet talisman rune scroll tower dungeon quest ancient wicked enchanted vanished golden silver
+          crimson apprentice alchemist sorcerer enchantress warlock healer hermit druid ranger paladin mage
+          necromancer swordsman archer assassin emperor empress regent chancellor mermaid siren selkie golem ogre
+          sphinx minotaur centaur chimera basilisk kraken leviathan wyvern hydra pegasus nymph dryad pixie gnome imp
+          demon titan stallion raven falcon stag bear labyrinth citadel fortress palace cavern grotto glade thicket
+          marsh moor realm empire province wilderness wasteland mountain valley river bridge gate portal shrine altar
+          sanctuary solstice eclipse constellation twilight sword shield spear bow arrow axe staff wand dagger armor
+          cloak hood cauldron potion elixir herb root petal thorn willow oak moss fern mushroom honey mead tavern
+          innkeeper blacksmith feast banquet tournament coronation crystal gemstone ruby emerald sapphire amethyst orb
+          grimoire tome incantation ritual summon conjure banish bewitch transform shapeshifter familiar immortal
+          mortal eternal sacred forbidden cursed blessed magical mystical arcane prophet chieftain warlord warrior
+          horde alliance stolen forgotten broken velvet lost found lantern firefly butterfly owl swan fox bramble
+          birch pine cedar maple ivy ale stew berry canyon waterfall spring crossroads milestone vengeance noble
+          humble reckless fearless`),
+        mystery: split(`
+          detective clue murder alibi motive suspect midnight fog secret diary inspector constable sheriff witness
+          informant accomplice impostor thief burglar smuggler spy lawyer judge jury prisoner jailer trial verdict
+          evidence fingerprint footprint magnifying lens notebook case casefile investigation interrogation interview
+          confession accusation rumor gossip riddle puzzle cipher code inscription envelope seal telegram newspaper
+          photograph locket key lock chest trunk drawer cabinet passage tunnel basement attic staircase corridor study
+          parlor library alley rooftop warehouse dockyard harbor station platform carriage train hotel lobby mansion
+          estate butler housekeeper gardener chauffeur governess steward heiress inheritance testament blackmail
+          ransom kidnapping robbery heist forgery fraud conspiracy cover alias disguise mask glove trenchcoat umbrella
+          pipe lamplight cobblestone revolver bullet poison antidote dagger weapon victim body coroner autopsy
+          forensic laboratory chemist sample stain thread fiber hair ash cigarette matchbook ticket receipt ledger
+          signature handwriting typewriter anonymous tip lead trail stakeout surveillance tail pursuit chase ambush
+          escape fugitive culprit criminal gangster mobster bribe corruption scandal affair betrayal deceit deception
+          lying suspicion doubt hunch instinct deduction logic reasoning theory pattern timeline contradiction flaw
+          detail overlooked hidden locked vanished missing stolen unsolved cold solved peculiar curious mysterious
+          cunning clever sly nervous ruthless treacherous pendulum clock hourglass locksmith chessboard square purse
+          satchel window curtain threshold banker uncovered unlocked gambler highwayman outlaw bandit mercy justice
+          innocence solemn stare frown restless`),
+        horror: split(`
+          haunted phantom ghost spirit manor corridor candle mirror portrait fog midnight nightmare graveyard
+          mausoleum crypt coffin tomb burial gravedigger tombstone epitaph asylum orphanage cellar attic basement
+          chamber abandoned deserted decaying rotting crumbling creaking dripping scratching howling moaning wailing
+          screaming scream shriek echo footsteps heartbeat breath shiver tremble shudder terror dread fright panic
+          horror madness insanity paranoia obsession delusion vampire werewolf ghoul gargoyle banshee zombie skeleton
+          skull bone mummy demon devil fiend monster creature beast specter wraith poltergeist apparition possession
+          exorcism ritual sacrifice cult occult seance medium curse hex omen superstition unlucky raven crow bat
+          spider rat wolf hound cat snake moth maggot worm swarm web dust mold fungus slime blood wound scar flesh
+          claw fang talon teeth eyes stare hollow pale grim gruesome ghastly ghostly eerie sinister ominous dreadful
+          gloomy dark darkness shadowy murky misty moonlit cold icy silent lifeless undead unholy wicked evil
+          malevolent twisted grotesque uncanny forbidden doomed trapped lost alone helpless hunted stalked lurking
+          creeping crawling hiding watching waiting whispering knocking latch hinge doorknob floorboard chandelier
+          wallpaper doll clown puppet mask scarecrow carnival cornfield cabin woods swamp lake well storm thunder
+          lightning blackout lantern matches axe knife chainsaw rope chain shovel cage nightfall witching hour buried
+          survivor victim butcher surgeon scientist experiment specimen mutation plague infection grave prison winter
+          frost dusk executioner sleepless weary invisible bell whistle murmur despair fear shame guilt closed climbed
+          crept fled`),
+        romance: split(`
+          love lover beloved sweetheart darling heartbeat heartbroken heartache longing passion devotion tenderness
+          affection desire romance courtship flirt blush embrace kiss caress handshake gesture smile glance gaze wink
+          laughter tear sigh whisper bride groom wedding ceremony chapel vows ring bouquet veil gown tuxedo champagne
+          toast honeymoon anniversary engagement proposal betrothed fiance husband wife partner soulmate companion
+          admirer suitor rival crush date dinner candlelight picnic garden orchard rose lily tulip violet petal
+          perfume ribbon necklace locket bracelet pearl diamond jewel gift chocolate wine dance waltz ballroom
+          orchestra violin piano serenade melody song poem poetry sonnet verse letter envelope postcard confession
+          secret promise forever always together apart distance reunion farewell goodbye homecoming arrival departure
+          station airport seaside beach sunset sunrise moonlight starlight stars rain umbrella snowfall fireplace
+          blanket cottage balcony terrace cafe bakery bookshop florist gallery theater opera masquerade summer spring
+          autumn winter evening morning breeze gentle tender warm soft sweet shy charming graceful handsome beautiful
+          elegant radiant lovely faithful loyal honest patient hopeful grateful lonely jealous stubborn proud nervous
+          breathless speechless smitten enchanted captivated inseparable destined fate destiny chance encounter spark
+          chemistry attraction magnetism misunderstanding argument apology forgiveness jealousy heartfelt sincere
+          trust loyalty kindness happiness joy bliss sorrow grief yearning memory photograph diary childhood
+          friendship neighbor stranger meeting whirlwind elope cherish adore comfort hold treasure orphan twin widow
+          cousin uncle aunt grandmother envy pride lagoon meadow oasis hearth courtyard flute harp brooch sibling dawn
+          apple pie bread curiosity wept vowed swore dreamed lingered hesitated peculiar wistful`),
+        'sci-fi': split(`
+          spaceship starship rocket shuttle cockpit airlock hatch hull thruster engine hyperdrive warp wormhole portal
+          galaxy nebula planet moon asteroid comet orbit gravity vacuum star sun supernova quasar void cosmos universe
+          constellation colony settlement outpost dome habitat station satellite beacon signal transmission frequency
+          radar scanner sensor probe rover drone robot android cyborg automaton machine computer mainframe algorithm
+          intelligence sentient synthetic artificial hologram interface neural implant prosthetic clone cloning
+          genetic mutation mutant hybrid specimen laboratory scientist professor engineer pilot captain commander
+          navigator crew cadet astronaut cosmonaut explorer pioneer colonist smuggler bounty hunter mercenary rebel
+          rebellion resistance empire federation council alliance corporation syndicate regime dictator dystopia
+          utopia apocalypse wasteland fallout radiation reactor plasma laser blaster pulse cannon forcefield shield
+          armor exosuit helmet visor jetpack hoverboard hovercraft teleport teleporter cryosleep stasis chamber
+          capsule pod cryogenic oxygen hydrogen fuel cell battery circuit voltage antimatter quantum particle
+          dimension parallel paradox timeline timewarp chronology future futuristic century millennium simulation
+          virtual reality glitch matrix program upload download consciousness memory telepathy telekinesis alien
+          extraterrestrial humanoid parasite hive swarm insectoid reptilian species lifeform invasion abduction
+          encounter contact saucer mothership armada fleet squadron dogfight evacuation distress mayday quarantine
+          contamination outbreak vaccine serum formula experiment prototype blueprint invention discovery theory
+          physics megacity skyscraper neon metropolis underground bunker silo vault monorail airship steampunk
+          cyberpunk terraform atmosphere storm crater canyon desert glacier horizon launchpad countdown ignition
+          liftoff landing touchdown wreckage salvage repair drifting stranded infinite unknown distant metallic
+          luminous telescope globe equinox astronomer inventor eclipse solitude ambition triumph defeat`),
+        history: split(`
+          emperor empress monarch king queen duke duchess baron baroness count countess earl lord lady knight squire
+          page herald messenger courier scribe scholar monk abbot nun priest bishop pope pilgrim crusade cathedral
+          abbey monastery chapel castle fortress citadel rampart moat drawbridge courtyard palace court courtier
+          ambassador advisor regent chancellor throne crown scepter coronation dynasty empire republic province colony
+          frontier border treaty truce siege battle war battlefield cavalry infantry archer swordsman musket cannon
+          gunpowder saber lance shield armor banner drum trumpet soldier sergeant lieutenant captain general admiral
+          navy fleet frigate galleon schooner mast sail anchor compass map chart cartographer navigator sailor captive
+          pirate harbor port island voyage expedition mutiny shipwreck treasure trade merchant spice silk cotton tea
+          coffee sugar salt gold silver coin tax tribute guild craftsman mason carpenter blacksmith weaver baker
+          miller tanner cobbler tailor potter farmer shepherd peasant serf servant freedom revolution uprising revolt
+          rebellion riot barricade guillotine execution exile prison dungeon trial tribunal decree edict charter
+          constitution parliament senate senator consul gladiator legion centurion chariot arena amphitheater aqueduct
+          temple pharaoh pyramid sphinx papyrus hieroglyph obelisk philosopher orator historian archive chronicle
+          scroll parchment quill inkwell printing press pamphlet newspaper telegraph railway locomotive steam factory
+          mill mine lantern candle carriage stagecoach horse saddle plague famine drought flood harvest festival fair
+          market tavern inn cottage manor estate plow windmill duel honor duty loyalty ancestor descendant heirloom
+          legacy ancient medieval colonial victorian wartime trench bunker rationing blackout refugee homeland tempest
+          gale blizzard wanderer traveler nomad governess physician apothecary surgeon nurse mentor coachman
+          clockmaker lighthouse keeper harbormaster shore cliff tundra surrender victory downfall redemption
+          bookseller boot beggar rider wisdom faith greed folly cruel merciful tattered ragged galloped`)
+      }
     },
     everyday: {
       label: 'everyday',
@@ -409,8 +558,8 @@
   /* Words are dealt like cards: a list is shuffled and used up before any of it comes back, and no
    * word returns within the next GAP words. Decks outlive a test, so a restart brings new words too. */
   const GAP = 60;
-  const CORE = 0.12;   // share of general gaming words when only some genres are picked
-  const decks = {}, lines = {};
+  const CORE = 0.12;   // share of core words when only some genres are picked
+  const decks = {}, lines = {}, names = {};
   let recent = [];
 
   function shuffle(list, rng) {
@@ -443,12 +592,12 @@
     virtual override lambda select insert update delete join commit rollback debugger global default namespace module`);
 
   /* One line of made-up code from the category's patterns, filled with words from its library. */
-  function codeLine(category, cat, numbers, rng) {
-    const short = cat.short || (cat.short = cat.words.filter(w => w.length <= 8 && !RESERVED.includes(w)));
+  function codeLine(category, name, words, cat, numbers, rng) {
+    const short = names[name] || (names[name] = words.filter(w => w.length <= 8 && !RESERVED.includes(w)));
     const order = lines[category] || (lines[category] = []);
     if (!order.length) order.push(...shuffle(cat.code, rng));
     const cap = w => w[0].toUpperCase() + w.slice(1), made = {};
-    const word = k => made[k] || (made[k] = k === 'v' ? deal(category + ':verbs', cat.verbs, rng) : deal(category + ':short', short, rng));
+    const word = k => made[k] || (made[k] = k === 'v' ? deal(category + ':verbs', cat.verbs, rng) : deal(name + ':short', short, rng));
     const number = () => [0, 1, 2, 8, 10, 16, 24, 32, 64, 100, 200, 256, 404, 443, 500, 512, 1024, 3000, 8080][Math.floor(rng() * 19)];
     return order.pop().replace(/\{(vb|ab|AB|px|[abcvnABC])\}/g, (_, k) =>
       k === 'n' ? (numbers ? number() : word('n')) :
@@ -469,7 +618,7 @@
 
     return function next() {
       if (opts.punctuation && cat.code) {
-        while (!line.length) line = codeLine(category, cat, opts.numbers, rng).split(' ');
+        while (!line.length) line = codeLine(category, name, words, cat, opts.numbers, rng).split(' ');
         return line.shift();
       }
       let word = rng() < cat.glue ? deal('glue', GLUE, rng)
@@ -496,7 +645,7 @@
     };
   }
 
-  // With every genre on, the whole gaming library is in play.
+  // With every genre on, the whole library is in play.
   for (const cat of Object.values(CATEGORIES))
     if (cat.genres) cat.words = [...new Set([...cat.core, ...Object.values(cat.genres).flat()])];
 

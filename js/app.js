@@ -3,7 +3,7 @@
   const root = document.documentElement, body = document.body, input = $('input');
   const TIMES = [15, 30, 60, 120], LCDS = ['atomic', 'teal', 'berry', 'pocket'];
   const CATS = Object.keys(Words.CATEGORIES);
-  const GENRES = Object.keys(Words.CATEGORIES.gaming.genres);
+  const genresOf = c => Object.keys(Words.CATEGORIES[c].genres || {});
   // Phones and tablets: by what the browser says it is, or because a finger is the main pointer
   // (which also catches iPads that call themselves Macs). Touch-screen laptops stay "desktop".
   const touch = !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
@@ -15,12 +15,18 @@
     get(k, fallback) { try { return JSON.parse(localStorage.getItem('bertype.' + k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem('bertype.' + k, JSON.stringify(v)); } catch { /* private window */ } }
   };
-  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: GENRES, punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
+  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: {}, punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
   if (!['time', 'zen'].includes(cfg.mode)) cfg.mode = 'time';
   if (!TIMES.includes(cfg.seconds)) cfg.seconds = 30;
+  if (cfg.category === 'coding') cfg.category = 'tech';   // its old name
   if (!CATS.includes(cfg.category)) cfg.category = CATS[0];
-  cfg.genres = GENRES.filter(g => Array.isArray(cfg.genres) && cfg.genres.includes(g));
-  if (!cfg.genres.length) cfg.genres = GENRES;
+  // Genres switched on, per category. Before fiction and tech had them, this was one list for gaming.
+  const saved = Array.isArray(cfg.genres) ? { gaming: cfg.genres } : cfg.genres || {};
+  cfg.genres = {};
+  for (const c of CATS) {
+    const on = genresOf(c).filter(g => Array.isArray(saved[c]) && saved[c].includes(g));
+    cfg.genres[c] = on.length ? on : genresOf(c);
+  }
   if (!LCDS.includes(cfg.lcd)) cfg.lcd = LCDS[0];
 
   /* ---------- menu ---------- */
@@ -30,7 +36,11 @@
   $('extras').innerHTML = button('data-toggle="punctuation"', 'punctuation') + button('data-toggle="numbers"', 'numbers');
 
   $('cats').innerHTML = CATS.map(c => button(`data-cat="${c}"`, Words.CATEGORIES[c].label)).join('');
-  $('genre-keys').innerHTML = GENRES.map(g => button(`data-genre="${g}"`, g)).join('');
+  function drawGenres() {
+    if ($('genres').dataset.of === cfg.category || !genresOf(cfg.category).length) return;
+    $('genres').dataset.of = cfg.category;
+    $('genre-keys').innerHTML = genresOf(cfg.category).map(g => button(`data-genre="${g}"`, g)).join('');
+  }
 
   function paint() {
     const press = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', on(b.dataset)));
@@ -38,8 +48,9 @@
     press('[data-seconds]', d => +d.seconds === cfg.seconds);
     press('[data-toggle]', d => cfg[d.toggle]);
     press('[data-cat]', d => d.cat === cfg.category);
-    press('[data-genre]', d => cfg.genres.includes(d.genre));
-    $('genres').classList.toggle('off', cfg.category !== 'gaming');
+    drawGenres();
+    press('[data-genre]', d => cfg.genres[cfg.category].includes(d.genre));
+    $('genres').classList.toggle('off', !genresOf(cfg.category).length);
     root.dataset.lcd = cfg.lcd;
     body.classList.toggle('code', cfg.punctuation && !!Words.CATEGORIES[cfg.category].code);
     body.classList.toggle('zen', cfg.mode === 'zen');
@@ -54,8 +65,8 @@
   }
   /* Every genre starts switched on and each key toggles its own. The last one stays on. */
   function pickGenre(g) {
-    const on = GENRES.filter(x => (x === g) !== cfg.genres.includes(x));
-    if (on.length) change({ genres: on });
+    const c = cfg.category, on = genresOf(c).filter(x => (x === g) !== cfg.genres[c].includes(x));
+    if (on.length) change({ genres: { ...cfg.genres, [c]: on } });
     else $('genre-keys').querySelector(`[data-genre=${g}]`).animate([{ translate: '-3px 3px' }, { translate: '3px 3px' }, { translate: '0 3px' }], { duration: 70, iterations: 3 });
   }
   const change = c => { set(c); load(); };
@@ -66,7 +77,7 @@
   function load(repeat) {
     clearTimeout(clock);
     clearTimeout(idleTimer);
-    const fresh = Words.generator(cfg.category, cfg);
+    const fresh = Words.generator(cfg.category, { ...cfg, genres: cfg.genres[cfg.category] });
     const queue = repeat ? repeat.slice() : [];
     test = new Engine.Test({ next: () => queue.shift() || fresh(), seconds: cfg.mode === 'zen' ? null : cfg.seconds });
     nodes = [];
@@ -181,9 +192,9 @@
   let shownAt = 0;
   function showResults(r) {
     const n = v => Math.round(v), zen = cfg.mode === 'zen';
-    const genres = cfg.category === 'gaming' && cfg.genres.length < GENRES.length ? cfg.genres : [];
+    const picked = cfg.genres[cfg.category], genres = picked.length < genresOf(cfg.category).length ? picked : [];
     const key = ['best', cfg.mode, cfg.seconds, cfg.category, +cfg.punctuation, +cfg.numbers, ...genres].join('.');
-    const best = store.get(key, 0), valid = !zen && r.accuracy >= 50 && r.idle < 7 && r.wpm > 0;
+    const best = store.get(key, store.get(key.replace('.tech.', '.coding.'), 0)), valid = !zen && r.accuracy >= 50 && r.idle < 7 && r.wpm > 0;
     if (valid && r.wpm > best) store.set(key, r.wpm);
 
     $('r-wpm').textContent = n(r.wpm);
@@ -301,7 +312,14 @@
   };
   input.addEventListener('blur', away);
   input.addEventListener('focus', () => { clearTimeout(blurTimer); body.classList.remove('unfocused'); syncInput(); });
-  $('view').addEventListener('pointerdown', e => { e.preventDefault(); input.focus({ preventScroll: true }); });
+  if (touch) {
+    // A tap reaches the input itself; just keep its text cursor at the end.
+    input.addEventListener('click', syncInput);
+    // Buttons beside the words must not take the focus, or the keyboard would close and reopen.
+    $('after').addEventListener('mousedown', e => e.preventDefault());
+    // iPhones only show pressed buttons on pages that listen for touches.
+    document.addEventListener('touchstart', () => {}, { passive: true });
+  } else $('view').addEventListener('pointerdown', e => { e.preventDefault(); input.focus({ preventScroll: true }); });
 
   /* ---------- clicks ---------- */
   document.addEventListener('pointerdown', e => { if (e.target.closest('button')) Sound.button(); });
@@ -316,8 +334,11 @@
     else if (d.genre) pickGenre(d.genre);
     else if (d.dir) DIRS[d.dir]();
   });
-  $('restart').onclick = $('again').onclick = $('b-start').onclick = () => load();
-  $('same').onclick = () => load(lastTargets);
+  // Straight into the next test: a tap on these may open a phone's keyboard, as long as it happens right away.
+  const go = words => { load(words); input.focus({ preventScroll: true }); };
+  $('restart').onclick = $('again').onclick = () => go();
+  $('same').onclick = () => go(lastTargets);
+  $('b-start').onclick = () => load();
   $('finish').onclick = finish;
   $('b-a').onclick = () => change({ mode: cfg.mode === 'zen' ? 'time' : 'zen' });
   $('b-b').onclick = () => { set({ lcd: cycle(LCDS, cfg.lcd, 1) }); refocus(); };

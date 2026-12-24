@@ -14,7 +14,9 @@ async function open(browser, opts, before) {
   page.words = () => page.$$eval('.word', w => w.map(x => x.textContent));
   page.shot = name => out && page.screenshot({ path: path.join(out, name + '.png') });
   // Distance from the caret to the letter that should be typed next.
-  page.gap = async (word, letter) => { await page.waitForTimeout(200); return page.evaluate(([w, l]) => {
+  page.gap = async (word, letter) => {
+    await page.waitForFunction(() => !document.getElementById('caret').getAnimations().some(a => a instanceof CSSTransition));
+    return page.evaluate(([w, l]) => {
     const a = document.getElementById('caret').getBoundingClientRect(), b = document.querySelectorAll('.word')[w].children[l].getBoundingClientRect();
     return Math.abs(a.left - b.left) + Math.max(0, b.top - a.bottom, a.top - b.bottom);
   }, [word, letter]); };
@@ -113,7 +115,7 @@ const checks = {
     await p.shot('teal');
     await p.reload(); await p.waitForTimeout(1500);
     const on = await p.$$eval('#menu [aria-pressed=true], #carts [aria-pressed=true]', e => e.map(x => x.textContent));
-    assert.deepEqual(on, ['timed', '60', 'punctuation', 'coding'], 'settings survive a reload');
+    assert.deepEqual(on, ['timed', '60', 'punctuation', 'tech'], 'settings survive a reload');
     await p.click('#b-b'); await p.shot('berry');
     await p.click('#b-b'); await p.shot('pocket');
     await p.click('#b-b'); await p.shot('atomic');
@@ -138,22 +140,38 @@ const checks = {
     assert.deepEqual(await lit(), ['fps', 'retro'], 'genres survive a reload');
     const top = () => p.$eval('#carts', e => e.getBoundingClientRect().top), before = await top();
     await p.click('[data-cat=cars]');
-    assert.equal(await p.isVisible('#genres'), false, 'genres only show for gaming');
+    assert.equal(await p.isVisible('#genres'), false, 'no genre row where there are no genres');
     assert.equal(await top(), before, 'the category bar does not move');
     await p.click('[data-cat=gaming]');
     await p.click('[data-genre=fps]'); await p.click('[data-genre=retro]');
     assert.deepEqual(await lit(), ['retro'], 'the last genre stays on');
+    await p.click('[data-cat=fiction]');
+    const tales = ['fantasy', 'mystery', 'horror', 'romance', 'sci-fi', 'history'];
+    assert.deepEqual(await lit(), tales, 'each category has its own genres');
+    await p.shot('fiction');
+    await p.click('[data-genre=horror]');
+    await p.click('[data-cat=tech]');
+    assert.deepEqual(await lit(), ['coding', 'web', 'data', 'hardware', 'security', 'media']);
+    await p.waitForTimeout(200); await p.shot('tech');
+    await p.click('[data-cat=gaming]');
+    assert.deepEqual(await lit(), ['retro']);
+    await p.reload();
+    await p.click('[data-cat=fiction]');
+    assert.deepEqual(await lit(), tales.filter(g => g !== 'horror'), 'choices are kept per category');
     // Settings saved by the first version of this row: [] meant all, and racing still existed.
     for (const [saved, expected] of [['[]', every], ['["racing"]', every], ['["fps","racing"]', ['fps']]]) {
       await p.evaluate(g => localStorage.setItem('bertype.settings', `{"category":"gaming","genres":${g}}`), saved);
       await p.reload();
       assert.deepEqual(await lit(), expected, 'old settings ' + saved);
     }
+    await p.evaluate(() => localStorage.setItem('bertype.settings', '{"category":"coding"}'));
+    await p.reload();
+    assert.equal(await p.textContent('#cats [aria-pressed=true]'), 'tech', 'coding is now tech');
   },
 
   async 'coding'(b, device) {
     const p = await open(b, device ? devices[device] : { viewport: { width: 1280, height: 760 } });
-    await p.click('[data-cat=coding]');
+    await p.click('[data-cat=tech]');
     await p.click('[data-toggle=punctuation]');
     const widest = await p.evaluate(() => {
       let over = -Infinity;
@@ -226,6 +244,21 @@ const checks = {
     });
     assert.ok(fits.lines > 2.9, 'three lines of words fit: ' + fits.lines);
     assert.deepEqual(fits.cut, [], 'no button label is cut off');
+    for (const c of ['tech', 'fiction', 'gaming']) {
+      await p.tap(`[data-cat=${c}]`);
+      await p.waitForTimeout(200);
+      await p.shot(device + ' ' + c);
+      const w = await p.$eval('#genre-keys', e => [e.scrollWidth, e.clientWidth]);
+      // Narrow phones scroll the row sideways instead. The keys' invisible hit area sticks out 2px.
+      if (device === 'iPhone 13') assert.ok(w[0] <= w[1] + 2, `${c} genres fit in one row ${w}`);
+    }
+    // The tap has to land on the input itself: phones ignore a focus() that comes before the finger lifts.
+    const hit = await p.evaluate(() => {
+      const r = document.getElementById('view').getBoundingClientRect(), i = document.getElementById('input');
+      const at = (x, y) => document.elementFromPoint(r.left + r.width * x, r.top + r.height * y) === i;
+      return { all: at(.05, .1) && at(.5, .5) && at(.95, .9), select: getComputedStyle(i).userSelect };
+    });
+    assert.deepEqual(hit, { all: true, select: 'text' }, 'a tap on the words lands on a text field that takes typing');
     await p.tap('#b-a');
     await p.tap('#view');
     await p.keyboard.type((await p.words())[0] + ' ');
@@ -236,6 +269,16 @@ const checks = {
     await p.shot(device + '-results');
     assert.ok(await p.shown('#results'));
     assert.ok(await p.evaluate(() => document.getElementById('again').getBoundingClientRect().bottom <= document.getElementById('results').getBoundingClientRect().bottom), 'next test button is in view');
+    const focused = () => p.evaluate(() => document.activeElement.id);
+    await p.tap('#again');
+    assert.equal(await focused(), 'input', 'next test is ready to type');
+    await p.keyboard.type((await p.words())[0].slice(0, 2));
+    await p.touchscreen.tap(...await p.$eval('#view', e => { const r = e.getBoundingClientRect(); return [r.left + 3, r.top + 20]; }));
+    await p.keyboard.type((await p.words())[0].slice(2));
+    assert.equal(await p.$$eval('.word:nth-of-type(2) .bad, .word .bad', e => e.length), 0, 'tapping mid-word does not move the typing position');
+    await p.waitForTimeout(2700);
+    await p.tap('#restart');
+    assert.equal(await focused(), 'input', 'restart keeps the keyboard open');
   },
 
   async 'small phone'(b) { await checks.phone(b, 'Galaxy S9+'); }

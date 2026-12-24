@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>bertype</title>
-<meta name="claude:search" content="A typing speed test styled as a dark, see-through purple 1998 handheld game console. Type random words against a 15 to 120 second timer to get words per minute, accuracy and a speed graph, or type along without a clock in zen mode. Word categories are gaming, tech, fiction, everyday and cars. Gaming, tech and fiction have genres to switch on and off, such as rpg, hardware or mystery, and tech with punctuation reads like real code. Similar to Monkeytype.">
+<meta name="claude:search" content="A typing speed test styled as a dark, see-through purple 1998 handheld game console. Type random words against a 15 to 120 second timer to get words per minute, accuracy and a speed graph, or type along without a clock in zen mode. Word categories are gaming, coding, fiction, everyday and cars, each with genres to switch on and off, such as rpg, web, mystery or food. Coding with punctuation reads like real code. Similar to Monkeytype.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="description" content="A typing test inside a dark atomic purple handheld.">
 <meta name="theme-color" content="#1b0f30">
@@ -57,6 +57,11 @@
 
       <div id="genres" role="group" aria-label="Genres"><span id="genre-label">genres</span><div class="group" id="genre-keys"></div></div>
       <div id="carts" role="group" aria-labelledby="cat-label"><span id="cat-label">category</span><div class="group" id="cats"></div></div>
+      <div id="theme" role="dialog" aria-label="Theme" hidden>
+        <p id="device-label">device</p><div class="group" id="devices" role="group" aria-labelledby="device-label"></div>
+        <p id="screen-label">screen</p><div class="group" id="screens" role="group" aria-labelledby="screen-label"></div>
+        <div class="group"><button type="button" id="theme-done">done</button></div>
+      </div>
       <div id="boot" aria-hidden="true"></div>
     </div>
 
@@ -76,7 +81,7 @@
       <button type="button" id="b-start"><i></i><span>new words</span></button>
     </div>
     <div id="ab">
-      <button type="button" id="b-b"><i>B</i><span>palette</span></button>
+      <button type="button" id="b-b" aria-haspopup="dialog" aria-expanded="false" aria-controls="theme"><i>B</i><span>theme</span></button>
       <button type="button" id="b-a"><i>A</i><span>zen</span></button>
     </div>
     <div id="speaker" aria-hidden="true"></div>

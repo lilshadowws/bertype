@@ -115,8 +115,8 @@
           chase escape bomb fuse blast explode checkpoint serpent graveyard prize slot mystery streak sports knockback`)
       }
     },
-    tech: {
-      label: 'tech',
+    coding: {
+      label: 'coding',
       glue: 0,
       core: split(`
         code coding program programmer programming developer software hardware digital technology computer laptop
@@ -128,33 +128,40 @@
         online offline internet connection settings configuration performance speed efficient reliable modern legacy
         compatible experimental accessibility usability workflow productivity notification freeze contract embed`),
       genres: {
-        coding: split(`
+        syntax: split(`
           function method variable constant parameter argument return value type string number integer float double
           boolean character array list tuple dictionary map set object class instance abstract struct enum union
           pointer reference null undefined void static final public private protected virtual override overload
           inherit inheritance polymorphism encapsulation abstraction constructor destructor closure callback lambda
-          generic template decorator annotation macro module package namespace import export library framework runtime
-          compiler interpreter linker assembler bytecode binary source syntax semantics grammar lexer parser statement
-          expression operator operand condition branch loop iteration iterator generator recursion recursive nested
-          scope global local block indent whitespace bracket brace parenthesis semicolon colon comma quote backslash
-          underscore hyphen ampersand asterisk comment docstring literal keyword identifier assignment declaration
-          definition implementation algorithm complexity logarithm heuristic greedy dynamic memoize backtrack sort
-          search traverse insert delete append prepend push pop shift slice splice filter reduce concat reverse
-          shuffle merge partition swap compare equality hash bucket collision queue stack heap tree graph node edge
-          vertex root leaf parent child sibling linked trie index offset length size capacity allocate allocation
-          garbage collector leak overflow underflow thread threading process fork spawn mutex semaphore deadlock race
-          atomic concurrent parallel asynchronous synchronous promise future await event listener handler linter
-          formatter debugger debug breakpoint console logger logging trace stacktrace exception throw catch try
-          finally assert assertion unit integration coverage mock stub fixture regression benchmark profiler profiling
-          optimize optimization refactor refactoring deprecated technical debt review repository commit clone fetch
-          pull rebase conflict stash checkout tag changelog upstream origin terminal shell command prompt flag option
-          alias path directory extension filename environment config script editor plugin snippet autocomplete
-          shortcut tab workspace scaffold boilerplate dependency registry lockfile semantic manifest contributor
-          maintainer issue milestone sprint backlog standup kanban agile scrum roadmap bugfix hotfix reproduce
-          workaround fallback retry modulo increment decrement counter bitwise regex wildcard pattern buffer sequence
-          uuid ascii unicode byte symlink sudo cron schedule driver simulator emulator hypervisor capture matcher
-          parse format locale epoch encode decode encoding decoding polymorphic loader ceiling floor round absolute
-          exponent`),
+          generic template decorator annotation macro module package namespace import export syntax semantics grammar
+          statement expression operator operand condition branch loop iteration iterator generator recursion recursive
+          nested scope global local block indent whitespace bracket brace parenthesis semicolon colon comma quote
+          backslash underscore hyphen ampersand asterisk comment docstring literal keyword identifier assignment
+          declaration definition implementation algorithm complexity logarithm heuristic greedy dynamic memoize
+          backtrack sort search traverse insert delete append prepend push pop shift slice splice filter reduce concat
+          reverse shuffle merge partition swap compare equality hash bucket collision queue stack heap tree graph node
+          edge vertex root leaf parent child sibling linked trie index offset length size capacity promise future
+          await async synchronous asynchronous event listener handler exception throw catch try finally assert
+          assertion modulo increment decrement counter bitwise regex wildcard pattern matcher parse format encoding
+          decoding encode decode polymorphic ceiling floor round absolute exponent sequence unicode ascii byte ternary
+          nullable readonly optional mutable immutable interface switch case default break continue yield mixin
+          prototype getter setter hoisting currying predicate accumulator sentinel`),
+        tools: split(`
+          library framework runtime compiler interpreter linker assembler bytecode binary source lexer parser linter
+          formatter debugger debug breakpoint console logger logging trace stacktrace unit integration coverage mock
+          stub fixture regression benchmark profiler profiling optimize optimization refactor refactoring deprecated
+          technical debt review repository commit clone fetch pull rebase conflict stash checkout tag changelog
+          upstream origin terminal shell command prompt flag option alias path directory extension filename
+          environment config script editor plugin snippet autocomplete shortcut tab workspace scaffold boilerplate
+          dependency registry lockfile semantic manifest contributor maintainer issue milestone sprint backlog standup
+          kanban agile scrum roadmap bugfix hotfix reproduce workaround fallback retry buffer uuid symlink sudo cron
+          schedule driver simulator emulator hypervisor capture locale epoch loader allocate allocation garbage
+          collector leak overflow underflow thread threading process fork spawn mutex semaphore deadlock race atomic
+          concurrent parallel branch merge diff blame squash cherrypick bisect patch release version build compile
+          transpile bundle artifact pipeline deploy container image volume cluster monorepo submodule makefile
+          toolchain compatibility sandbox notebook readme wiki documentation ticket estimate retrospective pairing
+          mentor onboarding codebase cleanup migration automation watcher daemon signal pipe redirect stdin stdout
+          grep profile session cursor selection highlight minimap multiline keybinding`),
         web: split(`
           browser website webpage frontend backend fullstack hypertext markup stylesheet element attribute selector
           property margin padding border flexbox grid layout responsive viewport animation transition transform
@@ -192,25 +199,6 @@
           duplicate missing null integer decimal category numeric timestamp history archive retention catalog lineage
           governance quality privacy consent encode decode compress compression partition storage lookup reference
           ledger blockchain quantum qubit simulation tuple backlog`),
-        hardware: split(`
-          processor chip chipset silicon wafer transistor resistor capacitor diode inductor circuit board motherboard
-          socket slot memory module register cache core thread clock frequency overclock underclock voltage current
-          wattage amperage power supply battery charger charging adapter cable connector plug port hub dock splitter
-          converter inverter transformer fuse relay switch sensor actuator motor servo stepper gyroscope accelerometer
-          barometer thermometer microphone speaker camera lens display monitor panel pixel resolution refresh
-          backlight brightness contrast touchscreen stylus trackpad keyboard keycap keyswitch mouse headset joystick
-          controller webcam printer scanner cartridge toner projector television remote antenna receiver transmitter
-          modem router storage drive disk platter spindle flash floppy cassette tape cooler cooling fan heatsink
-          radiator thermal paste liquid airflow dust filter case chassis tower rack server mainframe workstation
-          laptop notebook netbook handheld smartphone smartwatch wearable earbuds console graphics card bus lane
-          bandwidth buffer firmware bootloader driver kernel embedded microcontroller breadboard jumper wire solder
-          soldering iron flux multimeter oscilloscope probe pinout header datasheet schematic diagram prototype
-          enclosure bracket screw screwdriver standoff hinge bezel magnet copper gold plastic aluminum glass ceramic
-          lithium benchmark stress stability upgrade replace repair diagnose assemble disassemble tinker gadget
-          appliance thermostat drone robot arm gripper wheel led laser barcode bluetooth infrared satellite tracker
-          turbine quantum cryogenic analog digital binary logic gate oscillator crystal amplifier rectifier rotary
-          knob dial button lever toggle bit byte nibble hexadecimal octal decimal checksum overheating throttling
-          vibration density segment machine virtual`),
         security: split(`
           security cybersecurity password passphrase credential authentication authorization login logout permission
           role access privilege account identity biometric fingerprint token certificate signature encryption encrypt
@@ -456,102 +444,234 @@
     },
     everyday: {
       label: 'everyday',
-      glue: 0,
-      words: split(`
+      glue: 0.2,
+      core: split(`
         the be of and a to in he have it that for they with as not on she at by this we you do but from or which one
-        would all will there say who make when can more if no man out other so what time up go about than into could
-        state only new year some take come these know see use get like then first any work now may such give over think
-        most even find day also after way many must look before great back through long where much should well people
-        down own just because good each those feel seem how high too place little world very still nation hand old life
-        tell write become here show house both between need mean call develop under last right move thing general school
-        never same another begin while number part turn real leave might want point form off child few small since
-        against ask late home interest large person end open public follow during present without again hold govern
-        around possible head consider word program problem however lead system set order eye plan run keep face fact
-        group play stand increase early course change help line morning evening afternoon night today tomorrow yesterday
-        week month hour minute second moment weekend summer winter spring autumn weather sunny cloudy rain snow wind
-        warm cold hot cool family mother father sister brother parent daughter son friend neighbor guest baby teacher
-        student doctor nurse driver worker manager office meeting email letter phone message answer question idea
-        reason choice decision result example detail story news paper book page picture movie music song radio camera
-        computer keyboard screen table chair desk lamp window door wall floor ceiling roof kitchen bathroom bedroom
-        garden garage street road corner bridge city town village country park river lake beach mountain forest field
-        farm shop store market bank library museum hospital station airport hotel restaurant cafe coffee tea water milk
-        juice bread butter cheese egg rice pasta soup salad fruit apple orange banana lemon tomato potato onion carrot
-        chicken fish meat sugar salt pepper honey cake cookie breakfast lunch dinner snack plate bowl cup glass bottle
-        spoon fork knife napkin oven fridge towel soap brush mirror blanket pillow bed clock watch calendar key lock
-        bag wallet purse pocket coat jacket shirt sweater dress skirt pants shoe sock hat scarf glove umbrella car bus
-        train bicycle plane boat ticket trip travel visit walk drive ride fly arrive wait stop start finish stay return
-        carry bring send receive buy sell pay cost price money cash card bill job business company team project report
-        list note pen pencil eraser box package gift party birthday holiday dance sing laugh smile cry talk speak
-        listen hear read learn teach study practice remember forget understand believe hope wish dream sleep wake rest
-        eat drink cook bake wash clean fix build break cut draw paint throw catch kick push pull lift drop climb jump
-        swim win lose try fail succeed enjoy love hate miss worry relax share join meet greet thank welcome invite
-        offer accept refuse agree argue explain describe suggest promise decide choose compare count measure happy sad
-        angry tired hungry thirsty busy free ready careful quiet loud fast slow easy hard simple strange normal special
-        important useful cheap expensive empty full heavy light dark bright clear dirty dry wet soft sharp smooth rough
-        round flat straight deep wide narrow short tall thin thick young modern fresh sweet bitter sour healthy sick
-        strong weak rich poor safe dangerous polite kind honest funny serious clever lucky famous local foreign north
-        south east west left inside outside above below near far across along behind beside beyond almost always often
-        sometimes usually rarely once twice maybe perhaps really quite enough already soon later finally suddenly
-        together alone everywhere nothing something everyone anybody else instead yellow green blue red purple black
-        white brown grey pink circle square half quarter double single hundred thousand million animal dog cat bird
-        horse cow sheep rabbit mouse tree flower grass leaf seed stone sand fire air earth sun moon star sky sound
-        voice noise smell taste touch color shape size age name address language history science art sport game exercise
-        health body arm leg foot finger shoulder knee heart brain mind blood skin hair ear nose mouth tooth medicine
-        rule law right duty chance risk habit goal skill effort success mistake difference similar level amount piece
-        middle edge top bottom front surface center area space distance direction traffic signal map journey luggage`)
+        would all will there say who make when can more if no out other so what time up go about than into could state
+        only new year some take come these know see use get like then first any work now may such give over think most
+        even find day also after way many must look before great through long where much should well down own just
+        because good each those feel seem how high too place little world very still old life tell write become here
+        show both between need mean call develop under last right move thing general never same another begin while
+        number part turn real leave might want point form off few small since against ask late interest large end open
+        public follow during present without again hold govern around possible consider word program problem however
+        lead system set order plan run keep fact group play stand increase early course change help line afternoon
+        today tomorrow yesterday week month hour minute second moment result example detail page watch stop start
+        finish stay return carry bring send receive package hear read break draw throw catch kick push pull lift drop
+        climb jump swim win lose try fail succeed enjoy count measure free ready fast slow easy hard simple strange
+        normal special important useful cheap expensive empty full heavy light dark bright clear dirty dry wet soft
+        sharp smooth rough round flat straight deep wide narrow short tall thin thick modern safe dangerous above
+        below near behind beside beyond almost always often sometimes usually rarely once twice maybe perhaps really
+        quite enough already soon later finally suddenly everywhere nothing something else instead yellow green blue
+        red purple black white brown grey pink circle square half quarter double single hundred thousand million color
+        shape exercise medicine rule law chance risk difference similar level amount piece middle edge top bottom
+        front surface center area space signal`),
+      genres: {
+        home: split(`
+          house home family mother father sister brother parent daughter son guest baby door window wall floor ceiling
+          roof kitchen bathroom bedroom garden garage lamp table chair desk clock calendar key lock bag wallet purse
+          pocket coat jacket shirt sweater dress skirt pants shoe sock hat scarf glove umbrella towel soap brush
+          mirror blanket pillow bed oven fridge plate bowl cup glass bottle spoon fork knife napkin eraser box pen
+          pencil paper note list wash clean fix build cut paint sleep wake rest dream shower bathtub sink faucet
+          toilet toothbrush toothpaste shampoo comb razor laundry detergent washer dryer iron hanger closet wardrobe
+          drawer shelf cupboard cabinet sofa couch armchair cushion carpet rug curtain blinds fireplace chimney heater
+          radiator candle vase frame picture doorbell doormat hallway staircase stairs attic basement balcony porch
+          fence gate mailbox lawn mower hose rake broom mop vacuum bucket sponge trash bin recycling dishes dishwasher
+          stove microwave toaster kettle pan pot lid ladle spatula tray jar basket apron tablecloth drill hammer nail
+          screw screwdriver wrench ladder toolbox tape glue scissors needle thread button zipper sheet mattress
+          nightstand crib stroller toy puzzle doll neighbor chores tidy fold sweep dust decorate repair pajamas
+          slippers robe bathrobe armrest bookshelf furniture apartment landlord tenant rent moving upstairs downstairs
+          cozy`),
+        food: split(`
+          coffee tea water milk juice bread butter cheese egg rice pasta soup salad fruit apple orange banana lemon
+          tomato potato onion carrot chicken fish meat sugar salt pepper honey cake cookie breakfast lunch dinner
+          snack eat drink cook bake sweet bitter sour fresh hungry thirsty healthy restaurant cafe menu recipe chef
+          baker waiter pizza burger sandwich fries noodles taco burrito sushi curry stew roast grill steak bacon
+          sausage ham turkey beef pork lamb shrimp salmon tuna crab lobster garlic ginger basil parsley oregano thyme
+          rosemary mint cinnamon vanilla nutmeg paprika chili mustard ketchup mayonnaise vinegar oil sauce gravy
+          dressing lettuce spinach cabbage broccoli cauliflower cucumber zucchini eggplant pumpkin corn peas beans
+          lentils mushroom avocado olive radish celery beet asparagus grape strawberry blueberry raspberry cherry
+          peach pear plum apricot mango pineapple melon watermelon coconut kiwi lime fig almond walnut peanut cashew
+          hazelnut raisin yogurt cream chocolate candy caramel pudding pie muffin donut croissant bagel pancake waffle
+          syrup jam jelly toast cereal oatmeal porridge granola flour yeast dough pastry biscuit cracker popcorn
+          pretzel soda lemonade smoothie milkshake cocoa espresso cappuccino latte wine beer cider picnic barbecue
+          buffet feast dessert appetizer leftovers grocery ingredient spice seasoning flavor taste delicious tasty
+          crispy crunchy juicy creamy spicy salty savory tender raw boiled fried baked grilled steamed chop slice peel
+          stir mix pour whisk knead simmer boil fry serve`),
+        nature: split(`
+          animal dog cat bird horse cow sheep rabbit mouse tree flower grass leaf seed stone sand fire air earth sun
+          moon star sky sound river lake beach mountain forest field farm rain snow wind sunny cloudy warm cold hot
+          cool weather summer winter spring autumn evening morning night ocean sea wave tide shore coast cliff island
+          hill valley canyon desert jungle meadow prairie swamp marsh pond stream creek waterfall glacier volcano cave
+          rock pebble soil mud clay dust wood branch twig trunk root bark bush hedge vine moss fern mushroom oak maple
+          pine birch willow cedar palm cactus rose tulip daisy lily sunflower lavender orchid blossom petal pollen
+          nectar bud bloom harvest crop wheat hay barn tractor farmer pasture orchard vineyard cloud storm thunder
+          lightning rainbow hail frost ice fog mist breeze drizzle flood drought sunrise sunset dawn dusk shadow
+          daylight horizon planet season climate temperature humid freezing puppy kitten goat pig duck goose hen
+          rooster donkey pony deer fox wolf bear squirrel hedgehog badger beaver otter raccoon moose elk lion tiger
+          elephant giraffe zebra monkey gorilla kangaroo koala panda camel leopard cheetah hippo rhino crocodile
+          lizard snake turtle frog toad dolphin whale shark seal penguin octopus jellyfish starfish seahorse eagle
+          hawk owl crow robin sparrow pigeon swan parrot flamingo peacock woodpecker hummingbird butterfly bee ant
+          spider beetle ladybug dragonfly grasshopper cricket mosquito worm snail feather wing paw tail fur nest hive
+          burrow wild wildlife habitat noise smell touch`),
+        travel: split(`
+          car bus train bicycle plane boat ticket trip travel visit walk drive ride fly arrive wait street road corner
+          bridge city town village country park shop store market bank library museum hospital station airport hotel
+          north south east west left inside outside far across along foreign local map passport visa luggage suitcase
+          backpack baggage customs border departure arrival terminal gate runway flight pilot layover boarding window
+          aisle seat belt cabin crew captain passenger platform subway tram metro taxi ferry cruise ship sail harbor
+          port dock anchor yacht canoe kayak truck van motorcycle scooter helmet highway traffic junction crosswalk
+          sidewalk pavement roundabout tunnel detour shortcut distance mile kilometer compass direction guide tour
+          tourist sightseeing landmark monument castle palace cathedral temple statue fountain square plaza downtown
+          suburb district neighborhood skyline skyscraper tower elevator escalator lobby reception reservation booking
+          hostel resort motel campsite tent sleeping campfire hike trail summit adventure explore wander journey
+          voyage expedition roadtrip vacation holiday weekend getaway souvenir postcard photograph camera sunscreen
+          sunglasses swimsuit towel currency exchange coin cash budget itinerary schedule delay cancel connection
+          timetable destination abroad overseas continent capital nation culture language translate phrase dictionary
+          gallery theater stadium zoo aquarium carnival festival pharmacy bakery bookstore supermarket mall boutique
+          kiosk parking fuel rental insurance license jetlag timezone embassy pier boardwalk lighthouse lagoon safari
+          caravan`),
+        people: split(`
+          friend teacher student doctor nurse driver worker manager office meeting letter message answer question idea
+          reason choice decision story news book movie music song game job business company team project report party
+          birthday gift dance sing laugh smile cry talk speak listen learn teach study practice remember forget
+          understand believe hope wish love hate miss worry relax share join meet greet thank welcome invite offer
+          accept refuse agree argue explain describe suggest promise decide choose compare happy sad angry tired busy
+          careful quiet loud polite kind honest funny serious clever lucky famous rich poor strong weak young together
+          alone everyone anybody sick person people child man hand school buy sell pay cost price money card bill
+          uncle aunt cousin nephew niece grandmother grandfather grandparent husband wife partner couple wedding
+          marriage twin toddler teenager adult stranger colleague boss employee coworker customer client lawyer judge
+          engineer scientist artist musician singer actor dancer writer painter photographer carpenter plumber
+          electrician mechanic farmer soldier firefighter police officer dentist barber tailor cashier librarian
+          journalist coach athlete player volunteer citizen president mayor leader crowd community culture tradition
+          friendship conversation gossip joke secret advice opinion argument apology compliment gesture handshake hug
+          kiss wave wink nod whisper shout face head eye ear nose mouth lip tooth tongue hair beard cheek chin neck
+          shoulder arm elbow wrist finger thumb chest back stomach leg knee ankle foot toe skin bone heart brain
+          muscle feeling mood emotion joy anger fear surprise pride shame guilt jealous nervous excited proud shy
+          brave calm patient gentle generous selfish stubborn curious cheerful grumpy confident lonely grateful
+          friendly rude lazy ambitious creative talented wise foolish voice size age name address goal skill effort
+          success mistake habit duty body mind blood health history science art sport`),
+        tech: split(`
+          phone computer keyboard screen camera radio email processor chip chipset silicon wafer transistor resistor
+          capacitor diode inductor circuit board motherboard socket slot memory module register cache core thread
+          clock frequency overclock underclock voltage current wattage amperage power supply battery charger charging
+          adapter cable connector plug port hub dock splitter converter inverter transformer fuse relay switch sensor
+          actuator motor servo stepper gyroscope accelerometer barometer thermometer microphone speaker lens display
+          monitor panel pixel resolution refresh backlight brightness contrast touchscreen stylus trackpad keycap
+          keyswitch mouse headset joystick controller webcam printer scanner cartridge toner projector television
+          remote antenna receiver transmitter modem router storage drive disk platter spindle flash floppy cassette
+          tape cooler cooling fan heatsink radiator thermal paste liquid airflow dust filter case chassis tower rack
+          server mainframe workstation laptop notebook netbook handheld smartphone smartwatch wearable earbuds console
+          graphics card bus lane bandwidth buffer firmware bootloader driver kernel embedded microcontroller
+          breadboard jumper wire solder soldering iron flux multimeter oscilloscope probe pinout header datasheet
+          schematic diagram prototype enclosure bracket screw screwdriver standoff hinge bezel magnet copper gold
+          plastic aluminum glass ceramic lithium benchmark stress stability upgrade replace repair diagnose assemble
+          disassemble tinker gadget appliance thermostat drone robot arm gripper wheel led laser barcode bluetooth
+          infrared satellite tracker turbine quantum cryogenic analog digital binary logic gate oscillator crystal
+          amplifier rectifier rotary knob dial button lever toggle bit byte nibble hexadecimal octal decimal checksum
+          overheating throttling vibration density segment machine virtual tablet software app download upload
+          internet website browser wireless password username account update install charge headphones earphones
+          selfie emoji podcast streaming technology online offline message notification alarm calculator photocopier
+          fax`)
+      }
     },
     cars: {
       label: 'cars',
       glue: 0.2,
-      words: split(`
-        car cars automobile vehicle engine motor cylinder piston crankshaft camshaft valve lifter pushrod rocker rod
-        bearing block manifold intake exhaust header catalytic converter muffler tailpipe resonator turbocharger
-        supercharger intercooler wastegate blowoff boost compressor carburetor injector injection throttle pedal
-        ignition spark plug coil distributor alternator starter battery fuse relay wiring harness sensor radiator
-        coolant thermostat hose clamp fan belt pulley tensioner gasket seal oil dipstick filter sump pump fuel tank
-        gasoline petrol diesel hybrid electric charger charging socket range regenerative hydrogen ethanol octane
-        mileage consumption emissions horsepower torque rpm redline idle displacement compression inline flat rotary
-        boxer straight naturally aspirated transmission gearbox gear clutch flywheel driveshaft differential axle
-        halfshaft joint synchro shifter paddle manual automatic sequential neutral reverse overdrive ratio drivetrain
-        powertrain chassis frame unibody subframe suspension damper shock absorber spring coilover strut wishbone
-        control arm bushing stabilizer swaybar camber caster toe alignment ride height lowered lifted airbag seatbelt
-        pretensioner crumple bumper grille hood bonnet fender quarter panel door handle hinge window windshield
-        windscreen wiper washer mirror sunroof convertible roof pillar trunk boot tailgate hatch spoiler wing splitter
-        diffuser skirt vent scoop louver antenna headlight taillight foglight indicator blinker halogen xenon laser
-        beam brake caliper rotor disc drum pad fluid booster handbrake traction stability cruise lane assist parking
-        camera radar lidar autopilot navigation dashboard cluster speedometer tachometer odometer gauge warning light
-        horn steering wheel column rack pinion airflow heater defroster climate seat leather alcantara suede fabric
-        upholstery headrest armrest console cupholder glovebox carpet mat stereo speaker subwoofer bluetooth keyfob
-        immobilizer alarm tire tyre tread sidewall rim alloy forged spoke hubcap lug nut wrench jack spare puncture
-        inflate pressure rubber compound slick winter studded wheelbase track width clearance curb weight sedan saloon
-        coupe hatchback estate wagon minivan van pickup truck lorry crossover roadster spyder targa cabriolet
-        limousine supercar hypercar hotrod muscle classic vintage oldtimer youngtimer lowrider restomod sleeper kei
-        buggy offroader jeep camper motorhome taxi ambulance racer prototype concept facelift edition trim badge
-        emblem paint primer lacquer metallic pearl matte gloss chrome wrap vinyl polish wax detailing ceramic coating
-        rust dent scratch weld beater garage workshop mechanic technician toolbox ratchet screwdriver torx lift hoist
-        creeper diagnostic scanner repair service maintenance inspection overhaul rebuild swap tuning tuner mod
-        modified aftermarket bodykit widebody stance fitment bolt bracket dealer dealership showroom salesman lease
-        finance insurance warranty registration license plate owner buyer seller auction collector restoration barn
-        concours meet convoy roadtrip journey commute traffic jam congestion rush hour highway motorway freeway
-        autobahn expressway toll tunnel bridge roundabout intersection junction crossing crosswalk shoulder median
-        ramp exit merge overtake yield stop signal speed limit ticket police driver passenger chauffeur learner
-        instructor pedestrian cyclist carpark meter driveway valet tow towing hitch trailer roadside breakdown
-        emergency hazard triangle asphalt gravel cobblestone pothole curve corner hairpin mountain serpentine coast
-        desert countryside scenic sunset nighttime drizzle fog snow ice aquaplaning drift burnout donut launch
-        acceleration mile dragstrip dyno sprint lap circuit hillclimb rallycross endurance touring stock karting
-        autocross gymkhana trackday paddock marshal steward telemetry strategy undercut qualifying grid podium
-        champagne trophy champion team factory privateer homologation regulation stopwatch porsche ferrari lamborghini
-        maserati bugatti mclaren bentley jaguar mercedes audi volkswagen opel volvo saab renault peugeot citroen fiat
-        lancia skoda toyota honda nissan mazda subaru mitsubishi suzuki lexus hyundai kia ford chevrolet dodge
-        cadillac pontiac buick chrysler tesla rivian lotus morgan mini smart sporty agile nimble responsive powerful
-        efficient economical reliable durable luxurious comfortable spacious compact aggressive sleek curvy boxy
-        iconic legendary rare exotic affordable expensive quick rapid roaring rumbling purring screeching revving
-        cruising racing drifting braking accelerating overtaking polishing restoring race racetrack finish checkered
-        flag turbo nitro shortcut chicane apex oval pitstop pit crew upshift downshift grip spinout understeer
-        oversteer accelerate velocity momentum aerodynamic downforce slipstream collision crash wreck rollover barrier
-        guardrail tarmac dirt rain street alley rally offroad motocross kart formula livery decal sponsor navigator
-        split timer countdown practice standings points season rival chase pursuit getaway roadblock siren cockpit
-        calibration reflex precision flawless adrenaline reckless daredevil stunt stadium penalty referee`)
+      core: split(`
+        car cars automobile vehicle engine motor wheel steering door window seat driver passenger road street speed
+        mile fuel gasoline petrol diesel hybrid electric battery automatic manual gear pedal brake mirror horn key
+        trunk boot hood roof tire garage traffic parking license plate owner buyer seller color paint badge sporty
+        agile nimble responsive powerful efficient economical reliable durable luxurious comfortable spacious compact
+        aggressive sleek curvy boxy iconic legendary rare exotic affordable expensive quick rapid roaring rumbling
+        purring screeching revving quiet loud shiny dirty clean modern
+        drive ride travel journey vehicles machine metal steel design style trip wheels headlights bumper windshield
+        dashboard seatbelt license model brand value`),
+      genres: {
+        parts: split(`
+          cylinder piston crankshaft camshaft valve lifter pushrod rocker rod bearing block manifold intake exhaust
+          header catalytic converter muffler tailpipe resonator turbocharger supercharger intercooler wastegate
+          blowoff boost compressor carburetor injector injection throttle pedal ignition spark plug coil distributor
+          alternator starter battery fuse relay wiring harness sensor radiator coolant thermostat hose clamp fan belt
+          pulley tensioner gasket seal oil dipstick filter sump pump tank charger socket displacement compression
+          inline rotary boxer transmission gearbox gear clutch flywheel driveshaft differential axle halfshaft joint
+          synchro shifter paddle neutral reverse overdrive ratio drivetrain powertrain chassis frame unibody subframe
+          suspension damper shock absorber spring coilover strut wishbone control arm bushing stabilizer swaybar
+          airbag seatbelt pretensioner crumple bumper grille bonnet fender quarter panel handle hinge windshield
+          windscreen wiper washer sunroof pillar tailgate hatch spoiler wing splitter diffuser skirt vent scoop louver
+          antenna headlight taillight foglight indicator blinker halogen xenon laser beam caliper rotor disc drum pad
+          fluid booster handbrake dashboard cluster speedometer tachometer odometer gauge column rack pinion airflow
+          heater defroster climate leather alcantara suede fabric upholstery headrest armrest console cupholder
+          glovebox carpet mat stereo speaker subwoofer bluetooth keyfob immobilizer alarm tread sidewall rim alloy
+          forged spoke hubcap lug nut bolt bracket`),
+        driving: split(`
+          gasoline range regenerative consumption emissions mileage hydrogen charging traction stability cruise lane
+          assist camera radar lidar autopilot navigation warning light winter studded meet convoy roadtrip journey
+          commute jam congestion rush hour highway motorway freeway autobahn expressway toll tunnel bridge roundabout
+          intersection junction crossing crosswalk shoulder median ramp exit merge overtake yield stop signal limit
+          ticket police chauffeur learner instructor pedestrian cyclist carpark meter driveway valet tow towing hitch
+          trailer roadside breakdown emergency hazard triangle asphalt gravel cobblestone pothole curve corner hairpin
+          mountain serpentine coast desert countryside scenic sunset nighttime drizzle fog snow ice aquaplaning
+          puncture spare detour shortcut bypass bottleneck gridlock tailgating honking braking steering accelerate
+          decelerate reverse parallel park reservation checkpoint border bend slope incline downhill uphill gradient
+          visibility glare reflector signpost billboard milestone kilometer distance destination route map satellite
+          compass directions arrival departure delay carpool rideshare taxi bus lorry truck motorcycle scooter bicycle
+          ambulance seatbelt distraction reaction attention patience courtesy rule regulation fine speeding permit
+          exam lesson theory insurance claim collision accident witness jumpstart headlights highbeam dimmed blindspot
+          pullover rest area refuel station snack coffee playlist backseat suitcase luggage roofrack village valley
+          forest seaside ferry cruising accelerating dirt rain alley offroad navigator getaway roadblock siren wreck`),
+        racing: split(`
+          redline rpm torque horsepower downforce slick compound airflow lowered drift burnout donut launch
+          acceleration dragstrip dyno sprint lap circuit hillclimb rallycross endurance touring stock karting
+          autocross gymkhana trackday paddock marshal steward telemetry strategy undercut qualifying grid podium
+          champagne trophy champion team factory privateer homologation stopwatch racer prototype race racetrack
+          racecar raceway speedway oval chicane apex curb straight hairpin kerb runoff barrier catchfence grandstand
+          spectator fan commentator broadcast pole position fastest sector split gap interval leader backmarker
+          overtaking slipstream drafting dirty air blocking defending divebomb lockup spin crash wreckage retirement
+          safety restart formation start finish chequered checkered flag yellow blue black red penalty disqualified
+          protest pitstop pitlane pitwall crew engineer strategist jack wheelgun refueling tires soft medium hard
+          intermediate wets degradation graining blistering grip understeer oversteer balance setup camber toe ride
+          height wing aerodynamics drag slip diff limiter shiftlight harness helmet visor gloves suit balaclava
+          fireproof rollcage bucket extinguisher rally codriver pacenotes stage gravel tarmac snowbank jump handbrake
+          countersteer rookie veteran legend rival contract sponsor livery constructor championship season points
+          victory defeat comeback qualifier heat final knockout simulator ghost record hotlap outlap inlap stint
+          tactics adrenaline reflexes precision focus nitrous quartermile staging christmas tree racing drifting turbo
+          nitro upshift downshift spinout velocity momentum aerodynamic motocross kart formula practice standings
+          timer countdown chase pursuit reflex flawless reckless daredevil stunt stadium referee cockpit rollover
+          guardrail`),
+        garage: split(`
+          wrench jack inflate pressure rubber alignment camber caster toe ride height clearance curb weight wheelbase
+          track width primer lacquer metallic pearl matte gloss chrome wrap vinyl polish wax detailing ceramic coating
+          rust dent scratch weld beater workshop mechanic technician toolbox ratchet screwdriver torx lift hoist
+          creeper diagnostic scanner repair service maintenance inspection overhaul rebuild swap tuning tuner mod
+          modified aftermarket bodykit widebody stance fitment bolt bracket restoration octane ethanol idle socket
+          spanner pliers hammer mallet crowbar vise clamp drill grinder sander welder torch solder multimeter tester
+          gauge compressor airgun impact extension breaker bar hex allen key screw washer thread locker sealant grease
+          lubricant degreaser solvent rag glove overalls apron workbench shelf drawer lamp flashlight funnel drain pan
+          jackstand ramp chock pit floor concrete puddle leak drip squeak rattle clunk misfire stall smoke steam
+          overheating corrosion wear tear crack worn broken seized stuck stripped bent replace remove install tighten
+          loosen torque adjust calibrate bleed flush refill top patch balance rotate mount align sandblast sandpaper
+          filler putty masking tape spray gun booth clearcoat undercoat buffer clay foam sponge bucket shampoo
+          microfiber chamois vacuum interior exterior invoice estimate appointment warranty recall part catalog
+          scrapyard salvage junkyard donor project weekend hobby knuckle elbow patience manual diagram polishing
+          restoring calibration decal tyre`),
+        models: split(`
+          flat sedan saloon coupe hatchback estate wagon minivan van pickup truck lorry crossover roadster spyder
+          targa cabriolet convertible limousine supercar hypercar hotrod muscle classic vintage oldtimer youngtimer
+          lowrider restomod sleeper kei buggy offroader jeep camper motorhome taxi ambulance concept facelift edition
+          trim emblem naturally aspirated sequential lifted dealer dealership showroom salesman lease finance
+          insurance warranty registration auction collector barn concours porsche ferrari lamborghini maserati bugatti
+          mclaren bentley jaguar mercedes audi volkswagen opel volvo saab renault peugeot citroen fiat lancia skoda
+          toyota honda nissan mazda subaru mitsubishi suzuki lexus hyundai kia ford chevrolet dodge cadillac pontiac
+          buick chrysler tesla rivian lotus morgan mini smart koenigsegg pagani seat dacia alpine cupra genesis
+          infiniti acura lincoln hummer ram byd polestar lucid rover triumph trabant lada tatra daihatsu isuzu beetle
+          mustang corvette camaro charger challenger viper countach diablo aventador huracan miura testarossa enzo
+          carrera cayenne cayman boxster panamera taycan golf polo passat scirocco corrado civic accord supra celica
+          corolla skyline silvia fairlady miata impreza evo lancer quattro defender wrangler bronco panda delta
+          stratos integrale fulvia elise esprit phantom ghost continental firebird thunderbird impala eldorado grand
+          tourer fastback notchback shooting brake microcar bubble kitcar replica limited special anniversary flagship
+          heritage lineage designer studio sketch unveiling launch debut production assembly brand marque logo
+          brochure`)
+      }
     }
   };
 

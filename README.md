@@ -6,9 +6,16 @@ A typing test inside a dark atomic purple handheld. No build step and no depende
 
 - **Timed**: 15, 30, 60 or 120 seconds. The clock starts on your first key. Afterwards you get wpm, raw, accuracy, consistency, letter counts, a speed graph and your high score.
 - **Zen**: endless random words with no clock. Press Enter when you are done.
-- **Categories**: gaming, tech, fiction, everyday and cars, about 650 to 1400 words each, picked from the bar at the bottom of the screen.
-- **Genres**: gaming (fps, rpg, survival, strategy, retro), tech (coding, web, data, hardware, security, media) and fiction (fantasy, mystery, horror, romance, sci-fi, history). All start switched on; toggle any of them and the words follow.
-- **Code**: with punctuation on, tech types like code: made-up lines of JavaScript, Python, CSS, HTML, SQL and more; with numbers on, the lines get numbers too.
+- **Categories**: gaming, coding, fiction, everyday and cars, about 1000 to 1700 words each, picked from the bar at the bottom of the screen.
+- **Genres**: every category has five or six. All start switched on; toggle any of them and the words follow.
+  - gaming: fps, rpg, survival, strategy, retro
+  - coding: syntax, tools, web, data, security, media
+  - fiction: fantasy, mystery, horror, romance, sci-fi, history
+  - everyday: home, food, nature, travel, people, tech
+  - cars: parts, driving, racing, garage, models
+- **Theme menu**: seven shell colours and four screen colours, mixed as you like.
+- **Zoom**: when you start typing the handheld comes closer until its screen fills the window, and it moves back when you are done.
+- **Code**: with punctuation on, coding types like code: made-up lines of JavaScript, Python, CSS, HTML, SQL and more; with numbers on, the lines get numbers too.
 - **No quick repeats**: words are dealt from a shuffled deck, so a word never returns within 60 words.
 - **Phones**: detected automatically. Tap the words to type; while the on-screen keyboard is open only the timer and words show, and closing it brings the menus back.
 - **Focus**: while you type, every menu and button fades out and is switched off.
@@ -21,7 +28,7 @@ A typing test inside a dark atomic purple handheld. No build step and no depende
 | Up / Down | change time (before you start typing) |
 | Backspace | also steps back into the previous word if it has a mistake |
 
-The console's own buttons work too: the d-pad does the same as the arrow keys, A switches timed and zen, B changes the screen palette, and the two small buttons toggle sound and deal new words.
+The console's own buttons work too: the d-pad does the same as the arrow keys, A switches timed and zen, B opens the theme menu, and the two small buttons toggle sound and deal new words.
 
 ## Where the design comes from
 

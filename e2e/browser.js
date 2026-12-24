@@ -111,14 +111,66 @@ const checks = {
     const p = await open(b, { viewport: { width: 1920, height: 1080 } });
     await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowUp');
     await p.click('[data-toggle="punctuation"]');
-    await p.click('#b-b'); await p.click('#b-select');
-    await p.shot('teal');
+    await p.click('#b-select');
     await p.reload(); await p.waitForTimeout(1500);
     const on = await p.$$eval('#menu [aria-pressed=true], #carts [aria-pressed=true]', e => e.map(x => x.textContent));
-    assert.deepEqual(on, ['timed', '60', 'punctuation', 'tech'], 'settings survive a reload');
-    await p.click('#b-b'); await p.shot('berry');
-    await p.click('#b-b'); await p.shot('pocket');
-    await p.click('#b-b'); await p.shot('atomic');
+    assert.deepEqual(on, ['timed', '60', 'punctuation', 'coding'], 'settings survive a reload');
+  },
+
+  async 'theme menu'(b) {
+    for (const opts of [{ viewport: { width: 1280, height: 760 } }, devices['iPhone 13'], devices['Galaxy S9+']]) {
+      const phone = !!opts.isMobile, name = phone ? 'phone ' + opts.viewport.width : 'desktop';
+      const p = await open(b, opts), press = s => phone ? p.tap(s) : p.click(s);
+      const words = await p.words();
+      await press('#b-b');
+      const cut = await p.$eval('#theme', e => e.scrollHeight - e.clientHeight + Math.max(0, e.scrollWidth - e.clientWidth));
+      assert.equal(cut, 0, name + ': the whole menu fits');
+      for (const c of ['berry', 'teal', 'kiwi', 'blue', 'amber', 'smoke']) { await press(`[data-device=${c}]`); await p.waitForTimeout(200); await p.shot(`theme ${name} ${c}`); }
+      await press('[data-screen=teal]');
+      assert.deepEqual(await p.$$eval('#theme [aria-pressed=true]', e => e.map(x => x.textContent)), ['smoke', 'teal']);
+      assert.deepEqual(await p.words(), words, 'choosing colours keeps the words');
+      await press('#theme-done');
+      assert.equal(await p.isVisible('#theme'), false);
+      await press('#b-b');
+      if (phone) await press('#b-start'); else await p.keyboard.type((await p.words())[0]);
+      assert.equal(await p.isVisible('#theme'), false, 'typing or tapping elsewhere closes it');
+      await p.reload();
+      assert.deepEqual(await p.evaluate(() => [document.documentElement.dataset.shell, document.documentElement.dataset.lcd]), ['smoke', 'teal'], 'colours survive a reload');
+    }
+  },
+
+  async 'zoom'(b) {
+    for (const [width, height] of [[1280, 760], [1920, 1080], [900, 700], [700, 900], [1366, 560]]) {
+      const p = await open(b, { viewport: { width, height } }), name = `${width}x${height}`;
+      const look = () => p.evaluate(() => {
+        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); };
+        return { lcd: box('#lcd'), view: box('#view'), hardware: box('#dpad')[1], lines: [...document.querySelectorAll('.word')].map(w => w.offsetTop).join() };
+      });
+      await p.waitForTimeout(300);
+      const before = await look(), w = await p.words();
+      await p.keyboard.type(w[0].slice(0, 2));
+      if (width === 1280) for (const t of [1, 2, 3, 4]) { await p.waitForTimeout(60); await p.shot('zoom step ' + t); }
+      await p.waitForTimeout(900);
+      const on = await look();
+      await p.shot('zoom ' + name);
+      assert.ok(!on.hardware || on.hardware >= height, `${name}: the buttons are out of sight ${on.hardware}`);
+      const [l, t, r, bot] = on.lcd, frame = [l, t, width - r, height - bot];
+      assert.ok(frame.every(f => f >= 8 && f <= 20), `${name}: a slight frame is left ${frame}`);
+      assert.ok(on.view[0] >= l && on.view[2] <= r && on.view[1] >= t && on.view[3] <= bot, `${name}: words fit the screen ${JSON.stringify(on)}`);
+      assert.ok(on.view[2] - on.view[0] >= before.view[2] - before.view[0], name + ': words do not shrink');
+      assert.equal(on.lines, before.lines, name + ': no word changes line');
+      if (width === 1280) {
+        await p.setViewportSize({ width: 1100, height: 700 }); await p.waitForTimeout(700);
+        const small = await look();
+        assert.ok(1100 - small.lcd[2] <= 20 && small.view[2] <= small.lcd[2], 'follows the window size');
+        await p.setViewportSize({ width, height }); await p.waitForTimeout(700);
+      }
+      await p.keyboard.press('Escape');
+      await p.waitForTimeout(1300);
+      const back = await look();
+      assert.deepEqual([back.lcd, back.view, back.hardware], [before.lcd, before.view, before.hardware], name + ': returns to the normal view');
+      await p.context().close();
+    }
   },
 
   async 'genres'(b) {
@@ -140,7 +192,11 @@ const checks = {
     assert.deepEqual(await lit(), ['fps', 'retro'], 'genres survive a reload');
     const top = () => p.$eval('#carts', e => e.getBoundingClientRect().top), before = await top();
     await p.click('[data-cat=cars]');
-    assert.equal(await p.isVisible('#genres'), false, 'no genre row where there are no genres');
+    assert.deepEqual(await lit(), ['parts', 'driving', 'racing', 'garage', 'models']);
+    await p.shot('cars');
+    await p.click('[data-cat=everyday]');
+    assert.deepEqual(await lit(), ['home', 'food', 'nature', 'travel', 'people', 'tech']);
+    await p.shot('everyday');
     assert.equal(await top(), before, 'the category bar does not move');
     await p.click('[data-cat=gaming]');
     await p.click('[data-genre=fps]'); await p.click('[data-genre=retro]');
@@ -150,9 +206,9 @@ const checks = {
     assert.deepEqual(await lit(), tales, 'each category has its own genres');
     await p.shot('fiction');
     await p.click('[data-genre=horror]');
-    await p.click('[data-cat=tech]');
-    assert.deepEqual(await lit(), ['coding', 'web', 'data', 'hardware', 'security', 'media']);
-    await p.waitForTimeout(200); await p.shot('tech');
+    await p.click('[data-cat=coding]');
+    assert.deepEqual(await lit(), ['syntax', 'tools', 'web', 'data', 'security', 'media']);
+    await p.waitForTimeout(200); await p.shot('coding genres');
     await p.click('[data-cat=gaming]');
     assert.deepEqual(await lit(), ['retro']);
     await p.reload();
@@ -164,14 +220,15 @@ const checks = {
       await p.reload();
       assert.deepEqual(await lit(), expected, 'old settings ' + saved);
     }
-    await p.evaluate(() => localStorage.setItem('bertype.settings', '{"category":"coding"}'));
+    await p.evaluate(() => localStorage.setItem('bertype.settings', '{"category":"tech","genres":{"tech":["coding","hardware"]}}'));
     await p.reload();
-    assert.equal(await p.textContent('#cats [aria-pressed=true]'), 'tech', 'coding is now tech');
+    assert.equal(await p.textContent('#cats [aria-pressed=true]'), 'coding', 'tech is coding again');
+    assert.deepEqual(await lit(), ['syntax', 'tools']);
   },
 
   async 'coding'(b, device) {
     const p = await open(b, device ? devices[device] : { viewport: { width: 1280, height: 760 } });
-    await p.click('[data-cat=tech]');
+    await p.click('[data-cat=coding]');
     await p.click('[data-toggle=punctuation]');
     const widest = await p.evaluate(() => {
       let over = -Infinity;
@@ -212,7 +269,7 @@ const checks = {
       await p.tap('#view');
       await p.evaluate(([l, t]) => keyboard(l, t), [left, top]);
       await p.keyboard.type((await p.words()).slice(0, 9).join(' ') + ' ');
-      await p.waitForTimeout(300);
+      await p.waitForTimeout(700);
       const r = await p.evaluate(() => {
         const box = id => document.getElementById(id).getBoundingClientRect(), v = box('view'), c = box('caret');
         return { top: v.top, bottom: v.bottom, lines: v.height / document.querySelector('.word').offsetHeight, caret: c.top >= v.top && c.bottom <= v.bottom, timer: box('timer').top };
@@ -244,7 +301,7 @@ const checks = {
     });
     assert.ok(fits.lines > 2.9, 'three lines of words fit: ' + fits.lines);
     assert.deepEqual(fits.cut, [], 'no button label is cut off');
-    for (const c of ['tech', 'fiction', 'gaming']) {
+    for (const c of ['coding', 'everyday', 'cars', 'fiction', 'gaming']) {
       await p.tap(`[data-cat=${c}]`);
       await p.waitForTimeout(200);
       await p.shot(device + ' ' + c);

@@ -1,7 +1,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const root = document.documentElement, body = document.body, input = $('input');
-  const TIMES = [15, 30, 60, 120], LCDS = ['atomic', 'teal', 'berry', 'pocket'];
+  const TIMES = [15, 30, 60, 120], LCDS = { atomic: 'lime', teal: 'teal', berry: 'berry', pocket: 'mono' };
+  const SHELLS = ['purple', 'berry', 'teal', 'kiwi', 'blue', 'amber', 'smoke'];
   const CATS = Object.keys(Words.CATEGORIES);
   const genresOf = c => Object.keys(Words.CATEGORIES[c].genres || {});
   // Phones and tablets: by what the browser says it is, or because a finger is the main pointer
@@ -15,19 +16,21 @@
     get(k, fallback) { try { return JSON.parse(localStorage.getItem('bertype.' + k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem('bertype.' + k, JSON.stringify(v)); } catch { /* private window */ } }
   };
-  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: {}, punctuation: false, numbers: false, lcd: 'atomic', sound: false, ...store.get('settings', {}) };
+  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: {}, punctuation: false, numbers: false, shell: 'purple', lcd: 'atomic', sound: false, ...store.get('settings', {}) };
   if (!['time', 'zen'].includes(cfg.mode)) cfg.mode = 'time';
   if (!TIMES.includes(cfg.seconds)) cfg.seconds = 30;
-  if (cfg.category === 'coding') cfg.category = 'tech';   // its old name
+  if (cfg.category === 'tech') cfg.category = 'coding';   // its name for a short while
   if (!CATS.includes(cfg.category)) cfg.category = CATS[0];
-  // Genres switched on, per category. Before fiction and tech had them, this was one list for gaming.
+  // Genres switched on, per category. At first this was one list for gaming.
   const saved = Array.isArray(cfg.genres) ? { gaming: cfg.genres } : cfg.genres || {};
+  if (Array.isArray(saved.tech) && !saved.coding) saved.coding = saved.tech.flatMap(g => g === 'coding' ? ['syntax', 'tools'] : g);
   cfg.genres = {};
   for (const c of CATS) {
     const on = genresOf(c).filter(g => Array.isArray(saved[c]) && saved[c].includes(g));
     cfg.genres[c] = on.length ? on : genresOf(c);
   }
-  if (!LCDS.includes(cfg.lcd)) cfg.lcd = LCDS[0];
+  if (!LCDS[cfg.lcd]) cfg.lcd = 'atomic';
+  if (!SHELLS.includes(cfg.shell)) cfg.shell = SHELLS[0];
 
   /* ---------- menu ---------- */
   const button = (attrs, label) => `<button type="button" ${attrs}>${label}</button>`;
@@ -36,6 +39,9 @@
   $('extras').innerHTML = button('data-toggle="punctuation"', 'punctuation') + button('data-toggle="numbers"', 'numbers');
 
   $('cats').innerHTML = CATS.map(c => button(`data-cat="${c}"`, Words.CATEGORIES[c].label)).join('');
+  const swatch = (kind, id, label) => button(`data-${kind}="${id}"`, `<i data-${kind === 'device' ? 'shell' : 'lcd'}="${id}"></i>${label}`);
+  $('devices').innerHTML = SHELLS.map(s => swatch('device', s, s)).join('');
+  $('screens').innerHTML = Object.entries(LCDS).map(([id, label]) => swatch('screen', id, label)).join('');
   function drawGenres() {
     if ($('genres').dataset.of === cfg.category || !genresOf(cfg.category).length) return;
     $('genres').dataset.of = cfg.category;
@@ -51,7 +57,11 @@
     drawGenres();
     press('[data-genre]', d => cfg.genres[cfg.category].includes(d.genre));
     $('genres').classList.toggle('off', !genresOf(cfg.category).length);
+    press('[data-device]', d => d.device === cfg.shell);
+    press('[data-screen]', d => d.screen === cfg.lcd);
     root.dataset.lcd = cfg.lcd;
+    root.dataset.shell = cfg.shell;
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--lo').trim();
     body.classList.toggle('code', cfg.punctuation && !!Words.CATEGORIES[cfg.category].code);
     body.classList.toggle('zen', cfg.mode === 'zen');
     $('b-a').lastElementChild.textContent = cfg.mode === 'zen' ? 'timed' : 'zen';
@@ -154,8 +164,35 @@
     moveCaret(false);
   }
 
+  /* While typing, the handheld comes closer until its screen fills the window and only a thin frame of the shell is left.
+   * CSS moves the parts. This works out how much bigger the words can get, by looking at the end position first. */
+  let unpin;
+  function zoom(smooth) {
+    const stage = $('stage'), var_ = (k, v) => root.style.setProperty(k, v);
+    clearTimeout(unpin);
+    var_('--k', 1);
+    var_('--dy', '0px');
+    // Keep the width the words were laid out in, so no word changes line on the way.
+    stage.style.width = smooth && !body.classList.contains('keyboard') ? stage.offsetWidth + 'px' : '';
+    if (body.classList.contains('keyboard')) return body.classList.add('typing');   // that layout fills the screen already
+    var_('--hw', -$('hardware').offsetHeight + 'px');
+    var_('--brand', -$('brand').offsetHeight + 'px');
+    body.classList.add('measure', 'typing');
+    const lcd = $('lcd').getBoundingClientRect(), top = $('status').getBoundingClientRect().top, bottom = $('after').getBoundingClientRect().bottom;
+    var_('--k', Math.max(1, Math.min(1.3, (lcd.width - 40) / stage.offsetWidth, (lcd.height - 16) / (bottom - top))).toFixed(3));
+    var_('--dy', ((lcd.top + lcd.bottom - top - bottom) / 2).toFixed(1) + 'px');
+    if (smooth) { body.classList.remove('typing'); void stage.offsetHeight; }
+    body.classList.remove('measure');
+    void stage.offsetHeight;
+    body.classList.add('typing');
+  }
+
   function setTyping(on) {
-    body.classList.toggle('typing', on);
+    if (on) { showTheme(false); zoom(true); }
+    else if (body.classList.contains('typing')) {
+      body.classList.remove('typing');
+      unpin = setTimeout(() => { $('stage').style.width = ''; }, 600);
+    }
     body.classList.remove('idle');
     // Everything except the words is switched off, not just faded.
     for (const id of ['menu', 'genres', 'carts', 'hardware']) $(id).inert = on;
@@ -194,7 +231,7 @@
     const n = v => Math.round(v), zen = cfg.mode === 'zen';
     const picked = cfg.genres[cfg.category], genres = picked.length < genresOf(cfg.category).length ? picked : [];
     const key = ['best', cfg.mode, cfg.seconds, cfg.category, +cfg.punctuation, +cfg.numbers, ...genres].join('.');
-    const best = store.get(key, store.get(key.replace('.tech.', '.coding.'), 0)), valid = !zen && r.accuracy >= 50 && r.idle < 7 && r.wpm > 0;
+    const best = store.get(key, store.get(key.replace('.coding.', '.tech.'), 0)), valid = !zen && r.accuracy >= 50 && r.idle < 7 && r.wpm > 0;
     if (valid && r.wpm > best) store.set(key, r.wpm);
 
     $('r-wpm').textContent = n(r.wpm);
@@ -280,6 +317,11 @@
     if (e.isComposing) return;
     const results = !$('results').hidden, onButton = document.activeElement.tagName === 'BUTTON';
 
+    if (!$('theme').hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); return showTheme(false, true); }
+      if (e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) return;
+      if (e.key.length === 1) showTheme(false);
+    }
     if (e.key === 'Escape') { e.preventDefault(); return load(); }
     if (e.key === 'Enter' && !onButton) {
       e.preventDefault();
@@ -323,8 +365,17 @@
 
   /* ---------- clicks ---------- */
   document.addEventListener('pointerdown', e => { if (e.target.closest('button')) Sound.button(); });
+  /* The theme menu sits on the screen, so the shell stays in sight while its colour changes. */
+  function showTheme(open, back) {
+    if ($('theme').hidden === !open) return;
+    $('theme').hidden = !open;
+    $('b-b').setAttribute('aria-expanded', open);
+    if (open) $('devices').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+    else if (back) refocus();
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('button');
+    if (!e.target.closest('#theme, #b-b')) showTheme(false);
     if (!b) return;
     const d = b.dataset;
     if (d.mode) change({ mode: d.mode });
@@ -332,6 +383,8 @@
     else if (d.toggle) change({ [d.toggle]: !cfg[d.toggle] });
     else if (d.cat) change({ category: d.cat });
     else if (d.genre) pickGenre(d.genre);
+    else if (d.device) set({ shell: d.device });
+    else if (d.screen) set({ lcd: d.screen });
     else if (d.dir) DIRS[d.dir]();
   });
   // Straight into the next test: a tap on these may open a phone's keyboard, as long as it happens right away.
@@ -341,7 +394,8 @@
   $('b-start').onclick = () => load();
   $('finish').onclick = finish;
   $('b-a').onclick = () => change({ mode: cfg.mode === 'zen' ? 'time' : 'zen' });
-  $('b-b').onclick = () => { set({ lcd: cycle(LCDS, cfg.lcd, 1) }); refocus(); };
+  $('b-b').onclick = () => showTheme($('theme').hidden, true);
+  $('theme-done').onclick = () => showTheme(false, true);
   $('b-select').onclick = () => { set({ sound: !cfg.sound }); Sound.set(cfg.sound); Sound.chime(); refocus(); };
   const refocus = () => { if (!touch && !$('stage').hidden) input.focus({ preventScroll: true }); };
   // A saved "sound on" can only start after the first press or key.
@@ -357,7 +411,20 @@
     tallest[width] = Math.max(tallest[width] || 0, height, root.clientHeight);
     root.style.setProperty('--vh', height + 'px');
     root.style.setProperty('--top', (vv ? vv.offsetTop : 0) + 'px');
-    body.classList.toggle('keyboard', touch && height < tallest[width] * 0.78);
+    const keyboard = touch && height < tallest[width] * 0.78;
+    if (keyboard !== body.classList.contains('keyboard')) {
+      const from = $('view').getBoundingClientRect();
+      body.classList.toggle('keyboard', keyboard);
+      if (test && test.running) zoom(false);
+      glide(from, $('view').getBoundingClientRect());
+    } else if (test && test.running) zoom(false);
+  }
+  /* Opening or closing the keyboard: grow or shrink into the new layout, with the words sliding from where they were. */
+  function glide(from, to) {
+    if (!from.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timing = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' };
+    $('shell').animate([{ scale: body.classList.contains('keyboard') ? 0.9 : 1.08 }, { scale: 1 }], timing);
+    if (to.width) $('stage').animate([{ translate: `0 ${from.top - to.top}px` }, { translate: '0 0' }], timing);
   }
   fit();
   (vv || window).addEventListener('resize', fit);

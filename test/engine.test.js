@@ -119,7 +119,7 @@ test('no word comes back within the gap, even across restarts', () => {
 
 test('picked genres decide the words', () => {
   const having = Object.entries(CATEGORIES).filter(([, c]) => c.genres);
-  assert.deepEqual(having.map(([n]) => n), ['gaming', 'tech', 'fiction']);
+  assert.deepEqual(having.map(([n]) => n), ['gaming', 'coding', 'fiction', 'everyday', 'cars']);
   for (const [name, { genres, core, words }] of having) {
     const all = Object.keys(genres);
     assert.ok(all.length >= 5 && all.length <= 6 && core.length >= 100, name);
@@ -139,16 +139,16 @@ test('picked genres decide the words', () => {
 });
 
 test('code uses names from the picked genres', () => {
-  const next = generator('tech', { punctuation: true, genres: ['hardware'] });
+  const next = generator('coding', { punctuation: true, genres: ['data'] });
   const code = Array.from({ length: 4000 }, next).join(' ');
-  assert.match(code, /solder|heatsink|voltage/);
+  assert.match(code, /tensor|schema|dataset/);
   assert.doesNotMatch(code, /podcast|phishing|flexbox/);
 });
 
-test('tech with punctuation types like code', () => {
-  const take = opts => { const next = generator('tech', opts); return Array.from({ length: 6000 }, next); };
+test('coding with punctuation types like code', () => {
+  const take = opts => { const next = generator('coding', opts); return Array.from({ length: 6000 }, next); };
   const code = take({ punctuation: true });
-  assert.ok(CATEGORIES.tech.words.length >= 800);
+  assert.ok(CATEGORIES.coding.words.length >= 800);
   for (const w of code) {
     assert.match(w, /^[\x21-\x7e]+$/);
     assert.doesNotMatch(w, /[0-9]|--|\.\.\.|\{(vb|ab|AB|px)\}|undefined/, w);

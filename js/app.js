@@ -4,7 +4,11 @@
   const TIMES = [15, 30, 60, 120], LCDS = ['atomic', 'teal', 'berry', 'pocket'];
   const CATS = Object.keys(Words.CATEGORIES);
   const GENRES = Object.keys(Words.CATEGORIES.gaming.genres);
-  const touch = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+  // Phones and tablets: by what the browser says it is, or because a finger is the main pointer
+  // (which also catches iPads that call themselves Macs). Touch-screen laptops stay "desktop".
+  const touch = !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
+  root.classList.toggle('phone', touch);
 
   /* ---------- saved settings ---------- */
   const store = {
@@ -36,6 +40,7 @@
     press('[data-genre]', d => d.genre === 'all' ? !cfg.genres.length : cfg.genres.includes(d.genre));
     $('genres').classList.toggle('off', cfg.category !== 'gaming');
     root.dataset.lcd = cfg.lcd;
+    body.classList.toggle('code', cfg.punctuation && !!Words.CATEGORIES[cfg.category].code);
     body.classList.toggle('zen', cfg.mode === 'zen');
     $('b-a').lastElementChild.textContent = cfg.mode === 'zen' ? 'timed' : 'zen';
     $('b-select').lastElementChild.textContent = cfg.sound ? 'sound on' : 'sound off';
@@ -321,9 +326,20 @@
   for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (cfg.sound && !Sound.on) Sound.set(true); }, { once: true, capture: true });
 
   /* ---------- layout ---------- */
-  const fit = () => root.style.setProperty('--vh', (window.visualViewport ? visualViewport.height : innerHeight) + 'px');
+  /* The on-screen keyboard covers the page without resizing it, so media queries never notice.
+   * Track the part that is really visible, and mark when a keyboard has taken a big bite out of it. */
+  const vv = window.visualViewport, tallest = {};
+  function fit() {
+    if (vv && vv.scale > 1.05) return;   // pinch zoom, not a keyboard
+    const height = vv ? vv.height : innerHeight, width = root.clientWidth;
+    tallest[width] = Math.max(tallest[width] || 0, height, root.clientHeight);
+    root.style.setProperty('--vh', height + 'px');
+    root.style.setProperty('--top', (vv ? vv.offsetTop : 0) + 'px');
+    body.classList.toggle('keyboard', touch && height < tallest[width] * 0.78);
+  }
   fit();
-  (window.visualViewport || window).addEventListener('resize', fit);
+  (vv || window).addEventListener('resize', fit);
+  if (vv) vv.addEventListener('scroll', fit);
   const ro = new ResizeObserver(() => { if (!$('stage').hidden) moveCaret(false); });
   ro.observe($('view'));
   document.fonts.ready.then(() => moveCaret(false));

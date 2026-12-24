@@ -132,6 +132,142 @@
           chase escape bomb fuse blast explode checkpoint serpent graveyard prize slot mystery streak sports knockback`)
       }
     },
+    coding: {
+      label: 'coding',
+      glue: 0,
+      words: split(`
+        code coding program programmer programming developer software hardware function method variable constant
+        parameter argument return value type string number integer float double boolean character array list tuple
+        dictionary map set object class instance interface abstract struct enum union pointer reference null undefined
+        void static final public private protected virtual override overload inherit inheritance polymorphism
+        encapsulation abstraction constructor destructor closure callback lambda generic template decorator annotation
+        macro module package namespace import export library framework runtime compiler interpreter linker loader
+        assembler bytecode binary source syntax semantics grammar token lexer parser statement expression operator
+        operand condition branch loop iteration iterator generator recursion recursive nested scope global local block
+        indent whitespace bracket brace parenthesis semicolon colon comma quote backslash underscore hyphen ampersand
+        asterisk comment docstring literal keyword identifier assignment declaration definition signature
+        implementation algorithm complexity logarithm heuristic greedy dynamic memoize backtrack sort search traverse
+        insert delete append prepend push pop shift slice splice filter reduce concat reverse shuffle merge partition
+        swap compare equality hash hashing bucket collision queue stack heap tree graph node edge vertex root leaf
+        parent child sibling linked trie matrix vector tensor index offset length size capacity buffer cache memory
+        allocate allocation deallocate garbage collector leak overflow underflow segment register processor thread
+        threading process fork spawn mutex semaphore deadlock race atomic concurrent parallel asynchronous synchronous
+        promise future await event listener handler emitter dispatch subscribe publish observer stream pipe socket
+        packet protocol handshake server client browser request response header payload endpoint route router
+        middleware proxy gateway firewall domain subdomain hostname port address network latency bandwidth throughput
+        localhost cookie session storage authentication authorization login logout password credential encryption
+        decryption cipher salt certificate vulnerability exploit injection sanitize escape validate validation
+        permission role access database table column row record schema query select update join primary foreign key
+        constraint transaction commit rollback migration replica replication shard sharding indexing cursor trigger
+        view procedure normalize relational document collection aggregate backup restore snapshot frontend backend
+        fullstack webpage website hypertext markup stylesheet script element attribute tag selector property margin
+        padding border flexbox grid layout responsive viewport breakpoint animation transition transform gradient
+        opacity shadow font typography icon button form input checkbox dropdown slider modal tooltip navbar sidebar
+        footer container wrapper component props state hook render hydrate directive binding reactive store reducer
+        action context provider lazy bundle bundler minify transpile polyfill sourcemap linter formatter debugger
+        debug console logger logging trace stacktrace exception error warning throw catch try finally assert assertion
+        test testing unit integration coverage mock stub fixture regression benchmark profiler profiling optimize
+        optimization refactor refactoring legacy deprecated technical debt review repository clone fetch pull rebase
+        conflict stash checkout release version changelog upstream origin remote staging production deploy deployment
+        pipeline workflow image orchestration cluster pod daemon service microservice monolith serverless scaling
+        autoscale balancer availability uptime monitoring alert dashboard metric telemetry terminal shell command
+        prompt flag option alias path directory folder file extension filename symlink sudo environment config
+        configuration settings cron schedule kernel driver firmware embedded sensor bootloader machine hypervisor
+        emulator simulator sandbox editor plugin snippet autocomplete shortcut tab workspace project scaffold
+        boilerplate dependency registry lockfile semantic manifest license opensource contributor maintainer issue
+        ticket milestone sprint backlog standup kanban agile scrum roadmap prototype wireframe mockup feature bugfix
+        hotfix patch bug crash freeze reproduce workaround fallback timeout retry debounce throttle polling webhook
+        serialize deserialize encode decode encoding decoding unicode ascii byte bit bitwise nibble hexadecimal octal
+        decimal checksum compress compression archive regex pattern matcher wildcard capture lookup parse format
+        locale timestamp timezone epoch random seed uuid sequence counter increment decrement modulo ceiling floor
+        round absolute exponent average median maximum minimum threshold sum total learning model training inference
+        dataset label classifier neural neuron layer weight bias batch embedding transformer attention chatbot agent
+        accuracy precision recall robotics automation blockchain ledger wallet contract quantum qubit cloud desktop
+        mobile tablet android notification widget gesture touchscreen accessibility contrast keyboard mouse clipboard
+        screenshot pixel resolution density canvas sprite shader texture mesh polygon rendering rasterize raytracing
+        camera lighting framerate engine physics collider fragment video audio photo graphic graphics bitmap raster
+        thumbnail banner poster gallery slideshow podcast episode broadcast livestream streaming streamer playback
+        player playlist subtitle caption transcript timeline footage clip trim montage storyboard screenplay voiceover
+        narration microphone headphone speaker recording recorder studio mixer equalizer reverb waveform frequency
+        sample sampling bitrate codec encoder decoder transcoding buffering lossless lossy stereo surround mono volume
+        mute soundtrack keyframe tween motion greenscreen chroma overlay watermark exposure aperture focus lens zoom
+        crop resize retouch saturation brightness hue palette swatch mask blending upload download embed share post
+        repost feed follower subscriber influencer creator audience engagement hashtag mention reaction profile avatar
+        username channel community moderator trending viral meme newsletter blog blogger article headline publisher
+        journalist newsroom magazine advertising campaign branding sponsor impression conversion analytics traffic
+        referral bounce landing ranking sitemap crawler indexer metadata copyright trademark plagiarism citation
+        screencast webinar tutorial documentation wiki forum inbox email attachment spam messenger emoji sticker
+        usability persona journey heatmap`),
+      verbs: split(`
+        get set load save fetch parse render build create update delete remove insert find filter sort merge split
+        join push read write open close start stop reset init check test validate format convert encode decode encrypt
+        hash sign send receive connect retry cancel resolve reject dispatch emit listen watch track log print draw
+        resize crop upload download compile deploy publish import export copy move clone select toggle show hide
+        enable disable apply count compute append`),
+      /* With punctuation on, words come out as lines of code. {a} {b} {c} are three different words,
+       * {A} is capitalised, {ab} is camelCase, {AB} is PascalCase, {v} is a verb, {vb} is verbNoun and
+       * {n} is
+       * a number (a word while numbers are off) and {px} a size. Lines avoid "--" and "...", which phones rewrite. */
+      code: [
+        'const {a} = {vb}({c});',
+        'let {ab} = {n};',
+        'if ({a} === {n}) {',
+        'return {a} + {b};',
+        'for (const {a} of {ab}) {',
+        'while ({a} < {n}) {',
+        'function {vb}({a}, {c}) {',
+        'const { {a}, {b} } = {c};',
+        'import { {A} } from "{b}";',
+        'export default {AB};',
+        'console.log("{a}", {b});',
+        '{a}.{v}({b} => {b}.{c});',
+        '{ab}.push({ {a}: {n} });',
+        'await {vb}("{a}");',
+        '} catch (error) {',
+        'switch ({a}.{b}) {',
+        'case "{a}": break;',
+        'class {AB} extends {C} {',
+        'this.{a} = {b} || null;',
+        '{a}[{b}] = {n};',
+        'const {ab} = [{a}, {b}, {n}];',
+        '{a} && {vb}({c});',
+        'def {v}_{a}(self, {b}):',
+        'return {{a}: {b}}',
+        'if {a} not in {b}:',
+        'for {a} in range({n}):',
+        'from {a} import {b}',
+        'print(f"{a}: {{a}}")',
+        'with open("{a}.txt") as {b}:',
+        'class {AB}({C}):',
+        '{a}_{b} = {v}({c})',
+        'raise ValueError("{a}")',
+        'elif {a} >= {n}:',
+        '{a}: {b} = None',
+        '#{a} { margin: auto; }',
+        '.{a}-{b} { color: {c}; }',
+        'display: grid; gap: {px};',
+        '.{a}:hover { cursor: pointer; }',
+        '@media (min-width: {px}) {',
+        '<div class="{a}"> {b} </div>',
+        '<a href="/{a}"> {b} </a>',
+        '<img src="{a}.png" alt="{b}" />',
+        'SELECT {a}, {b} FROM {c};',
+        'WHERE {a} = \'{b}\' ORDER BY {c};',
+        'UPDATE {a} SET {b} = {n};',
+        'git commit -m "{v} {a}"',
+        'npm run {v}:{a}',
+        'cd ~/{a}/{b} && ls',
+        '"{a}": { "{b}": true },',
+        'int {a} = {b}.length();',
+        'public void {vb}(String {c}) {',
+        'std::vector<int> {ab};',
+        'fn {v}_{a}(&self) -> {B} {',
+        'printf("%d\\n", {a});',
+        '#include <{a}.h>',
+        '// {v} the {a} {b}',
+        '/* {a}: {b} */'
+      ]
+    },
     fiction: {
       label: 'fiction',
       glue: 0.3,
@@ -294,8 +430,17 @@
    * word returns within the next GAP words. Decks outlive a test, so a restart brings new words too. */
   const GAP = 60;
   const CORE = 0.12;   // share of general gaming words when only some genres are picked
-  const decks = {};
+  const decks = {}, lines = {};
   let recent = [];
+
+  function shuffle(list, rng) {
+    const out = list.slice();
+    for (let k = out.length - 1; k > 0; k--) {
+      const j = Math.floor(rng() * (k + 1));
+      [out[k], out[j]] = [out[j], out[k]];
+    }
+    return out;
+  }
 
   function deal(name, list, rng) {
     const deck = decks[name] || (decks[name] = []);
@@ -308,13 +453,30 @@
           return word;
         }
       // Put a freshly shuffled copy underneath whatever is left.
-      const fresh = list.slice();
-      for (let k = fresh.length - 1; k > 0; k--) {
-        const j = Math.floor(rng() * (k + 1));
-        [fresh[k], fresh[j]] = [fresh[j], fresh[k]];
-      }
-      deck.unshift(...fresh);
+      deck.unshift(...shuffle(list, rng));
     }
+  }
+
+  // Library words that no language would accept as a name.
+  const RESERVED = split(`return void static final public private abstract interface enum union struct class import export
+    package await promise throw catch try finally assert loop null undefined float double integer string boolean template
+    virtual override lambda select insert update delete join commit rollback debugger global default namespace module`);
+
+  /* One line of made-up code from the category's patterns, filled with words from its library. */
+  function codeLine(category, cat, numbers, rng) {
+    const short = cat.short || (cat.short = cat.words.filter(w => w.length <= 8 && !RESERVED.includes(w)));
+    const order = lines[category] || (lines[category] = []);
+    if (!order.length) order.push(...shuffle(cat.code, rng));
+    const cap = w => w[0].toUpperCase() + w.slice(1), made = {};
+    const word = k => made[k] || (made[k] = k === 'v' ? deal(category + ':verbs', cat.verbs, rng) : deal(category + ':short', short, rng));
+    const number = () => [0, 1, 2, 8, 10, 16, 24, 32, 64, 100, 200, 256, 404, 443, 500, 512, 1024, 3000, 8080][Math.floor(rng() * 19)];
+    return order.pop().replace(/\{(vb|ab|AB|px|[abcvnABC])\}/g, (_, k) =>
+      k === 'n' ? (numbers ? number() : word('n')) :
+      k === 'px' ? (numbers ? number() + 'px' : 'auto') :
+      k === 'vb' ? word('v') + cap(word('b')) :
+      k === 'ab' ? word('a') + cap(word('b')) :
+      k === 'AB' ? cap(word('a')) + cap(word('b')) :
+      k === k.toLowerCase() ? word(k) : cap(word(k.toLowerCase())));
   }
 
   /* Returns next(): one random word. */
@@ -323,9 +485,13 @@
     rng = rng || Math.random;
     const cat = CATEGORIES[category];
     const { name, words, core } = pool(category, opts.genres);
-    let sentence = true;
+    let sentence = true, line = [];
 
     return function next() {
+      if (opts.punctuation && cat.code) {
+        while (!line.length) line = codeLine(category, cat, opts.numbers, rng).split(' ');
+        return line.shift();
+      }
       let word = rng() < cat.glue ? deal('glue', GLUE, rng)
         : core && rng() < CORE ? deal(category + ':core', core, rng)
         : deal(name, words, rng);

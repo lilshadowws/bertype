@@ -5,8 +5,9 @@ const path = require('node:path');
 const url = 'file://' + path.join(__dirname, '..', 'index.html');
 const out = process.argv[2];
 
-async function open(browser, opts) {
+async function open(browser, opts, before) {
   const page = await (await browser.newContext(opts)).newPage();
+  if (before) await page.addInitScript(before);
   page.on('pageerror', e => { console.error('page error:', e.message); process.exitCode = 1; });
   await page.goto(url);
   await page.waitForTimeout(1600);
@@ -112,7 +113,7 @@ const checks = {
     await p.shot('teal');
     await p.reload(); await p.waitForTimeout(1500);
     const on = await p.$$eval('#menu [aria-pressed=true], #carts [aria-pressed=true]', e => e.map(x => x.textContent));
-    assert.deepEqual(on, ['timed', '60', 'punctuation', 'fiction'], 'settings survive a reload');
+    assert.deepEqual(on, ['timed', '60', 'punctuation', 'coding'], 'settings survive a reload');
     await p.click('#b-b'); await p.shot('berry');
     await p.click('#b-b'); await p.shot('pocket');
     await p.click('#b-b'); await p.shot('atomic');
@@ -144,6 +145,71 @@ const checks = {
     await p.click('[data-cat=gaming]');
     await p.click('[data-genre=fps]'); await p.click('[data-genre=racing]');
     assert.deepEqual(await lit(), ['all'], 'nothing picked means all');
+  },
+
+  async 'coding'(b, device) {
+    const p = await open(b, device ? devices[device] : { viewport: { width: 1280, height: 760 } });
+    await p.click('[data-cat=coding]');
+    await p.click('[data-toggle=punctuation]');
+    const widest = await p.evaluate(() => {
+      let over = -Infinity;
+      for (let n = 0; n < 25; n++) {
+        document.getElementById('b-start').click();
+        for (const w of document.querySelectorAll('.word')) over = Math.max(over, w.offsetWidth - document.getElementById('view').offsetWidth);
+      }
+      return over;
+    });
+    assert.ok(widest < 0, 'every piece of code fits on a line: ' + widest);
+    const w = await p.words();
+    if (device) await p.tap('#view');
+    await p.keyboard.type(w.slice(0, 12).join(' ') + ' ');
+    assert.equal(await p.$$eval('.word .bad, .word .extra, .word.wrong', e => e.length), 0, 'symbols are accepted');
+    await p.waitForTimeout(300);
+    await p.shot('coding ' + (device || 'desktop'));
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(400);
+    await p.shot('coding menu ' + (device || 'desktop'));
+  },
+  async 'coding on a small phone'(b) { await checks.coding(b, 'Galaxy S9+'); },
+
+  /* Headless browsers have no on-screen keyboard, so stand in for the visible area it leaves. */
+  async 'on-screen keyboard'(b) {
+    const fake = () => {
+      const v = new EventTarget();
+      let left = null;
+      Object.defineProperty(v, 'height', { get: () => left === null ? innerHeight : left });
+      Object.assign(v, { offsetTop: 0, scale: 1 });
+      Object.defineProperty(window, 'visualViewport', { value: v });
+      window.keyboard = (height, top) => { left = height; v.offsetTop = top || 0; v.dispatchEvent(new Event('resize')); };
+    };
+    for (const [device, left, top] of [['iPhone 13', 330, 0], ['iPhone 13', 330, 60], ['Galaxy S9+', 300, 0], ['iPhone 13 landscape', 165, 0]]) {
+      const p = await open(b, devices[device], fake), name = `${device}, ${left}px left`;
+      const h = await p.evaluate(() => innerHeight);
+      if (!device.includes('landscape')) assert.equal(await p.evaluate(() => document.body.classList.contains('keyboard')), false);
+      await p.shot('open ' + device);
+      await p.tap('#view');
+      await p.evaluate(([l, t]) => keyboard(l, t), [left, top]);
+      await p.keyboard.type((await p.words()).slice(0, 9).join(' ') + ' ');
+      await p.waitForTimeout(300);
+      const r = await p.evaluate(() => {
+        const box = id => document.getElementById(id).getBoundingClientRect(), v = box('view'), c = box('caret');
+        return { top: v.top, bottom: v.bottom, lines: v.height / document.querySelector('.word').offsetHeight, caret: c.top >= v.top && c.bottom <= v.bottom, timer: box('timer').top };
+      });
+      assert.ok(r.top >= top && r.timer >= top && r.bottom <= top + left, `${name}: words sit above the keyboard ${JSON.stringify(r)}`);
+      assert.ok(r.lines > 2.9 && r.caret, `${name}: three lines and the caret show ${JSON.stringify(r)}`);
+      if (out) await p.screenshot({ path: path.join(out, `keyboard ${device} ${top}.png`), clip: { x: 0, y: top, width: p.viewportSize().width, height: left } });
+      await p.evaluate(h => keyboard(h, 0), h);
+      await p.keyboard.press('Escape');
+      assert.ok(await p.isVisible('#carts'), name + ': menus return with the keyboard closed');
+    }
+  },
+
+  async 'phone with a stylus'(b) {
+    // Such phones report a fine pointer too; the browser's own name still gives them away.
+    const p = await open(b, { viewport: { width: 384, height: 700 }, userAgent: devices['Galaxy S9+'].userAgent });
+    assert.ok(await p.isVisible('#unfocused .touch'));
+    const d = await open(b, { viewport: { width: 1280, height: 760 } });
+    assert.equal(await d.evaluate(() => document.documentElement.classList.contains('phone')), false, 'a computer is not a phone');
   },
 
   async 'phone'(b, device = 'iPhone 13') {

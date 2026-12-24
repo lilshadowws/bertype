@@ -112,8 +112,8 @@ test('no word comes back within the gap, even across restarts', () => {
       const next = generator(name);
       for (let n = 0; n < 100; n++) seen.push(next());
     }
-    const last = {};
-    seen.forEach((w, n) => { if (w in last) assert.ok(n - last[w] > GAP, `${name}: ${w} after ${n - last[w]}`); last[w] = n; });
+    const last = new Map();
+    seen.forEach((w, n) => { if (last.has(w)) assert.ok(n - last.get(w) > GAP, `${name}: ${w} after ${n - last.get(w)}`); last.set(w, n); });
   }
 });
 
@@ -130,4 +130,19 @@ test('picked genres decide the words', () => {
   }
   const two = pool('gaming', ['fps', 'rpg']).words;
   assert.ok(two.includes('sniper') && two.includes('paladin') && !two.includes('hairpin'));
+});
+
+test('coding with punctuation types like code', () => {
+  const take = opts => { const next = generator('coding', opts); return Array.from({ length: 6000 }, next); };
+  const code = take({ punctuation: true });
+  assert.ok(CATEGORIES.coding.words.length >= 800);
+  for (const w of code) {
+    assert.match(w, /^[\x21-\x7e]+$/);
+    assert.doesNotMatch(w, /[0-9]|--|\.\.\.|\{(vb|ab|AB|px)\}|undefined/, w);
+    assert.ok(w.length <= 28, w);
+  }
+  const text = code.join(' ');
+  for (const bit of ['const ', '=> ', '):', 'def ', 'SELECT ', '</div>']) assert.ok(text.includes(bit), bit);
+  assert.match(take({ punctuation: true, numbers: true }).join(' '), /[0-9]px/);
+  assert.ok(take({}).every(w => /^[a-z]+$/.test(w)), 'plain words without punctuation');
 });

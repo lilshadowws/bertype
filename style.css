@@ -28,16 +28,18 @@
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-html, body { height: 100%; margin: 0; }
+html, body { height: 100%; margin: 0; overscroll-behavior: none; }
+.phone body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body { background: #07040d; color: var(--ink); font: 20px/1.3 var(--text); font-variant-ligatures: none; overflow: hidden; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .touch { display: none; }
-@media (pointer: coarse) and (not (any-pointer: fine)) { .touch { display: inline; } .fine { display: none; } }
+.phone .touch { display: inline; }
+.phone .fine { display: none; }
 
 /* ---------- shell ---------- */
 #shell {
-  position: relative; isolation: isolate; height: var(--vh, 100dvh); overflow: hidden;
+  position: relative; top: var(--top, 0); isolation: isolate; height: var(--vh, 100dvh); overflow: hidden;
   display: flex; flex-direction: column; gap: clamp(8px, 2vh, 20px);
   padding: clamp(8px, 2.2vh, 24px) clamp(8px, 2.4vw, 44px) clamp(8px, 2vh, 20px);
   background: radial-gradient(120% 95% at 22% 0, #6a3db8 0, var(--shell) 48%, #281350 100%);
@@ -246,6 +248,8 @@ i.s-errors { border: 0 !important; color: var(--bad); font-size: 26px; line-heig
   #genres .group { gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   #genres button { flex: none; padding: 0 5px; font-size: 16px; }
   #genre-label { display: none; }
+  #cats { gap: 4px; } #cats button { padding: 0 7px; font-size: 18px; }
+  .code #view { --size: 24px; }   /* lines of code have long pieces */
   #status { height: 40px; } #after { min-height: 44px; }
   #cat-label { width: 100%; text-align: center; margin: 0; font-size: 18px; line-height: 1; }
   #hardware { grid-template-columns: auto 1fr auto; grid-template-areas: "d . ab" "p p p"; gap: 4px; padding: 0 8px; }
@@ -261,8 +265,33 @@ i.s-errors { border: 0 !important; color: var(--bad); font-size: 26px; line-heig
   .group { gap: 4px; } .group button { padding: 0 7px; font-size: 18px; min-height: 30px; }
   #menu { gap: 2px 8px; }
   .finished #genres { display: none; }
+  #cats button { padding: 0 5px; font-size: 16px; }
   #status { height: 34px; } #timer { font-size: 34px; } #after { min-height: 42px; }
 }
 @media (max-height: 600px) { #genres.off, .finished #genres { display: none; } #hardware, #brand { display: none; } #bezel { padding-bottom: 12px; } }
 @media (max-height: 460px) { .typing #menu, .typing #genres, .typing #carts { display: none; } #after { min-height: 44px; } }
+/* Keep clear of notches and rounded corners. */
+.phone #shell { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+/* A phone on its side: low and wide. */
+@media (max-height: 460px) {
+  #lcd { padding: 6px 12px; }
+  #view { --size: 24px; }
+  #status { height: 32px; } #timer { font-size: 32px; } #after { min-height: 40px; }
+  #genres { margin-bottom: 0; }
+  .finished #menu { display: none; }
+}
+
+/* On-screen keyboard open: only the words, with the timer and buttons sharing one row above them.
+   Closing the keyboard brings the menus back. */
+.keyboard #menu, .keyboard #genres, .keyboard #carts, .keyboard #hardware, .keyboard #brand, .keyboard #led { display: none; }
+.keyboard #shell { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
+.keyboard #bezel { padding: 6px 0; border-radius: 10px 10px 26px 10px; }
+.keyboard #lcd { padding: 4px 10px; }
+.keyboard #stage { display: grid; grid-template-columns: 1fr auto; align-content: center; }
+.keyboard #status { height: 42px; } .keyboard #timer { font-size: 34px; }
+.keyboard #after { min-height: 0; }
+.keyboard #view { grid-column: 1 / -1; grid-row: 2; --size: clamp(20px, calc((var(--vh) - 84px) / 4.3), 32px); }
+.keyboard.code #view { --size: clamp(20px, calc((var(--vh) - 84px) / 4.3), 24px); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

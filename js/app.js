@@ -1,8 +1,12 @@
 (() => {
   const $ = id => document.getElementById(id);
   const root = document.documentElement, body = document.body, input = $('input');
-  const TIMES = [15, 30, 60, 120], LCDS = { atomic: 'lime', teal: 'teal', berry: 'berry', pocket: 'mono' };
-  const SHELLS = ['purple', 'berry', 'teal', 'kiwi', 'blue', 'amber', 'smoke'];
+  const TIMES = [15, 30, 60, 120];
+  // Frames the Game Boy Color was sold in, seven clear and seven solid. Each has a screen made to go with it.
+  const THEMES = {
+    atomic: 'atomic purple', ice: 'neotone ice', blue: 'clear blue', green: 'clear green', orange: 'clear orange', pink: 'clear pink', black: 'clear black',
+    berry: 'berry', grape: 'grape', kiwi: 'kiwi', dandelion: 'dandelion', teal: 'teal', midnight: 'midnight blue', gold: 'gold and silver'
+  };
   const CATS = Object.keys(Words.CATEGORIES);
   const genresOf = c => Object.keys(Words.CATEGORIES[c].genres || {});
   // Phones and tablets: by what the browser says it is, or because a finger is the main pointer
@@ -16,7 +20,7 @@
     get(k, fallback) { try { return JSON.parse(localStorage.getItem('bertype.' + k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem('bertype.' + k, JSON.stringify(v)); } catch { /* private window */ } }
   };
-  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: {}, punctuation: false, numbers: false, shell: 'purple', lcd: 'atomic', sound: false, ...store.get('settings', {}) };
+  const cfg = { mode: 'time', seconds: 30, category: 'gaming', genres: {}, punctuation: false, numbers: false, shell: 'atomic', lcd: 'atomic', sound: false, ...store.get('settings', {}) };
   if (!['time', 'zen'].includes(cfg.mode)) cfg.mode = 'time';
   if (!TIMES.includes(cfg.seconds)) cfg.seconds = 30;
   if (cfg.category === 'tech') cfg.category = 'coding';   // its name for a short while
@@ -28,8 +32,11 @@
     const on = genresOf(c).filter(g => Array.isArray(saved[c]) && saved[c].includes(g));
     cfg.genres[c] = on.length ? on : genresOf(c);
   }
-  if (!LCDS[cfg.lcd]) cfg.lcd = 'atomic';
-  if (!SHELLS.includes(cfg.shell)) cfg.shell = SHELLS[0];
+  const renamed = { purple: 'atomic', amber: 'orange', smoke: 'black', pocket: 'black' };
+  for (const k of ['shell', 'lcd']) {
+    cfg[k] = renamed[cfg[k]] || cfg[k];
+    if (!Object.hasOwn(THEMES, cfg[k])) cfg[k] = 'atomic';
+  }
 
   /* ---------- menu ---------- */
   const button = (attrs, label) => `<button type="button" ${attrs}>${label}</button>`;
@@ -38,9 +45,9 @@
   $('extras').innerHTML = button('data-toggle="punctuation"', 'punctuation') + button('data-toggle="numbers"', 'numbers');
 
   $('cats').innerHTML = CATS.map(c => button(`data-cat="${c}"`, Words.CATEGORIES[c].label)).join('');
-  const swatch = (kind, id, label) => button(`data-${kind}="${id}"`, `<i data-${kind === 'device' ? 'shell' : 'lcd'}="${id}"></i>${label}`);
-  $('devices').innerHTML = SHELLS.map(s => swatch('device', s, s)).join('');
-  $('screens').innerHTML = Object.entries(LCDS).map(([id, label]) => swatch('screen', id, label)).join('');
+  const swatches = (kind, part) => Object.entries(THEMES).map(([id, name]) => button(`data-${kind}="${id}" aria-label="${name}" title="${name}"`, `<i data-${part}="${id}"></i>`)).join('');
+  $('devices').innerHTML = swatches('device', 'shell');
+  $('screens').innerHTML = swatches('screen', 'lcd');
   function drawGenres() {
     if ($('genres').dataset.of === cfg.category || !genresOf(cfg.category).length) return;
     $('genres').dataset.of = cfg.category;
@@ -58,6 +65,8 @@
     $('genres').classList.toggle('off', !genresOf(cfg.category).length);
     press('[data-device]', d => d.device === cfg.shell);
     press('[data-screen]', d => d.screen === cfg.lcd);
+    $('device-name').textContent = THEMES[cfg.shell];
+    $('screen-name').textContent = THEMES[cfg.lcd];
     root.dataset.lcd = cfg.lcd;
     root.dataset.shell = cfg.shell;
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--lo').trim();
@@ -356,7 +365,7 @@
     else if (d.toggle) change({ [d.toggle]: !cfg[d.toggle] });
     else if (d.cat) change({ category: d.cat });
     else if (d.genre) pickGenre(d.genre);
-    else if (d.device) set({ shell: d.device });
+    else if (d.device) set({ shell: d.device, lcd: cfg.lcd === cfg.shell ? d.device : cfg.lcd });   // a matching screen keeps matching
     else if (d.screen) set({ lcd: d.screen });
     else if (d.dir) DIRS[d.dir]();
   });

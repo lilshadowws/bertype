@@ -1,37 +1,48 @@
 @font-face { font-family: "Press Start 2P"; src: url(fonts/press-start-2p.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: VT323; src: url(fonts/vt323.woff2) format("woff2"); font-display: block; }
 
-/* Two independent choices from the theme menu: the see-through plastic of the shell, and the colours on the screen. */
+/* Two independent choices from the theme menu: the plastic of the frame, and the colours on the screen. */
 :root {
   color-scheme: dark;
   --bezel: #0e0817;
   --tiny: "Press Start 2P", monospace;
   --text: VT323, ui-monospace, monospace;
-
-  --lcd: #150c24;
-  --panel: #32205a; --wall: #1f1239;
-  --ink: #f1e9ff;
-  --dim: #8872b8;
-  --soft: #ab98d6;
-  --accent: #b9f04b;
-  --bad: #ff5c7c;
-  --bad-lo: #b23a58;
-  --c-wpm: #b9f04b;
-  --c-raw: #a07be8;
-  --c-burst: #1fa3a8;
 }
-[data-lcd=teal]   { --lcd: #071c22; --panel: #15434f; --wall: #0b2a33; --ink: #e2fbff; --dim: #4f929c; --soft: #7fbcc5; --accent: #ffde00; --c-wpm: #ffde00; --c-raw: #4f9be0; --c-burst: #1f9f8a; }
-[data-lcd=berry]  { --lcd: #260a1c; --panel: #551d41; --wall: #360f28; --ink: #ffe9f4; --dim: #b0628d; --soft: #d294b4; --accent: #6ff0e0; --bad: #ff8a4c; --bad-lo: #b65a2c; --c-wpm: #6ff0e0; --c-raw: #d565a0; --c-burst: #a08030; }
-[data-lcd=pocket] { --lcd: #15161a; --panel: #363943; --wall: #212329; --ink: #f4f4f4; --dim: #82858f; --soft: #a9acb6; --accent: #ffffff; --c-wpm: #ffffff; --c-raw: #8f93a3; --c-burst: #5d7fa8; }
 
-/* light, middle and dark plastic, lit edge, lettering */
-:root, [data-shell=purple] { --hi: #6a3db8; --shell: #41217c; --lo: #281350; --edge: #9b77d8; --label: #d3c2f5; }
-[data-shell=berry] { --hi: #b8325f; --shell: #7a1a40; --lo: #4a0d28; --edge: #e07a9c; --label: #ffd0de; }
-[data-shell=teal]  { --hi: #17818a; --shell: #0b5058; --lo: #063238; --edge: #58bcc2; --label: #c4f1f3; }
-[data-shell=kiwi]  { --hi: #5f9422; --shell: #3a6013; --lo: #223b0a; --edge: #a5d25e; --label: #e2f6c0; }
-[data-shell=blue]  { --hi: #3158c4; --shell: #1c3585; --lo: #101f55; --edge: #7d9cec; --label: #ccd9ff; }
-[data-shell=amber] { --hi: #b87a14; --shell: #7a4c0a; --lo: #4a2d05; --edge: #e8b659; --label: #ffe8bd; }
-[data-shell=smoke] { --hi: #565861; --shell: #33353c; --lo: #1d1e23; --edge: #9a9da8; --label: #dcdee6; }
+/* Frames: light, middle and dark plastic, lit edge, lettering. Colours the Game Boy Color was really sold in.
+   Clear ones show the circuit board, solid ones hide it. */
+[data-shell] { --board: 0; --glow: 0 0 4px #0009, 0 0 8px #0009; }
+[data-shell=atomic] { --hi: #6a3db8; --shell: #41217c; --lo: #281350; --edge: #9b77d8; --label: #d3c2f5; --board: .5; }
+[data-shell=ice] { --hi: #c3ced6; --shell: #8b98a3; --lo: #616d78; --edge: #eef5f9; --label: #12171c; --board: .5; --glow: none; }
+[data-shell=blue] { --hi: #3158c4; --shell: #1c3585; --lo: #101f55; --edge: #7d9cec; --label: #ccd9ff; --board: .5; }
+[data-shell=green] { --hi: #2f9a5e; --shell: #17603a; --lo: #0c3a23; --edge: #6fd69c; --label: #c9f7dc; --board: .5; }
+[data-shell=orange] { --hi: #d8651c; --shell: #8f3a0a; --lo: #572204; --edge: #ffa565; --label: #ffe0cb; --board: .5; }
+[data-shell=pink] { --hi: #d0699a; --shell: #8d3a63; --lo: #5a203d; --edge: #ffaad0; --label: #ffe3f0; --board: .5; }
+[data-shell=black] { --hi: #565861; --shell: #33353c; --lo: #1d1e23; --edge: #9a9da8; --label: #dcdee6; --board: .5; }
+[data-shell=berry] { --hi: #d42a5f; --shell: #b01c4b; --lo: #7d1034; --edge: #ff7a9f; --label: #ffe3eb; }
+[data-shell=grape] { --hi: #6a42b8; --shell: #523096; --lo: #371d6b; --edge: #a583e6; --label: #e6dbff; }
+[data-shell=kiwi] { --hi: #a3cf2c; --shell: #82ad1a; --lo: #5c7d0e; --edge: #d7f57e; --label: #141d06; --glow: none; }
+[data-shell=dandelion] { --hi: #f7c81e; --shell: #dba70c; --lo: #a67a04; --edge: #ffe98a; --label: #2a1d00; --glow: none; }
+[data-shell=teal] { --hi: #18a0a2; --shell: #0d7c80; --lo: #075357; --edge: #6fe0de; --label: #ddffff; }
+[data-shell=midnight] { --hi: #2b3a78; --shell: #1a2454; --lo: #0e1433; --edge: #6f82cc; --label: #d3dcff; }
+[data-shell=gold] { --hi: #dcb241; --shell: #bfa869; --lo: #9fa4ad; --edge: #fff0b8; --label: #1f1a08; --glow: none; }
+
+/* Screens: one to go with each frame. */
+[data-lcd] { --bad: #ff5c7c; --bad-lo: #b23a58; --c-wpm: var(--accent); }
+[data-lcd=atomic] { --lcd: #150c24; --panel: #32205a; --wall: #1f1239; --ink: #f1e9ff; --dim: #8872b8; --soft: #ab98d6; --accent: #b9f04b; --c-raw: #a07be8; --c-burst: #1fa3a8; }
+[data-lcd=ice] { --lcd: #10161b; --panel: #33434f; --wall: #1d2830; --ink: #f3fbff; --dim: #7890a0; --soft: #a9bfcc; --accent: #9fe8ff; --c-raw: #8a90e0; --c-burst: #3f9c93; }
+[data-lcd=blue] { --lcd: #0a1230; --panel: #22366f; --wall: #142250; --ink: #e8eeff; --dim: #6a80c2; --soft: #9db0e6; --accent: #ffd84d; --c-raw: #6d8cf0; --c-burst: #2fa58c; }
+[data-lcd=green] { --lcd: #08170f; --panel: #1c4a30; --wall: #10301f; --ink: #e6fff0; --dim: #55946e; --soft: #8cc7a2; --accent: #5dffa0; --c-raw: #b5c24a; --c-burst: #3a93c9; }
+[data-lcd=orange] { --lcd: #1c0e06; --panel: #55290f; --wall: #361907; --ink: #fff0e4; --dim: #b0754d; --soft: #dba27c; --accent: #ffa63d; --c-raw: #c98b5f; --c-burst: #2f9fa5; --bad: #ff4d6d; --bad-lo: #b23a50; }
+[data-lcd=pink] { --lcd: #1d0c17; --panel: #552545; --wall: #35162b; --ink: #ffeaf5; --dim: #b06a92; --soft: #d99cbe; --accent: #ff9fd0; --c-raw: #a07be8; --c-burst: #3aa3a0; --bad: #ff7a4c; --bad-lo: #b6532c; }
+[data-lcd=black] { --lcd: #15161a; --panel: #363943; --wall: #212329; --ink: #f4f4f4; --dim: #82858f; --soft: #a9acb6; --accent: #ffffff; --c-raw: #8f93a3; --c-burst: #5d7fa8; }
+[data-lcd=berry] { --lcd: #260a1c; --panel: #551d41; --wall: #360f28; --ink: #ffe9f4; --dim: #b0628d; --soft: #d294b4; --accent: #6ff0e0; --c-raw: #d565a0; --c-burst: #a08030; --bad: #ff8a4c; --bad-lo: #b65a2c; }
+[data-lcd=grape] { --lcd: #120b2b; --panel: #36257a; --wall: #21164f; --ink: #efeaff; --dim: #7d6fc4; --soft: #aaa0e8; --accent: #ffcf4a; --c-raw: #9a86f0; --c-burst: #2fa39a; }
+[data-lcd=kiwi] { --lcd: #10180a; --panel: #35481a; --wall: #212f10; --ink: #f0fbd8; --dim: #7b9447; --soft: #a9c370; --accent: #d4f06a; --c-raw: #6fa8b8; --c-burst: #b08a2a; }
+[data-lcd=dandelion] { --lcd: #1a1406; --panel: #51400f; --wall: #33270a; --ink: #fff7dc; --dim: #a58a3c; --soft: #d2b868; --accent: #ffd92e; --c-raw: #c08a50; --c-burst: #4a9bd0; }
+[data-lcd=teal] { --lcd: #071c22; --panel: #15434f; --wall: #0b2a33; --ink: #e2fbff; --dim: #4f929c; --soft: #7fbcc5; --accent: #ffde00; --c-raw: #4f9be0; --c-burst: #1f9f8a; }
+[data-lcd=midnight] { --lcd: #060a1c; --panel: #1f2a5c; --wall: #121a3c; --ink: #e4eaff; --dim: #6475b8; --soft: #93a3de; --accent: #7fd0ff; --c-raw: #8c82ea; --c-burst: #38a58a; }
+[data-lcd=gold] { --lcd: #15140f; --panel: #45402c; --wall: #2a271a; --ink: #faf6e6; --dim: #958b68; --soft: #c2b78f; --accent: #f0c850; --c-raw: #aeb4c0; --c-burst: #4f93b5; }
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -56,7 +67,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 #shell::after { /* dims the whole handheld while typing */
   content: ""; position: absolute; inset: 0; z-index: -1; background: #07030f; opacity: 0; transition: opacity .3s;
 }
-#pcb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .5; }
+#pcb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: var(--board); }
 #pcb .trace { fill: none; stroke: var(--edge); stroke-width: 2; opacity: .42; }
 #pcb .via { fill: var(--edge); opacity: .5; }
 #pcb .leg { stroke: var(--edge); stroke-width: 4; opacity: .5; }
@@ -163,7 +174,7 @@ kbd { font: inherit; opacity: .65; margin-left: 6px; }
 #menu, #genres, #carts, #hardware, #brand, #pcb { transition: opacity .3s; }
 .typing #menu, .typing #genres, .typing #carts, .typing #brand, .typing #led span { opacity: 0; }
 .typing #hardware { opacity: .12; }
-.typing #pcb { opacity: .12; }
+.typing #pcb { opacity: calc(var(--board) * .24); }
 .typing #shell::after { opacity: .62; }
 .typing { cursor: none; }
 .typing #view { cursor: none; }
@@ -202,17 +213,29 @@ i.s-errors { border: 0 !important; color: var(--bad); font-size: 26px; line-heig
 
 /* ---------- theme menu ---------- */
 #lcd > #theme {
-  position: absolute; z-index: 2; inset: 0; margin: auto; width: min(720px, calc(100% - 16px)); height: fit-content; max-height: calc(100% - 12px); overflow-y: auto;
+  position: absolute; z-index: 2; inset: 0; margin: auto; width: min(500px, calc(100% - 16px)); height: fit-content; max-height: calc(100% - 12px); overflow-y: auto;
   display: grid; justify-items: center; gap: 6px; padding: 12px 14px 14px;
   background: var(--lcd); border-radius: 6px; box-shadow: 0 0 0 3px var(--panel), 0 0 0 200vmax color-mix(in srgb, var(--lcd) 72%, #0000);
 }
 #theme p { margin: 0; color: var(--soft); font-size: 21px; line-height: 1; }
 #theme .group { flex-wrap: wrap; justify-content: center; margin-bottom: 6px; }
 #theme .group:last-child { margin: 4px 0 0; }
-#theme button { display: flex; align-items: center; gap: 8px; }
-#theme button i { width: 14px; height: 20px; border-radius: 2px 2px 5px 2px; box-shadow: 0 0 0 1px #0009; }
-#devices i { background: linear-gradient(var(--lcd) 0 0) 50% 3px / 8px 7px no-repeat, linear-gradient(135deg, var(--edge), var(--hi) 45%, var(--shell)); }
-#screens i { background: linear-gradient(var(--accent) 0 0) 50% 50% / 6px 8px no-repeat, var(--panel); border-radius: 2px !important; }
+#theme p b { font-weight: 400; color: var(--ink); margin-left: 8px; }
+/* Little handhelds and little screens, seven to a row. */
+#theme .swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 440px; }
+.swatches button { display: grid; place-items: center; padding: 6px 0; }
+.swatches i { position: relative; display: block; width: 26px; box-shadow: 0 0 0 1px #000a; }
+#devices i {
+  height: 40px; border-radius: 3px 3px 9px 3px;
+  background: linear-gradient(#0e0817 0 0) 50% 4px / 20px 16px no-repeat,
+    radial-gradient(circle, #1b1822 2.5px, #0000 3px) -6px 9px / 100% 100% no-repeat, radial-gradient(circle, #1b1822 2px, #0000 2.5px) 6px 8px / 100% 100% no-repeat,
+    linear-gradient(150deg, var(--hi), var(--shell) 55%, var(--lo));
+}
+#screens i {
+  height: 24px; border-radius: 2px;
+  background: linear-gradient(var(--accent) 0 0) 4px 5px / 6px 4px no-repeat, linear-gradient(var(--ink) 0 0) 4px 13px / 8px 3px no-repeat, linear-gradient(var(--dim) 0 0) 13px 13px / 9px 3px no-repeat,
+    linear-gradient(var(--dim) 0 0) 4px 18px / 14px 3px no-repeat, var(--lcd);
+}
 
 /* ---------- power on ---------- */
 #boot { position: absolute !important; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--lcd); font: clamp(22px, 5vw, 52px) var(--tiny); pointer-events: none; animation: off .25s 1.15s forwards; }
@@ -223,7 +246,7 @@ i.s-errors { border: 0 !important; color: var(--bad); font-size: 26px; line-heig
 
 /* ---------- buttons on the shell ---------- */
 #hardware { width: 100%; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 clamp(4px, 2vw, 30px); }
-#hardware span { font: 10px/1.4 var(--tiny); color: var(--label); text-shadow: 0 0 4px #1a0c35, 0 0 6px #1a0c35, 0 0 8px #1a0c35; }
+#hardware span { font: 10px/1.4 var(--tiny); color: var(--label); text-shadow: var(--glow); }
 #dpad { --k: clamp(32px, 5.2vh, 44px); position: relative; width: calc(var(--k) * 3); height: calc(var(--k) * 3); transition: transform .08s; }
 /* The dish sits 3px lower: the pad's 6px thick lower edge counts towards its height. */
 #dpad::before { content: ""; position: absolute; inset: 0; translate: 0 3px; border-radius: 50%; background: radial-gradient(circle, #0b0416aa 55%, #0b041640 72%); }

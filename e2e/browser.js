@@ -125,9 +125,22 @@ const checks = {
       await press('#b-b');
       const cut = await p.$eval('#theme', e => e.scrollHeight - e.clientHeight + Math.max(0, e.scrollWidth - e.clientWidth));
       assert.equal(cut, 0, name + ': the whole menu fits');
-      for (const c of ['berry', 'teal', 'kiwi', 'blue', 'amber', 'smoke']) { await press(`[data-device=${c}]`); await p.waitForTimeout(200); await p.shot(`theme ${name} ${c}`); }
+      const picked = () => p.evaluate(() => [document.documentElement.dataset.shell, document.documentElement.dataset.lcd]);
+      const all = await p.$$eval('#devices button', e => e.map(b => b.dataset.device));
+      assert.equal(all.length, 14);
+      for (const c of all) {
+        await press(`[data-device=${c}]`);
+        assert.deepEqual(await picked(), [c, c], 'the matching screen comes along');
+        await p.waitForTimeout(400);
+        assert.equal(await p.$eval('#pcb', e => getComputedStyle(e).opacity !== '0'), all.indexOf(c) < 7, c + ': only clear frames show the board');
+        await p.shot(`theme ${name} ${c}`);
+      }
+      const faces = await p.evaluate(() => ['#devices i', '#screens i'].map(s => new Set([...document.querySelectorAll(s)].map(e => getComputedStyle(e).backgroundImage + getComputedStyle(e).backgroundColor)).size));
+      assert.deepEqual(faces, [14, 14], 'every swatch shows its own colours');
       await press('[data-screen=teal]');
-      assert.deepEqual(await p.$$eval('#theme [aria-pressed=true]', e => e.map(x => x.textContent)), ['smoke', 'teal']);
+      await press('[data-device=black]');
+      assert.deepEqual(await picked(), ['black', 'teal'], 'a screen picked by hand stays');
+      assert.deepEqual(await p.$$eval('#theme p b', e => e.map(x => x.textContent)), ['clear black', 'teal']);
       assert.deepEqual(await p.words(), words, 'choosing colours keeps the words');
       await press('#theme-done');
       assert.equal(await p.isVisible('#theme'), false);
@@ -135,7 +148,10 @@ const checks = {
       if (phone) await press('#b-start'); else await p.keyboard.type((await p.words())[0]);
       assert.equal(await p.isVisible('#theme'), false, 'typing or tapping elsewhere closes it');
       await p.reload();
-      assert.deepEqual(await p.evaluate(() => [document.documentElement.dataset.shell, document.documentElement.dataset.lcd]), ['smoke', 'teal'], 'colours survive a reload');
+      assert.deepEqual(await p.evaluate(() => [document.documentElement.dataset.shell, document.documentElement.dataset.lcd]), ['black', 'teal'], 'colours survive a reload');
+      await p.evaluate(() => localStorage.setItem('bertype.settings', '{"shell":"amber","lcd":"pocket"}'));
+      await p.reload();
+      assert.deepEqual(await picked(), ['orange', 'black'], 'old choices carry over');
     }
   },
 

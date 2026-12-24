@@ -163,35 +163,9 @@
     moveCaret(false);
   }
 
-  /* While typing, the handheld comes closer until its screen fills the window and only a thin frame of the shell is left.
-   * CSS moves the parts. This works out how much bigger the words can get, by looking at the end position first. */
-  let unpin;
-  function zoom(smooth) {
-    const stage = $('stage'), var_ = (k, v) => root.style.setProperty(k, v);
-    clearTimeout(unpin);
-    var_('--k', 1);
-    var_('--dy', '0px');
-    // Keep the width the words were laid out in, so no word changes line on the way.
-    stage.style.width = smooth && !body.classList.contains('keyboard') ? stage.offsetWidth + 'px' : '';
-    if (body.classList.contains('keyboard')) return body.classList.add('typing');   // that layout fills the screen already
-    var_('--hw', -$('hardware').offsetHeight + 'px');
-    var_('--brand', -$('brand').offsetHeight + 'px');
-    body.classList.add('measure', 'typing');
-    const lcd = $('lcd').getBoundingClientRect(), top = $('status').getBoundingClientRect().top, bottom = $('after').getBoundingClientRect().bottom;
-    var_('--k', Math.max(1, Math.min(1.3, (lcd.width - 40) / stage.offsetWidth, (lcd.height - 16) / (bottom - top))).toFixed(3));
-    var_('--dy', ((lcd.top + lcd.bottom - top - bottom) / 2).toFixed(1) + 'px');
-    if (smooth) { body.classList.remove('typing'); void stage.offsetHeight; }
-    body.classList.remove('measure');
-    void stage.offsetHeight;
-    body.classList.add('typing');
-  }
-
   function setTyping(on) {
-    if (on) { showTheme(false); zoom(true); }
-    else if (body.classList.contains('typing')) {
-      body.classList.remove('typing');
-      unpin = setTimeout(() => { $('stage').style.width = ''; }, 600);
-    }
+    if (on) showTheme(false);
+    body.classList.toggle('typing', on);
     body.classList.remove('idle');
     // Everything except the words is switched off, not just faded.
     for (const id of ['menu', 'genres', 'carts', 'hardware']) $(id).inert = on;
@@ -410,20 +384,7 @@
     tallest[width] = Math.max(tallest[width] || 0, height, root.clientHeight);
     root.style.setProperty('--vh', height + 'px');
     root.style.setProperty('--top', (vv ? vv.offsetTop : 0) + 'px');
-    const keyboard = touch && height < tallest[width] * 0.78;
-    if (keyboard !== body.classList.contains('keyboard')) {
-      const from = $('view').getBoundingClientRect();
-      body.classList.toggle('keyboard', keyboard);
-      if (test && test.running) zoom(false);
-      glide(from, $('view').getBoundingClientRect());
-    } else if (test && test.running) zoom(false);
-  }
-  /* Opening or closing the keyboard: grow or shrink into the new layout, with the words sliding from where they were. */
-  function glide(from, to) {
-    if (!from.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timing = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' };
-    $('shell').animate([{ scale: body.classList.contains('keyboard') ? 0.9 : 1.08 }, { scale: 1 }], timing);
-    if (to.width) $('stage').animate([{ translate: `0 ${from.top - to.top}px` }, { translate: '0 0' }], timing);
+    body.classList.toggle('keyboard', touch && height < tallest[width] * 0.78);
   }
   fit();
   (vv || window).addEventListener('resize', fit);

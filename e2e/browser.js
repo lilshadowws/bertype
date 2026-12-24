@@ -139,37 +139,18 @@ const checks = {
     }
   },
 
-  async 'zoom'(b) {
-    for (const [width, height] of [[1280, 760], [1920, 1080], [900, 700], [700, 900], [1366, 560]]) {
-      const p = await open(b, { viewport: { width, height } }), name = `${width}x${height}`;
-      const look = () => p.evaluate(() => {
-        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); };
-        return { lcd: box('#lcd'), view: box('#view'), hardware: box('#dpad')[1], lines: [...document.querySelectorAll('.word')].map(w => w.offsetTop).join() };
-      });
+  async 'nothing moves when typing starts'(b) {
+    for (const [width, height] of [[1280, 760], [700, 900]]) {
+      const p = await open(b, { viewport: { width, height } });
+      const look = () => p.evaluate(() => ['#shell', '#lcd', '#view', '#hardware', '.word'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].join(); }));
       await p.waitForTimeout(300);
-      const before = await look(), w = await p.words();
-      await p.keyboard.type(w[0].slice(0, 2));
-      if (width === 1280) for (const t of [1, 2, 3, 4]) { await p.waitForTimeout(60); await p.shot('zoom step ' + t); }
-      await p.waitForTimeout(900);
-      const on = await look();
-      await p.shot('zoom ' + name);
-      assert.ok(!on.hardware || on.hardware >= height, `${name}: the buttons are out of sight ${on.hardware}`);
-      const [l, t, r, bot] = on.lcd, frame = [l, t, width - r, height - bot];
-      assert.ok(frame.every(f => f >= 8 && f <= 20), `${name}: a slight frame is left ${frame}`);
-      assert.ok(on.view[0] >= l && on.view[2] <= r && on.view[1] >= t && on.view[3] <= bot, `${name}: words fit the screen ${JSON.stringify(on)}`);
-      assert.ok(on.view[2] - on.view[0] >= before.view[2] - before.view[0], name + ': words do not shrink');
-      assert.equal(on.lines, before.lines, name + ': no word changes line');
-      if (width === 1280) {
-        await p.setViewportSize({ width: 1100, height: 700 }); await p.waitForTimeout(700);
-        const small = await look();
-        assert.ok(1100 - small.lcd[2] <= 20 && small.view[2] <= small.lcd[2], 'follows the window size');
-        await p.setViewportSize({ width, height }); await p.waitForTimeout(700);
-      }
+      const before = await look();
+      await p.keyboard.type((await p.words())[0].slice(0, 2));
+      for (const t of [50, 150, 600]) { await p.waitForTimeout(t); assert.deepEqual(await look(), before); }
+      await p.shot('typing ' + width);
       await p.keyboard.press('Escape');
-      await p.waitForTimeout(1300);
-      const back = await look();
-      assert.deepEqual([back.lcd, back.view, back.hardware], [before.lcd, before.view, before.hardware], name + ': returns to the normal view');
-      await p.context().close();
+      await p.waitForTimeout(100);
+      assert.deepEqual((await look()).slice(0, 4), before.slice(0, 4));
     }
   },
 
@@ -273,7 +254,7 @@ const checks = {
       await p.tap('#view');
       await p.evaluate(([l, t]) => keyboard(l, t), [left, top]);
       await p.keyboard.type((await p.words()).slice(0, 9).join(' ') + ' ');
-      await p.waitForTimeout(700);
+      await p.waitForTimeout(300);
       const r = await p.evaluate(() => {
         const box = id => document.getElementById(id).getBoundingClientRect(), v = box('view'), c = box('caret');
         return { top: v.top, bottom: v.bottom, lines: v.height / document.querySelector('.word').offsetHeight, caret: c.top >= v.top && c.bottom <= v.bottom, timer: box('timer').top };

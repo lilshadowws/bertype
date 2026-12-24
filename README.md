@@ -14,7 +14,6 @@ A typing test inside a dark atomic purple handheld. No build step and no depende
   - everyday: home, food, nature, travel, people, tech
   - cars: parts, driving, racing, garage, models
 - **Theme menu**: seven shell colours and four screen colours, mixed as you like.
-- **Zoom**: when you start typing the handheld comes closer until its screen fills the window, and it moves back when you are done.
 - **Code**: with punctuation on, coding types like code, and only the kind the picked jobs write: just SQL with only sql on; with numbers on, the lines get numbers too.
 - **No quick repeats**: words are dealt from a shuffled deck, so a word never returns within 60 words.
 - **Phones**: detected automatically. Tap the words to type; while the on-screen keyboard is open only the timer and words show, and closing it brings the menus back.

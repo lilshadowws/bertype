@@ -159,28 +159,12 @@ kbd { font: inherit; opacity: .65; margin-left: 6px; }
 #genres button:active { --rise: 0px; translate: 0 4px; }
 
 /* ---------- typing: only the words are left ---------- */
-#menu, #genres, #carts, #pcb { transition: opacity .3s; }
-/* Coming closer: the screen grows to the edges, the lower half of the handheld moves out of view, the words get bigger. */
-#shell, #bezel, #lcd, #hardware, #hardware > *, #brand, #led, #stage {
-  --t: .5s cubic-bezier(.4, 0, .15, 1);
-  transition: padding var(--t), gap var(--t), margin var(--t), border-radius var(--t), max-width var(--t), grid-template-columns var(--t), scale var(--t), translate var(--t), transform .08s, opacity .3s, background .3s;
-}
-.typing:not(.keyboard) #shell {
-  --f: clamp(8px, 1.3vmin, 14px); gap: 0; border-radius: 0;
-  padding: max(var(--f), env(safe-area-inset-top)) max(var(--f), env(safe-area-inset-right)) max(var(--f), env(safe-area-inset-bottom)) max(var(--f), env(safe-area-inset-left));
-}
-.typing:not(.keyboard) #bezel { padding: 4px 0; max-width: 100vw; border-radius: 12px; grid-template-columns: 4px minmax(0, 1fr) 4px; }
-.typing:not(.keyboard) #lcd { border-radius: 9px; }
-.typing:not(.keyboard) #brand { margin-bottom: var(--brand, 0); }
-.typing:not(.keyboard) #hardware { margin-bottom: var(--hw, 0); }
-.typing:not(.keyboard) #hardware > * { scale: 1.25; translate: 0 70px; }
-.typing:not(.keyboard) #hardware > #speaker { translate: 0 160px; }
-.typing:not(.keyboard) #stage { scale: var(--k, 1); translate: 0 var(--dy, 0); }
-.typing #led { opacity: 0; }
-.measure, .measure * { transition: none !important; }
-.typing #menu, .typing #genres, .typing #carts, .typing #brand, .typing #theme { opacity: 0; }
+/* Nothing moves or changes size here: the words are being read from the first key on. */
+#menu, #genres, #carts, #hardware, #brand, #pcb { transition: opacity .3s; }
+.typing #menu, .typing #genres, .typing #carts, .typing #brand, .typing #led span { opacity: 0; }
+.typing #hardware { opacity: .12; }
 .typing #pcb { opacity: .12; }
-.typing #shell::after { opacity: .2; }
+.typing #shell::after { opacity: .62; }
 .typing { cursor: none; }
 .typing #view { cursor: none; }
 .typing #restart:not(:focus-visible), .typing #finish:not(:focus-visible) { opacity: 0; }
@@ -240,7 +224,7 @@ i.s-errors { border: 0 !important; color: var(--bad); font-size: 26px; line-heig
 /* ---------- buttons on the shell ---------- */
 #hardware { width: 100%; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 clamp(4px, 2vw, 30px); }
 #hardware span { font: 10px/1.4 var(--tiny); color: var(--label); text-shadow: 0 0 4px #1a0c35, 0 0 6px #1a0c35, 0 0 8px #1a0c35; }
-#dpad { --k: clamp(32px, 5.2vh, 44px); position: relative; width: calc(var(--k) * 3); height: calc(var(--k) * 3); }
+#dpad { --k: clamp(32px, 5.2vh, 44px); position: relative; width: calc(var(--k) * 3); height: calc(var(--k) * 3); transition: transform .08s; }
 /* The dish sits 3px lower: the pad's 6px thick lower edge counts towards its height. */
 #dpad::before { content: ""; position: absolute; inset: 0; translate: 0 3px; border-radius: 50%; background: radial-gradient(circle, #0b0416aa 55%, #0b041640 72%); }
 #dpad button { position: absolute; width: var(--k); height: var(--k); background: linear-gradient(#454050, #2a2632); box-shadow: 0 6px 0 #0a070f, 0 10px 10px #0007, inset 0 2px 0 #ffffff30; transition: background .12s; }

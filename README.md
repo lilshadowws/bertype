@@ -1,6 +1,6 @@
 # bertype
 
-A typing test inside a dark atomic purple handheld. No build step and no dependencies: open `index.html`.
+A typing test inside a dark atomic purple handheld. No build step and no dependencies: open `index.html`, or play it at <https://lilshadowws.github.io/bertype/>.
 
 ## What it does
 
@@ -36,5 +36,7 @@ The console's own buttons work too: the d-pad does the same as the arrow keys, A
 | `js/chart.js`, `js/sound.js`, `js/shell.js` | results graph, sounds, circuit board drawing |
 
 `npm test` runs the scoring tests. `npm run e2e` runs the browser checks and needs Playwright.
+
+`.github/workflows/pages.yml` publishes the site on every push to `main` (and to `claude/project-thread-ee6rai`, currently the default branch).
 
 Fonts: VT323 and Press Start 2P, both under the SIL Open Font License (`fonts/LICENSE.txt`). Not affiliated with Nintendo or Monkeytype.
